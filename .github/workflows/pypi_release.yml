@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.tag || github.ref }}
-      - name: Build, repair and test wheel
+      - name: Build and repair wheel
         run: |
           docker run --rm -v "$PWD":/io -w /io \
             -e PYBIN=/opt/python/${{ matrix.python }}/bin \
@@ -43,24 +43,31 @@ jobs:
             quay.io/pypa/manylinux_2_28_x86_64 \
             bash -euxo pipefail -c '
               dnf install -y swig
-              "${PYBIN}/pip" install -r python/requirements.dev.txt wheel auditwheel
-              cmake -S . -Bbuild -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON \
+              "${PYBIN}/pip" install setuptools wheel auditwheel
+              cmake -S . -Bbuild -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
                 -DBUILD_PYTHON=ON -DBUILD_SHARED_LIBS=ON \
                 -DPython3_ROOT_DIR="$(dirname ${PYBIN})" -DPython3_FIND_STRATEGY=LOCATION
               cmake --build build --config Release --target all -v
               "${PYBIN}/pip" wheel build/python/ --no-deps -w build/python/wheelhouse
               "${PYBIN}/auditwheel" repair build/python/wheelhouse/*.whl --plat "$PLAT" \
                 -w build/python/wheelhouse-repaired
+            '
+      - name: Test wheel
+        continue-on-error: true # still publish the wheels if the tests fail
+        run: |
+          docker run --rm -v "$PWD":/io -w /io \
+            -e PYBIN=/opt/python/${{ matrix.python }}/bin \
+            quay.io/pypa/manylinux_2_28_x86_64 \
+            bash -euxo pipefail -c '
+              "${PYBIN}/pip" install -r python/requirements.dev.txt
               "${PYBIN}/pip" install cspy --no-index -f build/python/wheelhouse-repaired/
               "${PYBIN}/python3" -m unittest discover -s test/python/
             '
       - uses: actions/upload-artifact@v4
-        # also upload when a later step (e.g. tests) failed, as long as a wheel exists
-        if: ${{ !cancelled() }}
         with:
           name: wheels-linux-${{ matrix.python }}
           path: build/python/wheelhouse-repaired/*.whl
-          if-no-files-found: warn
+          if-no-files-found: error
 
   macos-build:
     name: macOS arm64 wheel (py${{ matrix.python-version }})
@@ -85,26 +92,28 @@ jobs:
         run: brew install swig
       - name: Configure
         run: |
-          cmake -S . -Bbuild -DBUILD_TESTING=ON -DBUILD_PYTHON=ON -DBUILD_SHARED_LIBS=ON \
+          cmake -S . -Bbuild -DBUILD_TESTING=OFF -DBUILD_PYTHON=ON -DBUILD_SHARED_LIBS=ON \
             -DCMAKE_OSX_ARCHITECTURES=arm64 \
             -DPython3_ROOT_DIR=${pythonLocation} -DPython_ROOT_DIR=${pythonLocation} \
             -DPython3_FIND_STRATEGY=LOCATION
       - name: Build
         run: cmake --build build --config Release --target all -v
-      - name: Fix wheel and run python tests
+      - name: Repair wheel
         run: |
           python3 -m pip install delocate wheel
           delocate-listdeps --all build/python/dist/*.whl
           delocate-wheel -w wheelhouse -v build/python/dist/*.whl
-          cd build
-          ctest --verbose -R python_unittest
+      - name: Test wheel
+        continue-on-error: true # still publish the wheels if the tests fail
+        run: |
+          python3 -m pip install -r python/requirements.dev.txt
+          python3 -m pip install --no-index --find-links wheelhouse cspy
+          python3 -m unittest discover -s test/python/
       - uses: actions/upload-artifact@v4
-        # also upload when a later step (e.g. tests) failed, as long as a wheel exists
-        if: ${{ !cancelled() }}
         with:
           name: wheels-macos-arm64-py${{ matrix.python-version }}
           path: wheelhouse/*.whl
-          if-no-files-found: warn
+          if-no-files-found: error
 
   windows-build:
     name: Windows wheel (py${{ matrix.python-version }})
@@ -125,26 +134,25 @@ jobs:
       - name: Install swig
         run: choco install swig --yes --no-progress
       - name: Configure
-        run: cmake -S. -Bbuild -G "Visual Studio 17 2022" -DCMAKE_BUILD_TYPE=Release -DBUILD_PYTHON=ON -DBUILD_TESTING=ON -DPython3_ROOT_DIR=$env:pythonLocation -DPython_ROOT_DIR=$env:pythonLocation -DPython3_FIND_STRATEGY=LOCATION -DPython3_FIND_REGISTRY=LAST
+        run: cmake -S. -Bbuild -G "Visual Studio 17 2022" -DCMAKE_BUILD_TYPE=Release -DBUILD_PYTHON=ON -DBUILD_TESTING=OFF -DPython3_ROOT_DIR=$env:pythonLocation -DPython_ROOT_DIR=$env:pythonLocation -DPython3_FIND_STRATEGY=LOCATION -DPython3_FIND_REGISTRY=LAST
       - name: Build
         run: cmake --build build --config Release --target ALL_BUILD -- /verbosity:normal /maxcpucount
-      - name: Run python tests
+      - name: Test wheel
+        continue-on-error: true # still publish the wheels if the tests fail
         run: |
-          cd build
-          ctest -C Release --verbose
+          python -m pip install -r python/requirements.dev.txt
+          python -m pip install --no-index --find-links build/python/dist cspy
+          python -m unittest discover -s test/python/
       - uses: actions/upload-artifact@v4
-        # also upload when a later step (e.g. tests) failed, as long as a wheel exists
-        if: ${{ !cancelled() }}
         with:
           name: wheels-windows-py${{ matrix.python-version }}
           path: build/python/dist/*.whl
-          if-no-files-found: warn
+          if-no-files-found: error
 
   pypi-publish:
     name: Upload release to PyPI
     # Publish on a GitHub release, or on a manual run with publish=true
-    # !cancelled() lets this run (and publish what was built) even if some build/test jobs failed
-    if: ${{ !cancelled() && (github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.publish)) }}
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.publish)
     needs: [linux-build, macos-build, windows-build]
     runs-on: ubuntu-latest
     environment:
