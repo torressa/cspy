@@ -61,19 +61,15 @@ jobs:
           if-no-files-found: error
 
   macos-build:
-    name: macOS wheel (${{ matrix.os }}, py${{ matrix.python-version }})
-    runs-on: ${{ matrix.os }}
+    name: macOS arm64 wheel (py${{ matrix.python-version }})
+    runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, macos-14]
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
-        include: # add the arch to each os combination
-          - {os: macos-15-intel, arch: x86_64}
-          - {os: macos-14, arch: arm64}
     env:
       MACOSX_DEPLOYMENT_TARGET: "11.0"
-      _PYTHON_HOST_PLATFORM: macosx-11.0-${{ matrix.arch }}
+      _PYTHON_HOST_PLATFORM: macosx-11.0-arm64
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,12 +78,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
       - name: Install swig
         run: brew install swig
       - name: Configure
         run: |
           cmake -S . -Bbuild -DBUILD_TESTING=ON -DBUILD_PYTHON=ON -DBUILD_SHARED_LIBS=ON \
-            -DCMAKE_OSX_ARCHITECTURES=${{ matrix.arch }} \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 \
             -DPython3_ROOT_DIR=${pythonLocation} -DPython_ROOT_DIR=${pythonLocation} \
             -DPython3_FIND_STRATEGY=LOCATION
       - name: Build
@@ -101,7 +98,7 @@ jobs:
           ctest --verbose -R python_unittest
       - uses: actions/upload-artifact@v4
         with:
-          name: wheels-macos-${{ matrix.arch }}-py${{ matrix.python-version }}
+          name: wheels-macos-arm64-py${{ matrix.python-version }}
           path: wheelhouse/*.whl
           if-no-files-found: error
 
@@ -120,6 +117,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
       - name: Install swig
         run: choco install swig --yes --no-progress
       - name: Configure

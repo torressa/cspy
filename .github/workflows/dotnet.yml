@@ -8,9 +8,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-11, macos-10.15, ubuntu-latest]
+        os: [macos-latest, ubuntu-latest]
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
+    - name: Install SWIG
+      run: |
+        case "$RUNNER_OS" in
+          Linux) sudo apt-get update && sudo apt-get install -y swig ;;
+          macOS) brew install swig ;;
+        esac
     - name: Configure
       run: cmake -S . -Bbuild -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_DOTNET=ON -DBUILD_SHARED_LIBS=ON
     - name: Build
