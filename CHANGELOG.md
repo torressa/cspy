@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [unreleased]
 
+## [v1.0.4]
+
+### Fixed
+
+ - Fixed #111
+ - Fixed #114
+
+### Changed
+
+ - CI changes
+
 ## [v1.0.3]
 
 ### Fixed
@@ -298,8 +309,9 @@ path using `networkx.shortest_simple_paths`.
 - Docstring modifications to include maths.
 - Updated README.
 
-[unreleased]: https://github.com/torressa/cspy/compare/v1.0.3...HEAD
-[v1.0.3]: https://github.com/torressa/cspy/compare/v1.0.3...v1.0.3
+[unreleased]: https://github.com/torressa/cspy/compare/v1.0.4...HEAD
+[v1.0.4]: https://github.com/torressa/cspy/compare/v1.0.3...v1.0.4
+[v1.0.3]: https://github.com/torressa/cspy/compare/v1.0.2...v1.0.3
 [v1.0.2]: https://github.com/torressa/cspy/compare/v1.0.1...v1.0.2
 [v1.0.1]: https://github.com/torressa/cspy/compare/v1.0.0...v1.0.1
 [v1.0.0]: https://github.com/torressa/cspy/compare/v1.0.0-alpha...v1.0.0
