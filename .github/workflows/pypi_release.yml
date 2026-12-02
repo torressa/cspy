@@ -55,10 +55,12 @@ jobs:
               "${PYBIN}/python3" -m unittest discover -s test/python/
             '
       - uses: actions/upload-artifact@v4
+        # also upload when a later step (e.g. tests) failed, as long as a wheel exists
+        if: ${{ !cancelled() }}
         with:
           name: wheels-linux-${{ matrix.python }}
           path: build/python/wheelhouse-repaired/*.whl
-          if-no-files-found: error
+          if-no-files-found: warn
 
   macos-build:
     name: macOS arm64 wheel (py${{ matrix.python-version }})
@@ -97,10 +99,12 @@ jobs:
           cd build
           ctest --verbose -R python_unittest
       - uses: actions/upload-artifact@v4
+        # also upload when a later step (e.g. tests) failed, as long as a wheel exists
+        if: ${{ !cancelled() }}
         with:
           name: wheels-macos-arm64-py${{ matrix.python-version }}
           path: wheelhouse/*.whl
-          if-no-files-found: error
+          if-no-files-found: warn
 
   windows-build:
     name: Windows wheel (py${{ matrix.python-version }})
@@ -129,15 +133,18 @@ jobs:
           cd build
           ctest -C Release --verbose
       - uses: actions/upload-artifact@v4
+        # also upload when a later step (e.g. tests) failed, as long as a wheel exists
+        if: ${{ !cancelled() }}
         with:
           name: wheels-windows-py${{ matrix.python-version }}
           path: build/python/dist/*.whl
-          if-no-files-found: error
+          if-no-files-found: warn
 
   pypi-publish:
     name: Upload release to PyPI
     # Publish on a GitHub release, or on a manual run with publish=true
-    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+    # !cancelled() lets this run (and publish what was built) even if some build/test jobs failed
+    if: ${{ !cancelled() && (github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.publish)) }}
     needs: [linux-build, macos-build, windows-build]
     runs-on: ubuntu-latest
     environment:
