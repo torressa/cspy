@@ -41,21 +41,18 @@ class Label {
   Label(
       const double&                weight_in,
       const bidirectional::Vertex& vertex_in,
-      const std::vector<double>&   resource_consumption_in,
-      const std::vector<int>&      partial_path_in,
+      std::vector<double>          resource_consumption_in,
+      std::vector<int>             partial_path_in,
       bidirectional::Params*       params);
 
   /// @overload with phi
   Label(
       const double&                weight_in,
       const bidirectional::Vertex& vertex_in,
-      const std::vector<double>&   resource_consumption_in,
-      const std::vector<int>&      partial_path_in,
+      std::vector<double>          resource_consumption_in,
+      std::vector<int>             partial_path_in,
       bidirectional::Params*       params,
       const double&                phi_in);
-
-  /// default destructor
-  ~Label(){};
 
   /**
    * Generate new label extensions from the current label and return only if
@@ -183,7 +180,6 @@ class Label {
 
   std::string getString() const;
   // operator overloads
-  Label&               operator=(const Label& other) = default;
   friend bool          operator<(const Label& label1, const Label& label2);
   friend bool          operator>(const Label& label1, const Label& label2);
   friend std::ostream& operator<<(std::ostream& os, const Label& label);

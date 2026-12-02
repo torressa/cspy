@@ -100,7 +100,9 @@ void BiDirectional::runPreprocessing() {
   // No need to use elementary if no negative cost cycle is found, all
   // reasources have positive values, a callback is not registered and minimum
   // resources are not present.
-  detectNegativeCostCycle(graph_ptr_.get());
+  if (params_ptr_->elementary) {
+    detectNegativeCostCycle(graph_ptr_.get());
+  }
   if (graph_ptr_->negative_cost_cycle_present == FALSE &&
       graph_ptr_->all_resources_positive &&
       params_ptr_->ref_callback == nullptr &&
@@ -290,9 +292,8 @@ bool BiDirectional::terminate(
     const Directions&       direction,
     const labelling::Label& label) {
   // Check time elapsed (if relevant)
-  const double& timediff_sec = getElapsedTime();
   if (!std::isnan(params_ptr_->time_limit) &&
-      timediff_sec >= params_ptr_->time_limit) {
+      getElapsedTime() >= params_ptr_->time_limit) {
     return true;
   }
   return checkValidLabel(direction, label);
@@ -302,10 +303,10 @@ void BiDirectional::updateCurrentLabel(const Directions& direction) {
   Search* search_ptr = getSearchPtr(direction);
   if (search_ptr->unprocessed_labels->size() > 0) {
     // Get next label and removes current_label from heap
-    const labelling::Label& new_label = labelling::getNextLabel(
+    labelling::Label new_label = labelling::getNextLabel(
         search_ptr->unprocessed_labels.get(), direction);
     // swap current label with new label
-    search_ptr->replaceCurrentLabel(new_label);
+    search_ptr->replaceCurrentLabel(std::move(new_label));
     // Update unprocessed label counter
     search_ptr->unprocessed_count = search_ptr->unprocessed_labels->size();
     SPDLOG_DEBUG("{} left in {}", search_ptr->unprocessed_count, direction);

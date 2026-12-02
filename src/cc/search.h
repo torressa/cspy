@@ -83,8 +83,8 @@ class Search {
   }
 
   /// Replace best label
-  void replaceCurrentLabel(const labelling::Label& label) {
-    auto label_ptr = std::make_shared<labelling::Label>(label);
+  void replaceCurrentLabel(labelling::Label label) {
+    auto label_ptr = std::make_shared<labelling::Label>(std::move(label));
     current_label.swap(label_ptr);
   }
 

@@ -2,6 +2,7 @@
 
 #include <algorithm> // sort, includes, copy_if, push/make_heap
 #include <iostream>  // ostream
+#include <utility>   // move
 
 namespace labelling {
 
@@ -14,13 +15,13 @@ namespace labelling {
 Label::Label(
     const double&                weight_in,
     const bidirectional::Vertex& vertex_in,
-    const std::vector<double>&   resource_consumption_in,
-    const std::vector<int>&      partial_path_in,
+    std::vector<double>          resource_consumption_in,
+    std::vector<int>             partial_path_in,
     bidirectional::Params*       params_ptr_in)
     : weight(weight_in),
       vertex(vertex_in),
-      resource_consumption(resource_consumption_in),
-      partial_path(partial_path_in),
+      resource_consumption(std::move(resource_consumption_in)),
+      partial_path(std::move(partial_path_in)),
       params_ptr(params_ptr_in) {
   if (params_ptr->elementary) {
     // Insert elements of partial_path
@@ -31,15 +32,15 @@ Label::Label(
 Label::Label(
     const double&                weight_in,
     const bidirectional::Vertex& vertex_in,
-    const std::vector<double>&   resource_consumption_in,
-    const std::vector<int>&      partial_path_in,
+    std::vector<double>          resource_consumption_in,
+    std::vector<int>             partial_path_in,
     bidirectional::Params*       params_ptr_in,
     const double&                phi_in)
     : Label(
           weight_in,
           vertex_in,
-          resource_consumption_in,
-          partial_path_in,
+          std::move(resource_consumption_in),
+          std::move(partial_path_in),
           params_ptr_in) {
   setPhi(phi_in);
 }
@@ -93,8 +94,8 @@ Label Label::extend(
   Label new_label(
       weight + adjacent_vertex.weight,
       new_node,
-      new_resources,
-      new_partial_path,
+      std::move(new_resources),
+      std::move(new_partial_path),
       params_ptr);
   // Check feasibility (soft=true) before returning label
   if (new_label.checkFeasibility(max_res, min_res, true)) {
@@ -261,7 +262,7 @@ bool Label::fullDominance(
     const Label&                     other,
     const bidirectional::Directions& direction) const {
   const bool& this_dominates  = checkDominance(other, direction);
-  const bool& other_dominates = checkDominance(other, direction);
+  const bool& other_dominates = other.checkDominance(*this, direction);
 
   if (this_dominates)
     return true;
@@ -327,7 +328,7 @@ bool operator>(const Label& label1, const Label& label2) {
 }
 
 std::ostream& operator<<(std::ostream& os, const Label& label) {
-  os << label.getString();
+  return os << label.getString();
 }
 
 /**
@@ -344,19 +345,18 @@ bool runDominanceEff(
        it != efficient_labels_ptr->end();) {
     bool         deleted = false;
     const Label& label2  = *it;
-    if (label != label2) {
-      // check if label dominates label2
-      if (label.checkDominance(label2, direction)) {
-        // Delete label2
-        SPDLOG_DEBUG(
-            "[runDominanceEff]: Label {} is dominated by candidate.",
-            label2.getString());
-        it      = efficient_labels_ptr->erase(it);
-        deleted = true;
-      } else if (label2.checkDominance(label, direction)) {
-        dominated = true;
-        break;
-      }
+    // Note: identical labels never dominate each other (see checkDominance)
+    // check if label dominates label2
+    if (label.checkDominance(label2, direction)) {
+      // Delete label2
+      SPDLOG_DEBUG(
+          "[runDominanceEff]: Label {} is dominated by candidate.",
+          label2.getString());
+      it      = efficient_labels_ptr->erase(it);
+      deleted = true;
+    } else if (label2.checkDominance(label, direction)) {
+      dominated = true;
+      break;
     }
 
     if (!deleted)
@@ -374,7 +374,7 @@ Label getNextLabel(
     std::pop_heap(labels_ptr->begin(), labels_ptr->end());
 
   // Get next label as the back of the heap
-  Label next_label = labels_ptr->back();
+  Label next_label = std::move(labels_ptr->back());
   labels_ptr->pop_back();
   return next_label;
 }
@@ -403,7 +403,11 @@ Label processBwdLabel(
         std::plus<double>());
   }
   return Label(
-      label.weight, label.vertex, new_resources, new_path, label.params_ptr);
+      label.weight,
+      label.vertex,
+      std::move(new_resources),
+      std::move(new_path),
+      label.params_ptr);
 }
 
 double getPhiValue(
@@ -424,7 +428,8 @@ bool halfwayCheck(const Label& label, const std::vector<Label>& labels) {
         if (std::equal(
                 l.partial_path.begin(),
                 l.partial_path.end(),
-                label.partial_path.begin())) {
+                label.partial_path.begin(),
+                label.partial_path.end())) {
           // Match if phi value is lower
           return (l.phi < label.phi);
         }
@@ -444,14 +449,13 @@ bool mergePreCheck(
   if (fwd_label.vertex.lemon_id == -1 || bwd_label.vertex.lemon_id == -1)
     return false;
 
-  // Merge paths
-  std::vector<int> path = fwd_label.partial_path;
-  path.insert(
-      path.end(),
-      bwd_label.partial_path.rbegin(),
-      bwd_label.partial_path.rend());
-
   if (fwd_label.params_ptr->elementary) {
+    // Merge paths
+    std::vector<int> path = fwd_label.partial_path;
+    path.insert(
+        path.end(),
+        bwd_label.partial_path.rbegin(),
+        bwd_label.partial_path.rend());
     std::sort(path.begin(), path.end());
     const bool& contains_duplicates =
         std::adjacent_find(path.begin(), path.end()) != path.end();
@@ -533,7 +537,8 @@ Label mergeLabels(
       bwd_label_ptr->partial_path.end());
   // Get phi value
   const double& phi = getPhiValue(fwd_label, bwd_label, max_res);
-  return Label(weight, sink, final_res, final_path, params_ptr, phi);
+  return Label(
+      weight, sink, std::move(final_res), std::move(final_path), params_ptr, phi);
 }
 
 } // namespace labelling

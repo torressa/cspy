@@ -32,6 +32,7 @@ void DiGraph::addNodes(const std::vector<int>& user_nodes) {
     // Create and save vertex (lemon id is just count)
     const Vertex new_vertex = {count, user_node};
     vertices[count]         = new_vertex;
+    user_to_lemon_id_.emplace(user_node, count);
     // Save source/sink
     if (!source_saved && user_node == source_id_) {
       source       = new_vertex;
@@ -57,10 +58,12 @@ void DiGraph::addEdge(
   (*res_map_ptr)[arc]         = resource_consumption;
   if (weight < 0)
     negative_cost_cycle_present = UNKNOWN;
-  all_resources_positive = std::all_of(
-      resource_consumption.cbegin(),
-      resource_consumption.cend(),
-      [](const double& v) { return (v >= 0); });
+  all_resources_positive =
+      all_resources_positive &&
+      std::all_of(
+          resource_consumption.cbegin(),
+          resource_consumption.cend(),
+          [](const double& v) { return (v >= 0); });
 }
 
 AdjVertex DiGraph::getAdjVertex(const LemonArc& arc, const bool& forward)
@@ -79,11 +82,7 @@ AdjVertex DiGraph::getAdjVertex(const LemonArc& arc, const bool& forward)
 
 /// For conversion between user node labels and LemonGraph internal
 int DiGraph::getNodeIdFromUserId(const int& user_id) const {
-  auto it = std::find_if(
-      vertices.begin(), vertices.end(), [&user_id](const Vertex& v) {
-        return (v.user_id == user_id);
-      });
-  return it->lemon_id;
+  return user_to_lemon_id_.at(user_id);
 }
 
 } // namespace bidirectional

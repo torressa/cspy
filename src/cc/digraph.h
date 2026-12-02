@@ -2,6 +2,7 @@
 #define SRC_CC_DIGRAPH_H__
 
 #include <memory>
+#include <unordered_map>
 #include <vector>
 
 #include "lemon/maps.h"        // MapBase
@@ -85,7 +86,7 @@ class DiGraph {
   /// Vector with vertices
   std::vector<Vertex>      vertices;
   NegativeCostCyclePresent negative_cost_cycle_present;
-  bool                     all_resources_positive;
+  bool                     all_resources_positive = true;
 
   /**
    * Constructor.
@@ -220,6 +221,7 @@ class DiGraph {
  private:
   /// int. User id corresponding to the source_node in the graph.
   int source_id_, sink_id_;
+  std::unordered_map<int, int> user_to_lemon_id_;
 
   /**
    * Extract arc resource consumption from arc map
