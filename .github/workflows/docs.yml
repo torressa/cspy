@@ -8,13 +8,15 @@ jobs:
 
   build_docs_job:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the gh-pages branch with the built-in GITHUB_TOKEN
     container: debian:bookworm-slim
 
     steps:
 
     - name: Prereqs
       env:
-        GITHUB_TOKEN: ${{ secrets.GH_PAGES_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         apt-get update
         apt-get install -y git
@@ -23,7 +25,7 @@ jobs:
 
     - name: Execute script to build our documentation and update pages
       env:
-        GITHUB_TOKEN: ${{ secrets.GH_PAGES_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         cd ${GITHUB_REPOSITORY}
         ./docs/build_docs.sh
