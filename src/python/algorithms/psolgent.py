@@ -145,10 +145,11 @@ class PSOLGENT(PathBase):
         self.time_limit = time_limit
         self.threshold = threshold
         self.swarm_size = swarm_size
-        self.member_size = member_size or len(G.nodes())
+        self.member_size = member_size if member_size is not None else len(G.nodes())
         self.hood_size = neighbourhood_size
-        self.lower_bound = lower_bound * np.ones(member_size)
-        self.upper_bound = upper_bound * np.ones(member_size)
+        self.lower_bound = lower_bound * np.ones(self.member_size)
+        self.upper_bound = upper_bound * np.ones(self.member_size)
+
         self.c1 = float(c1)
         self.c2 = float(c2)
         self.c3 = float(c3)
@@ -173,6 +174,11 @@ class PSOLGENT(PathBase):
         new_disc = self._discretise_solution(pos, rands)
         return self._update_current_nodes(new_disc)
 
+    def _update_pos(self, pos):
+        "Force Source and Sink to be selected"
+        pos[:, [0, -1]] = min(np.min(10 * self.lower_bound), np.min(pos))
+        return pos
+
     def run(self):
         """Calculate shortest path with resource constraints."""
         start = time()
@@ -182,8 +188,7 @@ class PSOLGENT(PathBase):
         ):
             pos_new = self.pos + self._get_vel()
             new_rands = self.random_state.uniform(0, 1, size=self.swarm_size)
-            # Force Source and Sink to be selected
-            pos_new[:, [0, -1]] = min(10 * self.lower_bound, np.min(pos_new))
+            pos_new = self._update_pos(pos_new)
             paths_new = np.empty(len(pos_new), dtype="object")
             paths_new[:] = [self._pos2path(p, r) for p, r in zip(pos_new, new_rands)]
             self._update_best(
@@ -229,7 +234,7 @@ class PSOLGENT(PathBase):
             size=(self.swarm_size, self.member_size),
         )
         # Force Source and Sink to be selected
-        self.pos[:, [0, -1]] = min(10 * self.lower_bound, np.min(self.pos))
+        self.pos = self._update_pos(self.pos)
         self.paths = np.empty(len(self.pos), dtype="object")
         self.paths[:] = [self._pos2path(p, r) for p, r in zip(self.pos, self.rands)]
         self.fitness = self._get_fitness(self.paths)

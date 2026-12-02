@@ -43,7 +43,7 @@ class TestsPSOLGENT(TestingBase):
         self.total_cost = 3
         self.consumed_resources = [5, 5]
 
-    def testPSOLGENT(self):
+    def test(self):
         psolgent = PSOLGENT(
             self.G,
             self.max_res,
@@ -51,6 +51,25 @@ class TestsPSOLGENT(TestingBase):
             neighbourhood_size=3,
             max_iter=50,
             seed=RandomState(123),
+        )
+        # Check exception for not running first
+        with self.assertRaises(Exception) as context:
+            psolgent.path
+        self.assertTrue("run()" in str(context.exception))
+        # Run and test results
+        psolgent.run()
+        self.check_result(
+            psolgent, self.result_path, self.total_cost, self.consumed_resources
+        )
+
+    def test_issue111(self):
+        psolgent = PSOLGENT(
+            self.G,
+            self.max_res,
+            self.min_res,
+            neighbourhood_size=50,
+            max_iter=200,
+            member_size=len(self.G.nodes()),
         )
         # Check exception for not running first
         with self.assertRaises(Exception) as context:
