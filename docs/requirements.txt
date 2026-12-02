@@ -1,8 +1,9 @@
 sphinx
 nbsphinx
-sphinx_material
+furo
 recommonmark
 sphinx_copybutton
-cspy
 breathe
 
+networkx
+numpy

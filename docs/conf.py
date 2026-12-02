@@ -14,7 +14,23 @@ import os
 import sys
 import subprocess
 
-# sys.path.insert(0, os.path.abspath('..'))
+# The `cspy` package is assembled by CMake from ``src/python`` and its compiled
+# SWIG wrapper is not needed to render docstrings. Register the source tree as
+# ``cspy`` and mock the wrapper, so the docs always match the checked out code.
+import importlib.util
+
+_src = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src", "python"))
+_spec = importlib.util.spec_from_file_location(
+    "cspy",
+    os.path.join(_src, "__init__.py"),
+    submodule_search_locations=[_src],
+)
+_cspy = importlib.util.module_from_spec(_spec)
+sys.modules["cspy"] = _cspy
+from unittest import mock
+
+sys.modules["cspy.algorithms.pyBiDirectionalCpp"] = mock.MagicMock()
+_spec.loader.exec_module(_cspy)
 
 # -- Project information -----------------------------------------------------
 project = "cspy"
@@ -52,7 +68,7 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 # a list of builtin themes.
 #
 # html_theme = 'classic'
-html_theme = "sphinx_rtd_theme"
+html_theme = "furo"
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,

@@ -28,7 +28,7 @@ python3 -m venv /tmp/docs-venv
 source /tmp/docs-venv/bin/activate
 python3 -m pip install --upgrade --no-cache-dir pip setuptools
 python3 -m pip install --upgrade --no-cache-dir mock pillow \
-  commonmark recommonmark sphinx sphinx-rtd-theme readthedocs-sphinx-ext
+  commonmark recommonmark sphinx furo readthedocs-sphinx-ext
 python3 -m pip install -r docs/requirements.txt
 cd docs
 python3 -m sphinx -T -E -b html -d _build/doctrees -D language=en . _build/html
