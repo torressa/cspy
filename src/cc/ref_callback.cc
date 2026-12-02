@@ -29,12 +29,8 @@ std::vector<double> additiveBackwardREF(
       edge_resource_consumption.begin(),
       new_resources.begin(),
       std::plus<double>());
-  if (edge_resource_consumption[critical_res] > 0) {
-    new_resources[critical_res] = cumulative_resource[critical_res] -
-                                  edge_resource_consumption[critical_res];
-  } else {
-    new_resources[critical_res] = cumulative_resource[critical_res] - 1;
-  }
+  new_resources[critical_res] = cumulative_resource[critical_res] -
+                                edge_resource_consumption[critical_res];
   return new_resources;
 }
 
