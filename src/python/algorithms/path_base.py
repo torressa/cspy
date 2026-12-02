@@ -142,6 +142,7 @@ class PathBase:
         # init total resources and cost
         total_res = zeros(self.G.graph["n_res"])
         cost = 0
+        edge = None
         # Check path for resource feasibility by adding one edge at a time
         for edge in shortest_path_edges_w_data:
             cost += edge[2]["weight"]
@@ -152,17 +153,17 @@ class PathBase:
                     total_res, edge[0], edge[1], edge[2]["res_cost"], None, None
                 )
                 total_res = array(total_res)
-            if not (
-                (all(total_res <= self.max_res) and all(total_res >= self.min_res))
-            ):
+            # The minimum resources can only be checked for the whole path
+            if not all(total_res <= self.max_res):
                 break
         else:
-            # Fesible path found. Save attributes.
-            if save:
-                self.save(total_res, cost)
-            return True
+            if all(total_res >= self.min_res):
+                # Fesible path found. Save attributes.
+                if save:
+                    self.save(total_res, cost)
+                return True
         # Return infeasible edge unless specified
-        if return_edge:
+        if return_edge and edge is not None:
             return edge
         else:
             return False
