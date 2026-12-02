@@ -148,7 +148,7 @@ class BiDirectional:
             self.bidirectional_cpp.setThreshold(threshold)
         if isinstance(elementary, bool) and elementary:
             self.bidirectional_cpp.setElementary(True)
-        if isinstance(bounds_pruning, bool) and not bounds_pruning:
+        if isinstance(bounds_pruning, bool):
             self.bidirectional_cpp.setBoundsPruning(bounds_pruning)
         if isinstance(find_critical_res, bool) and find_critical_res:
             self.bidirectional_cpp.setFindCriticalRes(True)
@@ -237,7 +237,7 @@ class BiDirectional:
 
 def _list_of_tuple_to_int_pair_vector(input_list: List[Tuple[int, int]]):
     int_pair_vector = IntPairVector()
-    for (elem1, elem2) in input_list:
+    for elem1, elem2 in input_list:
         int_pair_vector.append(IntPair(elem1, elem2))
     return int_pair_vector
 

@@ -101,7 +101,7 @@ void BiDirectional::runPreprocessing() {
   // No need to use elementary if no negative cost cycle is found, all
   // reasources have positive values, a callback is not registered and minimum
   // resources are not present.
-  if (params_ptr_->elementary) {
+  if (params_ptr_->elementary || params_ptr_->bounds_pruning) {
     detectNegativeCostCycle(graph_ptr_.get());
   }
   if (graph_ptr_->negative_cost_cycle_present == FALSE &&
@@ -117,15 +117,20 @@ void BiDirectional::runPreprocessing() {
     }
   }
 
+  if (params_ptr_->bounds_pruning &&
+      graph_ptr_->negative_cost_cycle_present == TRUE) {
+    SPDLOG_WARN("Negative cost cycle found, disabling bounds pruning.");
+    params_ptr_->setBoundsPruning(false);
+  }
   if (params_ptr_->bounds_pruning) {
     SPDLOG_INFO("Setting lower bounds.");
     if (params_ptr_->direction == BOTH || params_ptr_->direction == FWD) {
       lowerBoundWeight(
-          fwd_search_ptr_->lower_bound_weight.get(), *graph_ptr_, true);
+          fwd_search_ptr_->lower_bound_weight.get(), *graph_ptr_, false);
     }
     if (params_ptr_->direction == BOTH || params_ptr_->direction == BWD) {
       lowerBoundWeight(
-          bwd_search_ptr_->lower_bound_weight.get(), *graph_ptr_, false);
+          bwd_search_ptr_->lower_bound_weight.get(), *graph_ptr_, true);
     }
   }
 }
