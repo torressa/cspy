@@ -56,6 +56,13 @@ class TestsIssue114(TestingBase):
             alg, self.result_path, self.total_cost, self.consumed_resources, almost=True
         )
 
+    def test_backward(self):
+        alg = BiDirectional(self.G, self.max_res, self.min_res, direction="backward")
+        alg.run()
+        self.check_result(
+            alg, self.result_path, self.total_cost, self.consumed_resources, almost=True
+        )
+
 
 class TestsIssue114Dominance(TestingBase):
     """

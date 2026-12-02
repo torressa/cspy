@@ -241,6 +241,16 @@ Label processBwdLabel(
     const bool&                invert_min_res = false);
 
 /**
+ * Check resource feasibility of a complete label in the given direction.
+ * Backward labels carry the inverted monotone resource and need processing.
+ */
+bool checkGlobalFeasibility(
+    const Label&                     label,
+    const bidirectional::Directions& direction,
+    const std::vector<double>&       max_res,
+    const std::vector<double>&       min_res);
+
+/**
  * Check whether a pair of forward and backward labels are suitable for merging.
  * To be used before attempting to merge.
  */

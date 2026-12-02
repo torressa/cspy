@@ -525,11 +525,13 @@ void BiDirectional::updateBestLabels(
 
   bool stop = false;
   if (direction == FWD && lemon_id == graph_ptr_->sink.lemon_id &&
-      !candidate_label.checkFeasibility(max_res, min_res)) {
+      !labelling::checkGlobalFeasibility(
+          candidate_label, direction, max_res, min_res)) {
     stop = true;
   } else if (
       direction == BWD && lemon_id == graph_ptr_->source.lemon_id &&
-      !candidate_label.checkFeasibility(max_res, min_res)) {
+      !labelling::checkGlobalFeasibility(
+          candidate_label, direction, max_res, min_res)) {
     stop = true;
   }
   if (stop) {
@@ -561,7 +563,8 @@ void BiDirectional::saveCurrentBestLabel(const Directions& direction) {
     return;
   }
   // Check for global feasibility
-  if (!current_label_ptr->checkFeasibility(max_res, min_res)) {
+  if (!labelling::checkGlobalFeasibility(
+          *current_label_ptr, direction, max_res, min_res)) {
     return;
   }
   bool improvement_found = false;
@@ -624,6 +627,11 @@ void BiDirectional::postProcessing() {
             std::make_shared<labelling::Label>(labelling::processBwdLabel(
                 *bwd_search_ptr_->intermediate_label, max_res, min_res, true));
       }
+      if (!best_label_->partial_path.empty() &&
+          !best_label_->checkStPath(
+              graph_ptr_->source.user_id, graph_ptr_->sink.user_id)) {
+        best_label_ = std::make_shared<labelling::Label>();
+      }
     }
   } else {
     // final label contains the label that triggered the early termination
@@ -650,10 +658,12 @@ double BiDirectional::getUB() {
   const auto& bwd_best =
       bwd_search_ptr_->best_labels[graph_ptr_->source.lemon_id];
   // Upper bound must be a resource-feasible s-t path
-  if (fwd_best && fwd_best->checkFeasibility(max_res, min_res)) {
+  if (fwd_best &&
+      labelling::checkGlobalFeasibility(*fwd_best, FWD, max_res, min_res)) {
     UB = fwd_best->weight;
   }
-  if (bwd_best && bwd_best->checkFeasibility(max_res, min_res)) {
+  if (bwd_best &&
+      labelling::checkGlobalFeasibility(*bwd_best, BWD, max_res, min_res)) {
     if (bwd_best->weight < UB) {
       UB = bwd_best->weight;
     }

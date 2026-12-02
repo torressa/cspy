@@ -426,6 +426,18 @@ Label processBwdLabel(
       label.params_ptr);
 }
 
+bool checkGlobalFeasibility(
+    const Label&                     label,
+    const bidirectional::Directions& direction,
+    const std::vector<double>&       max_res,
+    const std::vector<double>&       min_res) {
+  if (direction == bidirectional::FWD) {
+    return label.checkFeasibility(max_res, min_res);
+  }
+  return processBwdLabel(label, max_res, min_res, true)
+      .checkFeasibility(max_res, min_res);
+}
+
 double getPhiValue(
     const labelling::Label&    fwd_label,
     const labelling::Label&    bwd_label,
