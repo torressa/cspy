@@ -5,7 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [unreleased]
+## [v1.1.0]
+
+### Changed
+
+ - `bounds_pruning` is now enabled by default.
+
+### Fixed
+
+ - `bounds_pruning` used the wrong direction
+ - Fixed #121
+ - Fixed #91
+ - Fixed #104
+ - Fixed #112
+ - Fixed #127
+
+### Added
+ - `multiple_paths` option to save all the resource feasible source-sink paths
+   found (single direction searches). Query them with `number_of_paths`,
+   `get_path(k)`, `get_total_cost(k)` and `get_consumed_resources(k)`.
+   Requested in #103 #105.
 
 ## [v1.0.4]
 
@@ -309,7 +328,8 @@ path using `networkx.shortest_simple_paths`.
 - Docstring modifications to include maths.
 - Updated README.
 
-[unreleased]: https://github.com/torressa/cspy/compare/v1.0.4...HEAD
+[unreleased]: https://github.com/torressa/cspy/compare/v1.1.0...HEAD
+[v1.1.0]: https://github.com/torressa/cspy/compare/v1.0.4...v1.1.0
 [v1.0.4]: https://github.com/torressa/cspy/compare/v1.0.3...v1.0.4
 [v1.0.3]: https://github.com/torressa/cspy/compare/v1.0.2...v1.0.3
 [v1.0.2]: https://github.com/torressa/cspy/compare/v1.0.1...v1.0.2
