@@ -1,6 +1,7 @@
 """
 Adapted from https://github.com/100/Solid/blob/master/Solid/ParticleSwarm.py
 """
+
 from time import time
 from math import sqrt
 from abc import ABCMeta
@@ -17,6 +18,8 @@ from cspy.algorithms.path_base import PathBase
 from cspy.checking import check_seed, check_time_limit_breached
 
 log = getLogger(__name__)
+
+CLAMP = 100
 
 
 class PSOLGENT(PathBase):
@@ -196,6 +199,7 @@ class PSOLGENT(PathBase):
             )
             self.pos = pos_new
             self.rands = new_rands
+            self.paths = paths_new
             self.fitness = self._get_fitness(self.paths)
             self._global_best()
             # Save best results
@@ -263,10 +267,13 @@ class PSOLGENT(PathBase):
         c = self.c1 + self.c2 + self.c3
         chi_1 = 2 / abs(2 - c - sqrt(pow(c, 2) - 4 * c))
         # Returns velocity
-        return (
-            chi_1 * (self.vel + (self.c1 * np.dot(u1, (self.best - self.pos))))
-            + (self.c2 * np.dot(u2, (self.global_best - self.pos)))
-            + (self.c3 * np.dot(u3, (self.local_best - self.pos)))
+        # The constriction factor applies to the whole velocity update, otherwise
+        # the c2 and c3 terms are unconstrained and the swarm diverges.
+        return chi_1 * (
+            self.vel
+            + self.c1 * np.dot(u1, (self.best - self.pos))
+            + self.c2 * np.dot(u2, (self.global_best - self.pos))
+            + self.c3 * np.dot(u3, (self.local_best - self.pos))
         )
 
     # also implicitly updates self.best_path
@@ -345,7 +352,9 @@ class PSOLGENT(PathBase):
 
     @staticmethod
     def _discretise_solution(member, rand):
-        sig = np.array(1 / (1 + np.exp(-member)))
+        member = np.where(member > CLAMP, CLAMP, member)
+        member = np.where(member < -CLAMP, -CLAMP, member)
+        sig = 1 / (1 + np.exp(-member))
         return (sig < rand) * 1
 
     def _update_current_nodes(self, arr):
@@ -443,7 +452,7 @@ class PSOLGENT(PathBase):
     def _local_search_2opt(self, solution):
         """
         2-opt heuristic.
-        In this implementation the number of iterations is by the the minimum
+        In this implementation the number of iterations is by the minimum
         between `max_localiter` and the number of iterations that would
         correspond for 2opt (try swapping every feasible pair in a path).
 
