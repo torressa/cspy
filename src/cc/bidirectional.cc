@@ -308,15 +308,11 @@ void BiDirectional::move(const Directions& direction) {
 }
 
 bool BiDirectional::terminate(const Directions& direction) {
-  // TODO: check if label exists in opposite direction, check if they can be
-  // merged and check if resulting label qualifies here
-  // if direction_in == BOTH && efficient_labels[opposite_dir].
-  if (params_ptr_->direction == BOTH && direction == FWD &&
-      !std::isnan(params_ptr_->threshold)) {
-    SPDLOG_DEBUG("Checking early termination");
-    bool terminate_both = checkTerminateBoth();
-    if (terminate_both)
-      return true;
+  if (params_ptr_->direction == BOTH && !std::isnan(params_ptr_->threshold) &&
+      checkTerminateBoth(direction)) {
+    terminated_early_w_st_path_           = true;
+    terminated_early_w_st_path_direction_ = NODIR;
+    return true;
   }
   // Check in direction
   Search* search_ptr = getSearchPtr(direction);
@@ -334,59 +330,67 @@ bool BiDirectional::terminate(
   return checkValidLabel(direction, label);
 }
 
-bool BiDirectional::checkTerminateBoth() {
-  int n = fwd_search_ptr_->current_label->vertex.lemon_id;
-  std::vector<labelling::Label> merged_labels_;
-  // for each label at the current node
-  for (auto fwd_iter = fwd_search_ptr_->efficient_labels[n].cbegin();
-       fwd_iter != fwd_search_ptr_->efficient_labels[n].cend();
-       ++fwd_iter) {
-    const labelling::Label& fwd_label = *fwd_iter;
-    // for each successor of n
-    for (LemonGraph::OutArcIt a(
-             *graph_ptr_->lemon_graph_ptr, graph_ptr_->getLNodeFromId(n));
+bool BiDirectional::checkTerminateBoth(const Directions& direction) {
+  Search*                 search_ptr = getSearchPtr(direction);
+  const labelling::Label& label      = *search_ptr->current_label;
+  const LemonNode& node = graph_ptr_->getLNodeFromId(label.vertex.lemon_id);
+  int              m;
+
+  if (search_ptr->stop) {
+    return false;
+  }
+  if (direction == FWD) {
+    // for each successor of the current node
+    for (LemonGraph::OutArcIt a(*graph_ptr_->lemon_graph_ptr, node);
          a != lemon::INVALID;
          ++a) {
-      const int&    m           = graph_ptr_->getId(graph_ptr_->head(a));
-      const double& edge_weight = graph_ptr_->getWeight(a);
-      if (checkVertexVisited(BWD, m) && m != graph_ptr_->source.lemon_id) {
-        // for each backward label at m
-        for (auto bwd_iter = bwd_search_ptr_->efficient_labels[m].cbegin();
-             bwd_iter != bwd_search_ptr_->efficient_labels[m].cend();
-             ++bwd_iter) {
-          const labelling::Label& bwd_label = *bwd_iter;
-          if (labelling::mergePreCheck(fwd_label, bwd_label, max_res)) {
-            const labelling::Label& merged_label = labelling::mergeLabels(
-                fwd_label,
-                bwd_label,
-                graph_ptr_->getAdjVertex(a, true),
-                graph_ptr_->sink,
-                max_res,
-                min_res);
-            SPDLOG_DEBUG("mgd = {}", merged_label.getString());
-            if (merged_label.vertex.lemon_id != -1 &&
-                merged_label.checkFeasibility(max_res, min_res) &&
-                labelling::halfwayCheck(merged_label, merged_labels_)) {
-              if (best_label_->vertex.lemon_id == -1 ||
-                  (merged_label.fullDominance(*best_label_, FWD) ||
-                   merged_label.weight < best_label_->weight)) {
-                // Save
-                best_label_ = std::make_shared<labelling::Label>(merged_label);
-                SPDLOG_INFO(
-                    "\t {} \t | \t {}", getElapsedTime(), best_label_->weight);
-                // Stop if time out or threshold found
-                if (terminate(FWD, *best_label_)) {
-                  terminated_early_w_st_path_           = true;
-                  terminated_early_w_st_path_direction_ = NODIR;
-                  SPDLOG_INFO("stopping early!");
-                  return true;
-                }
-              }
-            }
-            // add merged label to list
-            merged_labels_.push_back(merged_label);
-          }
-        }
+      m = graph_ptr_->getId(graph_ptr_->head(a));
+      if (m != graph_ptr_->source.lemon_id &&
+          checkJoin(direction, label, a, m)) {
+        return true;
+      }
+    }
+  } else {
+    // for each predecessor of the current node
+    for (LemonGraph::InArcIt a(*graph_ptr_->lemon_graph_ptr, node);
+         a != lemon::INVALID;
+         ++a) {
+      m = graph_ptr_->getId(graph_ptr_->tail(a));
+      if (m != graph_ptr_->sink.lemon_id && checkJoin(direction, label, a, m)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+bool BiDirectional::checkJoin(
+    const Directions&       direction,
+    const labelling::Label& label,
+    const LemonArc&         a,
+    const int&              m) {
+  Search*          other_ptr  = getSearchPtr(direction == FWD ? BWD : FWD);
+  const AdjVertex& adj_vertex = graph_ptr_->getAdjVertex(a, true);
+  const auto&      best       = other_ptr->best_labels[m];
+  labelling::Label merged_label;
+
+  // No label at m can give a path under the threshold
+  if (!best || label.weight + adj_vertex.weight + best->weight >
+                   params_ptr_->threshold) {
+    return false;
+  }
+  for (const labelling::Label& other_label : other_ptr->efficient_labels[m]) {
+    const labelling::Label& fwd_label = direction == FWD ? label : other_label;
+    const labelling::Label& bwd_label = direction == FWD ? other_label : label;
+    if (labelling::mergePreCheck(fwd_label, bwd_label, max_res)) {
+      merged_label = labelling::mergeLabels(
+          fwd_label, bwd_label, adj_vertex, graph_ptr_->sink, max_res, min_res);
+      if (merged_label.vertex.lemon_id != -1 &&
+          merged_label.checkThreshold(params_ptr_->threshold) &&
+          merged_label.checkFeasibility(max_res, min_res)) {
+        best_label_ = std::make_shared<labelling::Label>(merged_label);
+        SPDLOG_INFO("\t {} \t | \t {}", getElapsedTime(), best_label_->weight);
+        return true;
       }
     }
   }
@@ -812,16 +816,18 @@ void BiDirectional::joinLabels() {
   const double& HF      = std::min(max_res_curr_[c_res], min_res_curr_[c_res]);
   auto          fwd_min = std::make_unique<double>();
   auto          bwd_min = std::make_unique<double>();
-  // lower bounds on forward and backward labels
-  getMinimumWeights(fwd_min.get(), bwd_min.get());
   // lower bound on the weight added to a forward label by the edge to the next
   // vertex and the backward label there (the sink label has weight 0)
   double min_edge_weight = std::numeric_limits<double>::infinity();
+  double join_min;
+
+  // lower bounds on forward and backward labels
+  getMinimumWeights(fwd_min.get(), bwd_min.get());
   for (LemonGraph::ArcIt a(*graph_ptr_->lemon_graph_ptr); a != lemon::INVALID;
        ++a) {
     min_edge_weight = std::min(min_edge_weight, graph_ptr_->getWeight(a));
   }
-  const double join_min = std::min(*bwd_min, 0.0) + min_edge_weight;
+  join_min = std::min(*bwd_min, 0.0) + min_edge_weight;
 
   std::vector<labelling::Label> merged_labels_;
 

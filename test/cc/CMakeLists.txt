@@ -35,6 +35,7 @@ else()
     test_issue69.cc
     test_issue89.cc
     test_issue90.cc
+    test_issue91.cc
     test_issue94.cc
     test_issue103.cc
     test_issue104.cc

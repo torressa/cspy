@@ -212,7 +212,24 @@ class BiDirectional {
   bool terminate(const Directions& direction, const labelling::Label& label);
   /// @overload to just use current intermediate_label in direction
   bool terminate(const Directions& direction);
-  bool checkTerminateBoth();
+  /**
+   * Joins the label that is next to be processed in `direction` with the
+   * labels found in the opposite direction, using the edges between them.
+   * Returns true (and saves the label) if one of them is a resource feasible
+   * source-sink path with weight under the threshold. Without this, the labels
+   * of both directions are only joined at the end of the search.
+   */
+  bool checkTerminateBoth(const Directions& direction);
+  /**
+   * Joins `label` (next to be processed in `direction`) with the labels of the
+   * opposite direction at `m`, the other end of the edge `a`. Saves the first
+   * resource feasible path with weight under the threshold and returns true.
+   */
+  bool checkJoin(
+      const Directions&       direction,
+      const labelling::Label& label,
+      const LemonArc&         a,
+      const int&              m);
 
   /* checks */
 

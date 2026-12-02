@@ -63,9 +63,10 @@ TEST_F(TestIssue103, testBackward) {
 }
 
 TEST_F(TestIssue103, testNegativeCostPaths) {
+  int number_negative = 0;
+
   bidirectional->setDirection("forward");
   bidirectional->run();
-  int number_negative = 0;
   for (int k = 0; k < bidirectional->getNumberOfPaths(); ++k) {
     if (bidirectional->getTotalCostk(k) < 0)
       ++number_negative;
