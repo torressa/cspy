@@ -12,7 +12,8 @@ target_include_directories(
   BiDirectionalCpp
   PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}>
          $<BUILD_INTERFACE:${PROJECT_BINARY_DIR}>
-         $<BUILD_INTERFACE:${spdlog_SOURCE_DIR}/include>)
+         $<BUILD_INTERFACE:${spdlog_SOURCE_DIR}/include>
+         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/cspy>)
 
 target_compile_features(BiDirectionalCpp PUBLIC cxx_std_20)
 
@@ -22,14 +23,10 @@ target_compile_options(BiDirectionalCpp
 
 set_target_properties(BiDirectionalCpp PROPERTIES CXX_EXTENSIONS TRUE
                                                   VERSION ${PROJECT_VERSION})
-set_target_properties(
-  BiDirectionalCpp
-  PROPERTIES CXX_EXTENSIONS TRUE
-             VERSION ${PROJECT_VERSION}
-             PUBLIC_HEADER "${CMAKE_CURRENT_BINARY_DIR}/config.h"
-             VERSION ${PROJECT_VERSION})
 
-target_link_libraries(BiDirectionalCpp PRIVATE LEMON::LEMON)
+# LEMON headers are part of the public headers
+target_link_libraries(BiDirectionalCpp PUBLIC $<BUILD_INTERFACE:LEMON::LEMON>
+                                              $<INSTALL_INTERFACE:lemon::lemon>)
 
 add_library(${PROJECT_NAME}::BiDirectionalCpp ALIAS BiDirectionalCpp)
 
@@ -38,8 +35,17 @@ include(GNUInstallDirs)
 install(
   TARGETS BiDirectionalCpp
   EXPORT ${PROJECT_NAME}Targets
-  PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/bidirectional
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} # RUNTIME DESTINATION
           # ${CMAKE_INSTALL_BINDIR}
 )
+install(
+  FILES bidirectional.h
+        digraph.h
+        labelling.h
+        params.h
+        preprocessing.h
+        ref_callback.h
+        search.h
+        ${CMAKE_CURRENT_BINARY_DIR}/config.h
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/cspy/src/cc)

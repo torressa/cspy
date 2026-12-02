@@ -192,6 +192,27 @@ To run the tests first, clone the repository into a path in your machine `~/path
 git clone https://github.com/torressa/cspy.git ~/path/newfolder
 ```
 
+#### Using cspy as a C++ library
+
+To use `cspy` from your own C++ CMake project, use `FetchContent` (it also builds LEMON and spdlog):
+
+`CMakeLists.txt`:
+
+```cmake
+cmake_minimum_required(VERSION 3.14)
+project(example CXX)
+
+include(FetchContent)
+FetchContent_Declare(
+  cspy
+  GIT_REPOSITORY "https://github.com/torressa/cspy"
+  GIT_TAG "master")
+FetchContent_MakeAvailable(cspy)
+
+add_executable(example main.cc)
+target_link_libraries(example PRIVATE cspy::BiDirectionalCpp)
+```
+
 #### Running the Cpp tests
 
 ```

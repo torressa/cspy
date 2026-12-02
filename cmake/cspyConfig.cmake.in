@@ -1,3 +1,20 @@
-# CMakeSwig CMake configuration file
+@PACKAGE_INIT@
 
-include("${CMAKE_CURRENT_LIST_DIR}/CMakeSwigTargets.cmake")
+include(CMakeFindDependencyMacro)
+
+if(NOT TARGET lemon::lemon)
+  find_path(LEMON_INCLUDE_DIR lemon/core.h)
+  find_library(LEMON_LIBRARY NAMES lemon emon)
+  if(NOT LEMON_INCLUDE_DIR OR NOT LEMON_LIBRARY)
+    set(cspy_FOUND FALSE)
+    set(cspy_NOT_FOUND_MESSAGE "LEMON not found (set CMAKE_PREFIX_PATH)")
+    return()
+  endif()
+  add_library(lemon::lemon UNKNOWN IMPORTED)
+  set_target_properties(
+    lemon::lemon PROPERTIES IMPORTED_LOCATION "${LEMON_LIBRARY}"
+                            INTERFACE_INCLUDE_DIRECTORIES "${LEMON_INCLUDE_DIR}")
+endif()
+find_dependency(spdlog)
+
+include("${CMAKE_CURRENT_LIST_DIR}/cspyTargets.cmake")
