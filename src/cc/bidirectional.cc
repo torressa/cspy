@@ -744,6 +744,14 @@ void BiDirectional::joinLabels() {
   auto          bwd_min = std::make_unique<double>();
   // lower bounds on forward and backward labels
   getMinimumWeights(fwd_min.get(), bwd_min.get());
+  // lower bound on the weight added to a forward label by the edge to the next
+  // vertex and the backward label there (the sink label has weight 0)
+  double min_edge_weight = std::numeric_limits<double>::infinity();
+  for (LemonGraph::ArcIt a(*graph_ptr_->lemon_graph_ptr); a != lemon::INVALID;
+       ++a) {
+    min_edge_weight = std::min(min_edge_weight, graph_ptr_->getWeight(a));
+  }
+  const double join_min = std::min(*bwd_min, 0.0) + min_edge_weight;
 
   std::vector<labelling::Label> merged_labels_;
 
@@ -751,7 +759,7 @@ void BiDirectional::joinLabels() {
   for (const int& n : fwd_search_ptr_->visited_vertices) {
     // if bound check fwd_label
     if (n != graph_ptr_->sink.lemon_id && fwd_search_ptr_->best_labels[n] &&
-        fwd_search_ptr_->best_labels[n]->weight + *bwd_min <= UB) {
+        fwd_search_ptr_->best_labels[n]->weight + join_min <= UB) {
       // for each forward label at n
       for (auto fwd_iter = fwd_search_ptr_->efficient_labels[n].cbegin();
            fwd_iter != fwd_search_ptr_->efficient_labels[n].cend();
@@ -759,7 +767,7 @@ void BiDirectional::joinLabels() {
         const labelling::Label& fwd_label = *fwd_iter;
         // if bound check fwd_label
         if (fwd_label.resource_consumption[c_res] <= HF &&
-            fwd_label.weight + *bwd_min <= UB) {
+            fwd_label.weight + join_min <= UB) {
           // for each successor of n
           for (LemonGraph::OutArcIt a(
                    *graph_ptr_->lemon_graph_ptr, graph_ptr_->getLNodeFromId(n));
