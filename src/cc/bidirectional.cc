@@ -161,8 +161,12 @@ void BiDirectional::initSearch(const Directions& direction) {
 }
 
 void BiDirectional::initResourceBounds() {
+  int critical_res = params_ptr_->critical_res;
   max_res_curr_ = max_res;
   min_res_curr_ = min_res;
+
+  // Fix #114
+  min_res_curr_[critical_res] = std::min(0.0, min_res[critical_res]);
 }
 
 void BiDirectional::initLabels(const Directions& direction) {
@@ -684,8 +688,8 @@ void BiDirectional::joinLabels() {
   // for each vertex visited forward
   for (const int& n : fwd_search_ptr_->visited_vertices) {
     // if bound check fwd_label
-    if (fwd_search_ptr_->best_labels[n]->weight + *bwd_min <= UB &&
-        n != graph_ptr_->sink.lemon_id) {
+    if (n != graph_ptr_->sink.lemon_id && fwd_search_ptr_->best_labels[n] &&
+        fwd_search_ptr_->best_labels[n]->weight + *bwd_min <= UB) {
       // for each forward label at n
       for (auto fwd_iter = fwd_search_ptr_->efficient_labels[n].cbegin();
            fwd_iter != fwd_search_ptr_->efficient_labels[n].cend();
