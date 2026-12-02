@@ -333,7 +333,10 @@ void BiDirectional::updateCurrentLabel(const Directions& direction) {
     search_ptr->replaceCurrentLabel(std::move(new_label));
     // Update unprocessed label counter
     search_ptr->unprocessed_count = search_ptr->unprocessed_labels->size();
-    SPDLOG_DEBUG("{} left in {}", search_ptr->unprocessed_count, direction);
+    SPDLOG_DEBUG(
+        "{} left in {}",
+        search_ptr->unprocessed_count,
+        static_cast<int>(direction));
   } else {
     search_ptr->stop = true;
   }
