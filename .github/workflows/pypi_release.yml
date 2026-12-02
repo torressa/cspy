@@ -4,92 +4,85 @@ on:
   release:
     types:
       - published
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag/release to build (default: the selected branch)"
+        required: false
+        default: ""
+      publish:
+        description: "Publish the built wheels to PyPI"
+        type: boolean
+        default: false
   push:
     branches:
       - master
 
-
 jobs:
-  # from:
-  # https://github.com/bitcoindevkit/bdk-python/blob/master/.github/workflows/build.yml
-  # MIT
-  build-manylinux2014-x86_64-wheel:
-    name: 'Build Manylinux 2014 x86_64 wheel'
+  linux-build:
+    name: Linux wheel (${{ matrix.python }})
     runs-on: ubuntu-latest
-    container:
-      image: quay.io/pypa/manylinux2014_x86_64
-      env:
-        PLAT: manylinux2014_x86_64
-        PYBIN: '/opt/python/${{ matrix.python }}/bin'
     strategy:
       fail-fast: false
       matrix:
-        python: # Update this list whenever the docker image is updated (check /opt/python/)
-          - cp38-cp38
-          - cp39-cp39
-          - cp310-cp310
+        python:
           - cp311-cp311
           - cp312-cp312
+          - cp313-cp313
+          - cp314-cp314
+          - cp315-cp315
     steps:
-      - uses: actions/checkout@v2
-      - name: Install python3-devel
-        run: yum install -y python3-devel wget
-      - name: Install SWIG
-        run: |
-          git clone https://github.com/swig/swig.git --branch v4.0.2
-          cd swig
-          ./autogen.sh
-          ./configure
-          make
-          make install
-          cd ..
-          rm -rf swig/
-      - name: Configure
-        run: |
-          cmake -S . -Bbuild -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON \
-            -DBUILD_PYTHON=ON -DBUILD_SHARED_LIBS=ON \
-            -DPython3_ROOT_DIR="/usr/" -DPython3_FIND_STRATEGY="LOCATION"
-      - name: Build
-        run: cmake --build build --config Release --target all -v
-      - name: install requirements
-        run: ${PYBIN}/pip install -r python/requirements.dev.txt
-      - name: build wheel
-        run: ${PYBIN}/pip wheel build/python/ --no-deps -w build/python/wheelhouse
-      - name: repair wheel
-        run: auditwheel repair build/python/wheelhouse/* --plat "$PLAT" -w build/python/wheelhouse-repaired
-      - name: test
-        run: |
-          "${PYBIN}/pip" install cspy --no-index -f build/python/wheelhouse-repaired/
-          "${PYBIN}/python3" -m unittest discover -s test/python/
-      - name: upload artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: linux-wheels
-          path: build/python/wheelhouse-repaired/
-        continue-on-error: true
+          ref: ${{ inputs.tag || github.ref }}
+      - name: Build, repair and test wheel
+        run: |
+          docker run --rm -v "$PWD":/io -w /io \
+            -e PYBIN=/opt/python/${{ matrix.python }}/bin \
+            -e PLAT=manylinux_2_28_x86_64 \
+            quay.io/pypa/manylinux_2_28_x86_64 \
+            bash -euxo pipefail -c '
+              dnf install -y swig
+              "${PYBIN}/pip" install -r python/requirements.dev.txt wheel auditwheel
+              cmake -S . -Bbuild -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON \
+                -DBUILD_PYTHON=ON -DBUILD_SHARED_LIBS=ON \
+                -DPython3_ROOT_DIR="$(dirname ${PYBIN})" -DPython3_FIND_STRATEGY=LOCATION
+              cmake --build build --config Release --target all -v
+              "${PYBIN}/pip" wheel build/python/ --no-deps -w build/python/wheelhouse
+              "${PYBIN}/auditwheel" repair build/python/wheelhouse/*.whl --plat "$PLAT" \
+                -w build/python/wheelhouse-repaired
+              "${PYBIN}/pip" install cspy --no-index -f build/python/wheelhouse-repaired/
+              "${PYBIN}/python3" -m unittest discover -s test/python/
+            '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-linux-${{ matrix.python }}
+          path: build/python/wheelhouse-repaired/*.whl
+          if-no-files-found: error
 
   macos-build:
+    name: macOS wheel (${{ matrix.os }}, py${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-12, macos-13, macos-14]
-        python-version: [3.8, 3.9, "3.10", "3.11", "3.12"]
+        os: [macos-15-intel, macos-14] # x86_64, arm64
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install swig
-        run: |
-          brew update
-          brew install swig
+        run: brew install swig
       - name: Configure
         run: |
-          echo $pythonLocation
-          echo $pythonVersion
-          cmake -S . -Bbuild -DBUILD_TESTING=ON -DBUILD_PYTHON=ON -DBUILD_SHARED_LIBS=ON -DPython3_ROOT_DIR=${pythonLocation} -DPython_ROOT_DIR=${pythonLocation} -DPython3_FIND_STRATEGY=LOCATION
+          cmake -S . -Bbuild -DBUILD_TESTING=ON -DBUILD_PYTHON=ON -DBUILD_SHARED_LIBS=ON \
+            -DPython3_ROOT_DIR=${pythonLocation} -DPython_ROOT_DIR=${pythonLocation} \
+            -DPython3_FIND_STRATEGY=LOCATION
       - name: Build
         run: cmake --build build --config Release --target all -v
       - name: Fix wheel and run python tests
@@ -99,75 +92,65 @@ jobs:
           delocate-wheel -w wheelhouse -v build/python/dist/*.whl
           cd build
           ctest --verbose -R python_unittest
-      - name: upload artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: macos-wheels
-          path: wheelhouse/
-        continue-on-error: true
+          name: wheels-macos-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: wheelhouse/*.whl
+          if-no-files-found: error
 
   windows-build:
-    runs-on: windows-2019
-    env:
-      TWINE_USERNAME: "__token__"
-      TWINE_PASSWORD: ${{ secrets.PYPI_API_KEY }}
+    name: Windows wheel (py${{ matrix.python-version }})
+    runs-on: windows-2022
     strategy:
       fail-fast: false
       matrix:
-        python-version: [3.8, 3.9, "3.10", "3.11", "3.12"]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install swig
+        run: choco install swig --yes --no-progress
       - name: Configure
-        run: cmake -S. -Bbuild -G "Visual Studio 16 2019" -DCMAKE_BUILD_TYPE=Release -DBUILD_PYTHON=ON -DBUILD_TESTING=ON -DPython3_ROOT_DIR=$env:pythonLocation -DPython_ROOT_DIR=$env:pythonLocation -DPython3_FIND_STRATEGY=LOCATION -DPython3_FIND_REGISTRY=LAST
+        run: cmake -S. -Bbuild -G "Visual Studio 17 2022" -DCMAKE_BUILD_TYPE=Release -DBUILD_PYTHON=ON -DBUILD_TESTING=ON -DPython3_ROOT_DIR=$env:pythonLocation -DPython_ROOT_DIR=$env:pythonLocation -DPython3_FIND_STRATEGY=LOCATION -DPython3_FIND_REGISTRY=LAST
       - name: Build
         run: cmake --build build --config Release --target ALL_BUILD -- /verbosity:normal /maxcpucount
       - name: Run python tests
         run: |
           cd build
           ctest -C Release --verbose
-      - name: upload artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: windows-wheels
-          path: build/python/dist/
-        continue-on-error: true
+          name: wheels-windows-py${{ matrix.python-version }}
+          path: build/python/dist/*.whl
+          if-no-files-found: error
 
   pypi-publish:
     name: Upload release to PyPI
-    needs: [build-manylinux2014-x86_64-wheel, macos-build, windows-build]
+    # Publish on a GitHub release, or on a manual run with publish=true
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+    needs: [linux-build, macos-build, windows-build]
     runs-on: ubuntu-latest
     environment:
       name: pypi
       url: https://pypi.org/p/cspy
     permissions:
-      id-token: write  # IMPORTANT: this permission is mandatory for trusted publishing
+      id-token: write # mandatory for trusted publishing
     steps:
-    # retrieve your distributions here
-    - uses: actions/download-artifact@v4
-      with:
-        name: linux-wheels
-        path: allwheels
-    - name: Display structure of Linux wheels
-      run: ls -R allwheels
-    - uses: actions/download-artifact@v4
-      with:
-        name: macos-wheels
-        path: allwheels
-    - uses: actions/download-artifact@v4
-      with:
-        name: windows-wheels
-        path: allwheels
-    - name: Display allwheels dir
-      run: ls -R allwheels
-      
-    - name: Publish package distributions to PyPI
-      uses: pypa/gh-action-pypi-publish@release/v1
-      with:
-        packages-dir: allwheels 
-        verbose: true
-        skip-existing: true
-        password: ${{ secrets.PYPI_API_KEY }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheels-*
+          path: allwheels
+          merge-multiple: true
+      - name: List wheels
+        run: ls -R allwheels
+      - name: Publish package distributions to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: allwheels
+          verbose: true
+          skip-existing: true
