@@ -81,6 +81,14 @@ class BiDirectional {
   std::vector<double> getConsumedResources() const;
   /// Return the total cost
   double getTotalCost() const;
+  /// Return the number of paths found, needs multiple_paths
+  int getNumberOfPaths() const;
+  /// Return the k-th path found (0 is the cheapest), needs multiple_paths
+  std::vector<int> getPathk(const int& k) const;
+  /// Return the consumed resources of the k-th path
+  std::vector<double> getConsumedResourcesk(const int& k) const;
+  /// Return the total cost of the k-th path
+  double getTotalCostk(const int& k) const;
   /// After running the algorithm, one can check if critical resource is tight
   /// (difference between final resource and maximum) and prints a message if it
   /// doesn't match to the one chosen in Params.
@@ -115,6 +123,10 @@ class BiDirectional {
   /// @see bidirectional::Params
   void setBoundsPruning(const bool& bounds_pruning_in) {
     params_ptr_->setBoundsPruning(bounds_pruning_in);
+  }
+  /// @see bidirectional::Params
+  void setMultiplePaths(const bool& multiple_paths_in) {
+    params_ptr_->setMultiplePaths(multiple_paths_in);
   }
   /// @see bidirectional::Params and getCriticalRes
   void setFindCriticalRes(const bool& find_critical_res_in) {
@@ -155,6 +167,8 @@ class BiDirectional {
 
   /// Final best label (merged or otherwise)
   std::shared_ptr<labelling::Label> best_label_;
+  /// Resource feasible source-sink labels found, sorted by weight
+  std::vector<labelling::Label> all_labels_;
 
   std::unique_ptr<Search> fwd_search_ptr_, bwd_search_ptr_;
 
@@ -282,6 +296,8 @@ class BiDirectional {
    * or, calls joinLabels to merge forward + backward labels
    */
   void postProcessing();
+  /// Saves the resource feasible source-sink labels of a single direction
+  void saveAllLabels();
 
   /**
    * get upper bound using a valid source-sink path (minimum of both forward

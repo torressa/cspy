@@ -44,6 +44,7 @@ using namespace bidirectional;
 %rename("%s") bidirectional::BiDirectional::setThreshold;
 %rename("%s") bidirectional::BiDirectional::setElementary;
 %rename("%s") bidirectional::BiDirectional::setBoundsPruning;
+%rename("%s") bidirectional::BiDirectional::setMultiplePaths;
 %rename("%s") bidirectional::BiDirectional::setFindCriticalRes;
 %rename("%s") bidirectional::BiDirectional::setCriticalRes;
 %rename("%s") bidirectional::BiDirectional::setREFCallback;
@@ -51,6 +52,10 @@ using namespace bidirectional;
 /* Expose getters */
 %rename("%s") bidirectional::BiDirectional::getPath;
 %rename("%s") bidirectional::BiDirectional::getTotalCost;
+%rename("%s") bidirectional::BiDirectional::getNumberOfPaths;
+%rename("%s") bidirectional::BiDirectional::getPathk;
+%rename("%s") bidirectional::BiDirectional::getConsumedResourcesk;
+%rename("%s") bidirectional::BiDirectional::getTotalCostk;
 %rename("%s") bidirectional::BiDirectional::getConsumedResources;
 %rename("%s") bidirectional::BiDirectional::checkCriticalRes;
 

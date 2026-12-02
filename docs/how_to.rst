@@ -61,6 +61,30 @@ i.e. they provide fast and approximate solutions to the CSP problem.
 
 If you are interested in custom resource extension functions, see the `REFs`_ section.
 
+Multiple Paths
+~~~~~~~~~~~~~~
+
+By default, :class:`BiDirectional` returns a single path, the cheapest one.
+Some applications, such as column generation, can use every resource feasible path found by the search.
+To do so, run a single direction search (``direction="forward"``) with ``multiple_paths=True``.
+
+For example, to collect all the paths with negative cost,
+
+.. code-block:: python
+
+        >>> alg = BiDirectional(
+        ...     G, max_res, min_res, direction="forward", multiple_paths=True
+        ... )
+        >>> alg.run()
+        >>> negative_cost_paths = [
+        ...     alg.get_path(k)
+        ...     for k in range(alg.number_of_paths)
+        ...     if alg.get_total_cost(k) < 0
+        ... ]
+
+Note that paths that are dominated by others are not included, and ``bounds_pruning`` is not used when this option is set.
+The option is not available for ``direction="both"``.
+
 Examples
 ~~~~~~~~
 

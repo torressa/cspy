@@ -41,6 +41,9 @@ class Params {
   bool elementary = false;
   /// bool with whether 2-cycles should be eliminated for non-elementary RCSPP
   bool two_cycle_elimination = false;
+  /// bool with whether all resource feasible source-sink paths found are
+  /// returned. Only for single direction searches.
+  bool multiple_paths = false;
   /// bool with whether lower bounds based on shortest paths are used to prune
   /// labels. Disabled if a negative cost cycle is found.
   bool bounds_pruning = true;
@@ -79,6 +82,9 @@ class Params {
   };
   void setBoundsPruning(const bool& bounds_pruning_in) {
     bounds_pruning = bounds_pruning_in;
+  }
+  void setMultiplePaths(const bool& multiple_paths_in) {
+    multiple_paths = multiple_paths_in;
   }
   void setFindCriticalRes(const bool& find_critical_res_in) {
     find_critical_res = find_critical_res_in;

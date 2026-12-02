@@ -53,6 +53,22 @@ double BiDirectional::getTotalCost() const {
   return best_label_->weight;
 }
 
+int BiDirectional::getNumberOfPaths() const {
+  return all_labels_.size();
+}
+
+std::vector<int> BiDirectional::getPathk(const int& k) const {
+  return all_labels_.at(k).partial_path;
+}
+
+std::vector<double> BiDirectional::getConsumedResourcesk(const int& k) const {
+  return all_labels_.at(k).resource_consumption;
+}
+
+double BiDirectional::getTotalCostk(const int& k) const {
+  return all_labels_.at(k).weight;
+}
+
 void BiDirectional::checkCriticalRes() const {
   const std::vector<double>& res      = best_label_->resource_consumption;
   double                     min_diff = std::numeric_limits<double>::infinity();
@@ -366,7 +382,7 @@ bool BiDirectional::checkPrimalBound(
   Search* search_ptr = getSearchPtr(direction);
   const std::unique_ptr<std::vector<double>>& lower_bound_weight =
       search_ptr->lower_bound_weight;
-  if (!params_ptr_->bounds_pruning) {
+  if (!params_ptr_->bounds_pruning || params_ptr_->multiple_paths) {
     return false;
   }
   if (!std::isnan(primal_st_bound_) &&
@@ -632,6 +648,9 @@ void BiDirectional::postProcessing() {
               graph_ptr_->source.user_id, graph_ptr_->sink.user_id)) {
         best_label_ = std::make_shared<labelling::Label>();
       }
+      if (params_ptr_->multiple_paths) {
+        saveAllLabels();
+      }
     }
   } else {
     // final label contains the label that triggered the early termination
@@ -648,6 +667,27 @@ void BiDirectional::postProcessing() {
   SPDLOG_INFO(
       "************************************************************************"
       "********");
+}
+
+void BiDirectional::saveAllLabels() {
+  const Directions& direction = params_ptr_->direction;
+  const Vertex&     end_vertex =
+      direction == FWD ? graph_ptr_->sink : graph_ptr_->source;
+  for (const labelling::Label& label :
+       getSearchPtr(direction)->efficient_labels[end_vertex.lemon_id]) {
+    if (labelling::checkGlobalFeasibility(label, direction, max_res, min_res)) {
+      all_labels_.push_back(
+          direction == FWD
+              ? label
+              : labelling::processBwdLabel(label, max_res, min_res, true));
+    }
+  }
+  std::sort(
+      all_labels_.begin(),
+      all_labels_.end(),
+      [](const labelling::Label& a, const labelling::Label& b) {
+        return a.weight < b.weight;
+      });
 }
 
 double BiDirectional::getUB() {

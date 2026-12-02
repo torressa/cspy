@@ -86,6 +86,30 @@ class BiDirectional:
     two_cycle_elimination: bool, optional
         whether 2-cycles should be eliminated for non-elementary RCSPP
 
+    multiple_paths : bool, optional
+        whether all the resource feasible source-sink paths found are saved,
+        and not just the best one. After running, ``number_of_paths`` gives
+        how many there are (sorted by cost), and ``get_path(k)``,
+        ``get_total_cost(k)`` and ``get_consumed_resources(k)`` return the
+        k-th one. Only for ``direction`` "forward" or "backward". Paths
+        dominated by others are not included, and ``bounds_pruning`` is not
+        used.
+        For example, to get all the paths with negative cost,
+
+        .. code-block:: python
+
+            alg = BiDirectional(
+                G, max_res, min_res, direction="forward", multiple_paths=True
+            )
+            alg.run()
+            negative_cost_paths = [
+                alg.get_path(k)
+                for k in range(alg.number_of_paths)
+                if alg.get_total_cost(k) < 0
+            ]
+
+        Default : False
+
     .. _REFs : https://cspy.readthedocs.io/en/latest/ref.html
     .. _Tilk 2017: https://www.sciencedirect.com/science/article/pii/S0377221717302035
     .. _Righini and Salani (2006): https://www.sciencedirect.com/science/article/pii/S1572528606000417
@@ -108,9 +132,16 @@ class BiDirectional:
         # seed: Union[int] = None,
         REF_callback: Optional[REFCallback] = None,
         two_cycle_elimination: Optional[bool] = False,
+        multiple_paths: Optional[bool] = False,
     ):
         # Check inputs
         check(G, max_res, min_res, direction, REF_callback, __name__)
+        if multiple_paths and direction == "both":
+            raise Exception(
+                "multiple_paths needs direction 'forward' or 'backward' ({})".format(
+                    __name__
+                )
+            )
         # check_seed(seed, __name__)
         # Preprocess and save graph
         self.G: DiGraph = preprocess_graph(
@@ -162,6 +193,8 @@ class BiDirectional:
         #     self.bidirectional_cpp.setSeed(seed)
         if isinstance(two_cycle_elimination, bool) and two_cycle_elimination:
             self.bidirectional_cpp.setTwoCycleElimination(True)
+        if isinstance(multiple_paths, bool) and multiple_paths:
+            self.bidirectional_cpp.setMultiplePaths(True)
 
     def run(self):
         "Run the algorithm in series"
@@ -195,6 +228,31 @@ class BiDirectional:
             return list(res)
         else:
             return None
+
+    @property
+    def number_of_paths(self):
+        """Get the number of paths found (needs ``multiple_paths``)."""
+        return self.bidirectional_cpp.getNumberOfPaths()
+
+    def get_path(self, k):
+        """Get list with nodes in the k-th path, sorted by cost."""
+        self._check_path_index(k)
+        path = self.bidirectional_cpp.getPathk(k)
+        return [self.G.nodes[p]["original_label"] for p in path]
+
+    def get_total_cost(self, k):
+        """Get accumulated cost along the k-th path."""
+        self._check_path_index(k)
+        return self.bidirectional_cpp.getTotalCostk(k)
+
+    def get_consumed_resources(self, k):
+        """Get accumulated resources consumed along the k-th path."""
+        self._check_path_index(k)
+        return list(self.bidirectional_cpp.getConsumedResourcesk(k))
+
+    def _check_path_index(self, k):
+        if not 0 <= k < self.number_of_paths:
+            raise IndexError("path index out of range")
 
     def check_critical_res(self):
         """After running the algorithm, one can check if critical resource is

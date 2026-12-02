@@ -36,6 +36,7 @@ else()
     test_issue89.cc
     test_issue90.cc
     test_issue94.cc
+    test_issue103.cc
     test_issue114.cc)
 endif()
 
