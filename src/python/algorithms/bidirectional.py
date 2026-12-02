@@ -61,9 +61,8 @@ class BiDirectional:
 
     bounds_pruning : bool, optional
         whether lower bounds based on shortest paths are used when pruning labels
-        using primal bounds.
-        Note this is an experimental feature. See issues.
-        Default: False
+        using primal bounds. Disabled if the graph has a negative cost cycle.
+        Default: True
 
     find_critical_res : bool, optional
         bool with whether critical resource is found at the preprocessing stage.
@@ -103,7 +102,7 @@ class BiDirectional:
         time_limit: Optional[Union[float, int]] = None,
         threshold: Optional[float] = None,
         elementary: Optional[bool] = False,
-        bounds_pruning: Optional[bool] = False,
+        bounds_pruning: Optional[bool] = True,
         find_critical_res: Optional[bool] = False,
         critical_res: Optional[int] = None,
         # seed: Union[int] = None,

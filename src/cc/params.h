@@ -39,8 +39,8 @@ class Params {
   /// bool with whether 2-cycles should be eliminated for non-elementary RCSPP
   bool two_cycle_elimination = false;
   /// bool with whether lower bounds based on shortest paths are used to prune
-  /// labels. Experimental!
-  bool bounds_pruning = false;
+  /// labels. Disabled if a negative cost cycle is found.
+  bool bounds_pruning = true;
   /// bool with whether critical resource is found at the preprocessing stage.
   /// @see getCriticalRes. overrides critical_res value. Default false.
   bool find_critical_res = false;
