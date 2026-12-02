@@ -208,8 +208,11 @@ bool Label::checkSameFeasibleExtension(const Label& other) const {
 bool Label::checkDominance(
     const Label&                     other,
     const bidirectional::Directions& direction) const {
-  const int& resource_size = resource_consumption.size();
-  const int& c_res         = params_ptr->critical_res;
+  const int&                 resource_size = resource_consumption.size();
+  const int&                 c_res         = params_ptr->critical_res;
+  const std::vector<double>& max_res       = params_ptr->max_res;
+  const std::vector<double>& min_res       = params_ptr->min_res;
+  const bool                 bounded = !min_res.empty() && !max_res.empty();
 
   if (weight == other.weight) {
     // Check if all resources are equal
@@ -232,6 +235,10 @@ bool Label::checkDominance(
       if (resource_consumption[i] > other.resource_consumption[i]) {
         return false;
       }
+      if (bounded && resource_consumption[i] < min_res[i] &&
+          resource_consumption[i] != other.resource_consumption[i]) {
+        return false;
+      }
     }
   } else {
     // Backward
@@ -239,11 +246,20 @@ bool Label::checkDominance(
     if (resource_consumption[c_res] < other.resource_consumption[c_res]) {
       return false;
     }
+    if (bounded &&
+        max_res[c_res] - resource_consumption[c_res] < min_res[c_res] &&
+        resource_consumption[c_res] != other.resource_consumption[c_res]) {
+      return false;
+    }
     // Compare the rest
     for (int i = 0; i < resource_size; i++) {
       // Exclude critical_res
       if (i != c_res) {
         if (resource_consumption[i] > other.resource_consumption[i]) {
+          return false;
+        }
+        if (bounded && resource_consumption[i] < min_res[i] &&
+            resource_consumption[i] != other.resource_consumption[i]) {
           return false;
         }
       }

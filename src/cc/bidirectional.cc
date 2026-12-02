@@ -28,6 +28,8 @@ BiDirectional::BiDirectional(
               sink_id)),
       fwd_search_ptr_(std::make_unique<bidirectional::Search>(FWD)),
       bwd_search_ptr_(std::make_unique<bidirectional::Search>(BWD)) {
+  params_ptr_->max_res = max_res_in;
+  params_ptr_->min_res = min_res_in;
 #if SPDLOG_ACTIVE_LEVEL == SPDLOG_LEVEL_DEBUG
   // Needed as not printed otherwise
   spdlog::set_level(spdlog::level::debug);

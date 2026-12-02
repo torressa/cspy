@@ -35,7 +35,8 @@ else()
     test_issue69.cc
     test_issue89.cc
     test_issue90.cc
-    test_issue94.cc)
+    test_issue94.cc
+    test_issue114.cc)
 endif()
 
 # note: macOS is APPLE and also UNIX !

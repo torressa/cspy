@@ -34,6 +34,9 @@ class Params {
   double time_limit = std::nan("na");
   /// double with threshold to stop search with total cost <= threshold
   double threshold = std::nan("na");
+  /// vectors of double with the resource bounds
+  std::vector<double> max_res = {};
+  std::vector<double> min_res = {};
   /// bool with whether output path is required to be elementary
   bool elementary = false;
   /// bool with whether 2-cycles should be eliminated for non-elementary RCSPP
