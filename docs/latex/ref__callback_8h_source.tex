@@ -1,0 +1,55 @@
+\hypertarget{ref__callback_8h_source}{}\doxysection{ref\+\_\+callback.\+h}
+\label{ref__callback_8h_source}\index{/\_\_w/cspy/cspy/torressa/cspy/src/cc/ref\_callback.h@{/\_\_w/cspy/cspy/torressa/cspy/src/cc/ref\_callback.h}}
+\mbox{\hyperlink{ref__callback_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{preprocessor}{\#ifndef SRC\_CC\_REF\_CALLBACK\_H\_\_}}
+\DoxyCodeLine{2 \textcolor{preprocessor}{\#define SRC\_CC\_REF\_CALLBACK\_H\_\_}}
+\DoxyCodeLine{3 }
+\DoxyCodeLine{4 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{5 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{6 }
+\DoxyCodeLine{7 \textcolor{keyword}{namespace }\mbox{\hyperlink{namespacebidirectional}{bidirectional}} \{}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{14 \textcolor{keyword}{class }\mbox{\hyperlink{classbidirectional_1_1REFCallback}{REFCallback}} \{}
+\DoxyCodeLine{15  \textcolor{keyword}{public}:}
+\DoxyCodeLine{16   \mbox{\hyperlink{classbidirectional_1_1REFCallback_a35f060b9fc08e58492493ea385f3af5d}{REFCallback}}() \{\}}
+\DoxyCodeLine{17   \textcolor{keyword}{virtual} \mbox{\hyperlink{classbidirectional_1_1REFCallback_a893e00d4fe0105ca6d6309699e4d7749}{\string~REFCallback}}() \{\}}
+\DoxyCodeLine{18 }
+\DoxyCodeLine{20   \textcolor{keyword}{virtual} std::vector<double> \mbox{\hyperlink{classbidirectional_1_1REFCallback_a08774ede77624500d8d8dbd0f3765610}{REF\_fwd}}(}
+\DoxyCodeLine{21       \textcolor{keyword}{const} std::vector<double>\& cumulative\_resource,}
+\DoxyCodeLine{22       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 tail,}
+\DoxyCodeLine{23       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 head,}
+\DoxyCodeLine{24       \textcolor{keyword}{const} std::vector<double>\& edge\_resource\_consumption,}
+\DoxyCodeLine{25       \textcolor{keyword}{const} std::vector<int>\&    partial\_path,}
+\DoxyCodeLine{26       \textcolor{keyword}{const} \textcolor{keywordtype}{double}\&              accummulated\_cost) \textcolor{keyword}{const};}
+\DoxyCodeLine{27 }
+\DoxyCodeLine{30   \textcolor{keyword}{virtual} std::vector<double> \mbox{\hyperlink{classbidirectional_1_1REFCallback_a829eafdc1f944c05a38835ec3a61abb7}{REF\_bwd}}(}
+\DoxyCodeLine{31       \textcolor{keyword}{const} std::vector<double>\& cumulative\_resource,}
+\DoxyCodeLine{32       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 tail,}
+\DoxyCodeLine{33       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 head,}
+\DoxyCodeLine{34       \textcolor{keyword}{const} std::vector<double>\& edge\_resource\_consumption,}
+\DoxyCodeLine{35       \textcolor{keyword}{const} std::vector<int>\&    partial\_path,}
+\DoxyCodeLine{36       \textcolor{keyword}{const} \textcolor{keywordtype}{double}\&              accummulated\_cost) \textcolor{keyword}{const};}
+\DoxyCodeLine{37 }
+\DoxyCodeLine{40   \textcolor{keyword}{virtual} std::vector<double> \mbox{\hyperlink{classbidirectional_1_1REFCallback_a82a485c94d647e74ee025a7dd3554224}{REF\_join}}(}
+\DoxyCodeLine{41       \textcolor{keyword}{const} std::vector<double>\& fwd\_resource,}
+\DoxyCodeLine{42       \textcolor{keyword}{const} std::vector<double>\& bwd\_resource,}
+\DoxyCodeLine{43       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 tail,}
+\DoxyCodeLine{44       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 head,}
+\DoxyCodeLine{45       \textcolor{keyword}{const} std::vector<double>\& edge\_resource\_consumption) \textcolor{keyword}{const};}
+\DoxyCodeLine{46 \};}
+\DoxyCodeLine{47 }
+\DoxyCodeLine{49 std::vector<double> \mbox{\hyperlink{namespacebidirectional_a6b3d052fd58c8158b4e7a79acbed3c0e}{additiveForwardREF}}(}
+\DoxyCodeLine{50     \textcolor{keyword}{const} std::vector<double>\& cumulative\_resource,}
+\DoxyCodeLine{51     \textcolor{keyword}{const} std::vector<double>\& edge\_resource\_consumption);}
+\DoxyCodeLine{52 }
+\DoxyCodeLine{54 std::vector<double> \mbox{\hyperlink{namespacebidirectional_a36f100766b94f6950283274ff7d4e7a6}{additiveBackwardREF}}(}
+\DoxyCodeLine{55     \textcolor{keyword}{const} std::vector<double>\& cumulative\_resource,}
+\DoxyCodeLine{56     \textcolor{keyword}{const} std::vector<double>\& edge\_resource\_consumption,}
+\DoxyCodeLine{57     \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 critical\_res = 0);}
+\DoxyCodeLine{58 }
+\DoxyCodeLine{59 \} \textcolor{comment}{// namespace bidirectional}}
+\DoxyCodeLine{60 }
+\DoxyCodeLine{61 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// SRC\_CC\_REF\_CALLBACK\_H\_\_}}
+
+\end{DoxyCode}

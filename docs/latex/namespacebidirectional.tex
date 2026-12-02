@@ -1,0 +1,174 @@
+\hypertarget{namespacebidirectional}{}\doxysection{bidirectional Namespace Reference}
+\label{namespacebidirectional}\index{bidirectional@{bidirectional}}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structbidirectional_1_1AdjVertex}{Adj\+Vertex}}
+\item 
+class \mbox{\hyperlink{classbidirectional_1_1BiDirectional}{Bi\+Directional}}
+\item 
+class \mbox{\hyperlink{classbidirectional_1_1DiGraph}{Di\+Graph}}
+\item 
+class \mbox{\hyperlink{classbidirectional_1_1Params}{Params}}
+\item 
+class \mbox{\hyperlink{classbidirectional_1_1REFCallback}{REFCallback}}
+\item 
+class \mbox{\hyperlink{classbidirectional_1_1ResourceMap}{Resource\+Map}}
+\item 
+class \mbox{\hyperlink{classbidirectional_1_1Search}{Search}}
+\item 
+struct \mbox{\hyperlink{structbidirectional_1_1Vertex}{Vertex}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29}{Negative\+Cost\+Cycle\+Present}} \{ \mbox{\hyperlink{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29a50727807c27ff7820eef09fbe631eba9}{TRUE}}
+, \mbox{\hyperlink{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29a7fcb4521ab8f836164a0670be9848d18}{FALSE}}
+, \mbox{\hyperlink{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29aa5cae7e7a4dd360b53f1c5532ed64f59}{UNKNOWN}}
+ \}
+\item 
+enum \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}} \{ \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a798987f7644a83982bae650870e1ccc0}{FWD}}
+, \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a3e91263cd11d5fd4ceaec8830938740f}{BWD}}
+, \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70ab50b3fbd895a667b43b3e9eb3bd54f85}{BOTH}}
+, \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a37837b18a2ed90dd3c428984af217f47}{NODIR}}
+ \}
+\begin{DoxyCompactList}\small\item\em Internal enum for directions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{namespacebidirectional_a13e4a7c0617b0c9092e57cba21c75438}{detect\+Negative\+Cost\+Cycle}} (\mbox{\hyperlink{classbidirectional_1_1DiGraph}{Di\+Graph}} $\ast$graph\+\_\+ptr)
+\item 
+void \mbox{\hyperlink{namespacebidirectional_a35feb503e8ae674a3756aebc9a3b1d0f}{lower\+Bound\+Weight}} (std\+::vector$<$ double $>$ $\ast$lower\+\_\+bound\+\_\+weight, const \mbox{\hyperlink{classbidirectional_1_1DiGraph}{Di\+Graph}} \&graph, const bool \&forward)
+\item 
+int \mbox{\hyperlink{namespacebidirectional_a7b92b2282139801a9e2668a743ad07a1}{get\+Critical\+Res}} (const std\+::vector$<$ double $>$ \&max\+\_\+res, const \mbox{\hyperlink{classbidirectional_1_1DiGraph}{Di\+Graph}} \&graph)
+\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{namespacebidirectional_a6b3d052fd58c8158b4e7a79acbed3c0e}{additive\+Forward\+REF}} (const std\+::vector$<$ double $>$ \&cumulative\+\_\+resource, const std\+::vector$<$ double $>$ \&edge\+\_\+resource\+\_\+consumption)
+\begin{DoxyCompactList}\small\item\em Default additive REF for forward labels. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{namespacebidirectional_a36f100766b94f6950283274ff7d4e7a6}{additive\+Backward\+REF}} (const std\+::vector$<$ double $>$ \&cumulative\+\_\+resource, const std\+::vector$<$ double $>$ \&edge\+\_\+resource\+\_\+consumption, const int \&critical\+\_\+res=0)
+\begin{DoxyCompactList}\small\item\em Default additive REF for backward labels. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Enumeration Type Documentation}
+\mbox{\Hypertarget{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}\label{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}} 
+\index{bidirectional@{bidirectional}!Directions@{Directions}}
+\index{Directions@{Directions}!bidirectional@{bidirectional}}
+\doxysubsubsection{\texorpdfstring{Directions}{Directions}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{bidirectional\+::\+Directions}}}
+
+
+
+Internal enum for directions. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FWD@{FWD}!bidirectional@{bidirectional}}\index{bidirectional@{bidirectional}!FWD@{FWD}}}\mbox{\Hypertarget{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a798987f7644a83982bae650870e1ccc0}\label{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a798987f7644a83982bae650870e1ccc0}} 
+FWD&Forward. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BWD@{BWD}!bidirectional@{bidirectional}}\index{bidirectional@{bidirectional}!BWD@{BWD}}}\mbox{\Hypertarget{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a3e91263cd11d5fd4ceaec8830938740f}\label{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a3e91263cd11d5fd4ceaec8830938740f}} 
+BWD&Backward. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOTH@{BOTH}!bidirectional@{bidirectional}}\index{bidirectional@{bidirectional}!BOTH@{BOTH}}}\mbox{\Hypertarget{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70ab50b3fbd895a667b43b3e9eb3bd54f85}\label{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70ab50b3fbd895a667b43b3e9eb3bd54f85}} 
+BOTH&Both. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NODIR@{NODIR}!bidirectional@{bidirectional}}\index{bidirectional@{bidirectional}!NODIR@{NODIR}}}\mbox{\Hypertarget{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a37837b18a2ed90dd3c428984af217f47}\label{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a37837b18a2ed90dd3c428984af217f47}} 
+NODIR&No direction. \\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29}\label{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29}} 
+\index{bidirectional@{bidirectional}!NegativeCostCyclePresent@{NegativeCostCyclePresent}}
+\index{NegativeCostCyclePresent@{NegativeCostCyclePresent}!bidirectional@{bidirectional}}
+\doxysubsubsection{\texorpdfstring{NegativeCostCyclePresent}{NegativeCostCyclePresent}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29}{bidirectional\+::\+Negative\+Cost\+Cycle\+Present}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TRUE@{TRUE}!bidirectional@{bidirectional}}\index{bidirectional@{bidirectional}!TRUE@{TRUE}}}\mbox{\Hypertarget{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29a50727807c27ff7820eef09fbe631eba9}\label{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29a50727807c27ff7820eef09fbe631eba9}} 
+TRUE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FALSE@{FALSE}!bidirectional@{bidirectional}}\index{bidirectional@{bidirectional}!FALSE@{FALSE}}}\mbox{\Hypertarget{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29a7fcb4521ab8f836164a0670be9848d18}\label{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29a7fcb4521ab8f836164a0670be9848d18}} 
+FALSE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UNKNOWN@{UNKNOWN}!bidirectional@{bidirectional}}\index{bidirectional@{bidirectional}!UNKNOWN@{UNKNOWN}}}\mbox{\Hypertarget{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29aa5cae7e7a4dd360b53f1c5532ed64f59}\label{namespacebidirectional_a507ec433f8ac22a92fcc3b8aad252f29aa5cae7e7a4dd360b53f1c5532ed64f59}} 
+UNKNOWN&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{namespacebidirectional_a36f100766b94f6950283274ff7d4e7a6}\label{namespacebidirectional_a36f100766b94f6950283274ff7d4e7a6}} 
+\index{bidirectional@{bidirectional}!additiveBackwardREF@{additiveBackwardREF}}
+\index{additiveBackwardREF@{additiveBackwardREF}!bidirectional@{bidirectional}}
+\doxysubsubsection{\texorpdfstring{additiveBackwardREF()}{additiveBackwardREF()}}
+{\footnotesize\ttfamily std\+::vector$<$ double $>$ bidirectional\+::additive\+Backward\+REF (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ double $>$ \&}]{cumulative\+\_\+resource,  }\item[{const std\+::vector$<$ double $>$ \&}]{edge\+\_\+resource\+\_\+consumption,  }\item[{const int \&}]{critical\+\_\+res }\end{DoxyParamCaption})}
+
+
+
+Default additive REF for backward labels. 
+
+\mbox{\Hypertarget{namespacebidirectional_a6b3d052fd58c8158b4e7a79acbed3c0e}\label{namespacebidirectional_a6b3d052fd58c8158b4e7a79acbed3c0e}} 
+\index{bidirectional@{bidirectional}!additiveForwardREF@{additiveForwardREF}}
+\index{additiveForwardREF@{additiveForwardREF}!bidirectional@{bidirectional}}
+\doxysubsubsection{\texorpdfstring{additiveForwardREF()}{additiveForwardREF()}}
+{\footnotesize\ttfamily std\+::vector$<$ double $>$ bidirectional\+::additive\+Forward\+REF (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ double $>$ \&}]{cumulative\+\_\+resource,  }\item[{const std\+::vector$<$ double $>$ \&}]{edge\+\_\+resource\+\_\+consumption }\end{DoxyParamCaption})}
+
+
+
+Default additive REF for forward labels. 
+
+\mbox{\Hypertarget{namespacebidirectional_a13e4a7c0617b0c9092e57cba21c75438}\label{namespacebidirectional_a13e4a7c0617b0c9092e57cba21c75438}} 
+\index{bidirectional@{bidirectional}!detectNegativeCostCycle@{detectNegativeCostCycle}}
+\index{detectNegativeCostCycle@{detectNegativeCostCycle}!bidirectional@{bidirectional}}
+\doxysubsubsection{\texorpdfstring{detectNegativeCostCycle()}{detectNegativeCostCycle()}}
+{\footnotesize\ttfamily void bidirectional\+::detect\+Negative\+Cost\+Cycle (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classbidirectional_1_1DiGraph}{Di\+Graph}} $\ast$}]{graph }\end{DoxyParamCaption})}
+
+Detect if a negative cost cycle is present.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ out}}  & {\em graph,\mbox{\hyperlink{classbidirectional_1_1DiGraph}{Di\+Graph}}} & \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacebidirectional_a7b92b2282139801a9e2668a743ad07a1}\label{namespacebidirectional_a7b92b2282139801a9e2668a743ad07a1}} 
+\index{bidirectional@{bidirectional}!getCriticalRes@{getCriticalRes}}
+\index{getCriticalRes@{getCriticalRes}!bidirectional@{bidirectional}}
+\doxysubsubsection{\texorpdfstring{getCriticalRes()}{getCriticalRes()}}
+{\footnotesize\ttfamily int bidirectional\+::get\+Critical\+Res (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ double $>$ \&}]{max\+\_\+res,  }\item[{const \mbox{\hyperlink{classbidirectional_1_1DiGraph}{Di\+Graph}} \&}]{graph }\end{DoxyParamCaption})}
+
+\mbox{[}EXPERIMENTAL\mbox{]} Get possible critical resource by solving longest paths on the graph with each resource as distance for each edge.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em vector} & of double with maximum resources (upper bounds). \\
+\hline
+\mbox{\texttt{ in}}  & {\em \mbox{\hyperlink{classbidirectional_1_1DiGraph}{bidirectional\+::\+Di\+Graph}},with} & graph. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int with critical resource id. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{namespacebidirectional_a35feb503e8ae674a3756aebc9a3b1d0f}\label{namespacebidirectional_a35feb503e8ae674a3756aebc9a3b1d0f}} 
+\index{bidirectional@{bidirectional}!lowerBoundWeight@{lowerBoundWeight}}
+\index{lowerBoundWeight@{lowerBoundWeight}!bidirectional@{bidirectional}}
+\doxysubsubsection{\texorpdfstring{lowerBoundWeight()}{lowerBoundWeight()}}
+{\footnotesize\ttfamily void bidirectional\+::lower\+Bound\+Weight (\begin{DoxyParamCaption}\item[{std\+::vector$<$ double $>$ $\ast$}]{lower\+\_\+bound\+\_\+weight,  }\item[{const \mbox{\hyperlink{classbidirectional_1_1DiGraph}{Di\+Graph}} \&}]{graph,  }\item[{const bool \&}]{forward }\end{DoxyParamCaption})}
+
+Solve shortest path using the distance provided as input and set the lower\+\_\+bound\+\_\+weight for each node. Uses LEMON\textquotesingle{}s Bellman-\/\+Ford (just in case of negative weights) \begin{DoxySeeAlso}{See also}
+\+: \href{https://lemon.cs.elte.hu/pub/doc/latest/a00038.html}{\texttt{ https\+://lemon.\+cs.\+elte.\+hu/pub/doc/latest/a00038.\+html}}
+\end{DoxySeeAlso}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ out}}  & {\em lower\+\_\+bound\+\_\+weight,vector} & of double that contains the lower bound in the appropriate vertex index \\
+\hline
+\mbox{\texttt{ in}}  & {\em graph} & \\
+\hline
+\end{DoxyParams}
+see \mbox{\hyperlink{classbidirectional_1_1DiGraph}{bidirectional\+::\+Di\+Graph}} 
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em forward,bool,whether} & shortest paths should be found in the forward (Source -\/ Sink) or backward direction (Sink -\/ Source) \\
+\hline
+\end{DoxyParams}

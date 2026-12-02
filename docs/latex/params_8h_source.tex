@@ -1,0 +1,81 @@
+\hypertarget{params_8h_source}{}\doxysection{params.\+h}
+\label{params_8h_source}\index{/\_\_w/cspy/cspy/torressa/cspy/src/cc/params.h@{/\_\_w/cspy/cspy/torressa/cspy/src/cc/params.h}}
+\mbox{\hyperlink{params_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{preprocessor}{\#ifndef SRC\_CC\_PARAMS\_H\_\_}}
+\DoxyCodeLine{2 \textcolor{preprocessor}{\#define SRC\_CC\_PARAMS\_H\_\_}}
+\DoxyCodeLine{3 }
+\DoxyCodeLine{4 \textcolor{preprocessor}{\#include <cmath>} \textcolor{comment}{// nan}}
+\DoxyCodeLine{5 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{6 }
+\DoxyCodeLine{7 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{ref__callback_8h}{ref\_callback.h}}"{}}}
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{keyword}{namespace }\mbox{\hyperlink{namespacebidirectional}{bidirectional}} \{}
+\DoxyCodeLine{10 }
+\DoxyCodeLine{12 \textcolor{keyword}{enum} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}} \{}
+\DoxyCodeLine{14   \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a798987f7644a83982bae650870e1ccc0}{FWD}},}
+\DoxyCodeLine{16   \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a3e91263cd11d5fd4ceaec8830938740f}{BWD}},}
+\DoxyCodeLine{18   \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70ab50b3fbd895a667b43b3e9eb3bd54f85}{BOTH}},}
+\DoxyCodeLine{20   \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a37837b18a2ed90dd3c428984af217f47}{NODIR}}}
+\DoxyCodeLine{21 \};}
+\DoxyCodeLine{22 }
+\DoxyCodeLine{26 \textcolor{keyword}{class }\mbox{\hyperlink{classbidirectional_1_1Params}{Params}} \{}
+\DoxyCodeLine{27  \textcolor{keyword}{public}:}
+\DoxyCodeLine{29   \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}} \mbox{\hyperlink{classbidirectional_1_1Params_a1d461034d1a1e04fa7f00cb63cd230d8}{direction}} = \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70ab50b3fbd895a667b43b3e9eb3bd54f85}{bidirectional::BOTH}};}
+\DoxyCodeLine{32   std::string \mbox{\hyperlink{classbidirectional_1_1Params_a2faf36e89993c9fd0979e3e42b2332ea}{method}} = \textcolor{stringliteral}{"{}unprocessed"{}};}
+\DoxyCodeLine{34   \textcolor{keywordtype}{double} \mbox{\hyperlink{classbidirectional_1_1Params_a2c0fd34b19d753cfce75690a5d68e1e1}{time\_limit}} = std::nan(\textcolor{stringliteral}{"{}na"{}});}
+\DoxyCodeLine{36   \textcolor{keywordtype}{double} \mbox{\hyperlink{classbidirectional_1_1Params_ac7099f442d46b684fcbe55ba9c6657e4}{threshold}} = std::nan(\textcolor{stringliteral}{"{}na"{}});}
+\DoxyCodeLine{38   std::vector<double> \mbox{\hyperlink{classbidirectional_1_1Params_a85f06d7b2d2bf026d774b1f13901a39e}{max\_res}} = \{\};}
+\DoxyCodeLine{39   std::vector<double> \mbox{\hyperlink{classbidirectional_1_1Params_a144ce162cfc22be6dd2e4bb32d4ac832}{min\_res}} = \{\};}
+\DoxyCodeLine{41   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classbidirectional_1_1Params_aa19060565463ffc251019a1dea026e6d}{elementary}} = \textcolor{keyword}{false};}
+\DoxyCodeLine{43   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classbidirectional_1_1Params_ade4211d18d72a33dccb323ea1861fe70}{two\_cycle\_elimination}} = \textcolor{keyword}{false};}
+\DoxyCodeLine{46   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classbidirectional_1_1Params_a47848e12e696c3838bdaee597c576850}{multiple\_paths}} = \textcolor{keyword}{false};}
+\DoxyCodeLine{49   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classbidirectional_1_1Params_a1a452cc4956571752b946165a899f850}{bounds\_pruning}} = \textcolor{keyword}{true};}
+\DoxyCodeLine{52   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classbidirectional_1_1Params_aafe66809d74beb22c445a72ca7955f85}{find\_critical\_res}} = \textcolor{keyword}{false};}
+\DoxyCodeLine{55   \textcolor{keywordtype}{int} \mbox{\hyperlink{classbidirectional_1_1Params_a7d318c4af901a82c3f566d59c6de1b62}{critical\_res}} = 0;}
+\DoxyCodeLine{57   \mbox{\hyperlink{classbidirectional_1_1REFCallback}{bidirectional::REFCallback}}* \mbox{\hyperlink{classbidirectional_1_1Params_afa96dcebb31c930ea4bd339fc72779a5}{ref\_callback}} = \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{58 }
+\DoxyCodeLine{59   \textcolor{comment}{/* Constructors */}}
+\DoxyCodeLine{60 }
+\DoxyCodeLine{61   \mbox{\hyperlink{classbidirectional_1_1Params_a4873db87f0c812884543365b3a075de2}{Params}}() \{\};}
+\DoxyCodeLine{62   \mbox{\hyperlink{classbidirectional_1_1Params_a2f4b540e09b10800d412da8af5ddfb2a}{\string~Params}}() \{}
+\DoxyCodeLine{63     \mbox{\hyperlink{classbidirectional_1_1Params_afa96dcebb31c930ea4bd339fc72779a5}{ref\_callback}} = \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{64     \textcolor{keyword}{delete} \mbox{\hyperlink{classbidirectional_1_1Params_afa96dcebb31c930ea4bd339fc72779a5}{ref\_callback}};}
+\DoxyCodeLine{65   \};}
+\DoxyCodeLine{66 }
+\DoxyCodeLine{67   \textcolor{comment}{/* Public methods */}}
+\DoxyCodeLine{68 }
+\DoxyCodeLine{69   \textcolor{comment}{/* Setters */}}
+\DoxyCodeLine{70   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Params_a8cd76d63403256defcfff896d33a4fc6}{setDirection}}(\textcolor{keyword}{const} std::string\& direction\_in) \{}
+\DoxyCodeLine{71     \textcolor{keywordflow}{if} (direction\_in == \textcolor{stringliteral}{"{}forward"{}})}
+\DoxyCodeLine{72       \mbox{\hyperlink{classbidirectional_1_1Params_a1d461034d1a1e04fa7f00cb63cd230d8}{direction}} = \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a798987f7644a83982bae650870e1ccc0}{FWD}};}
+\DoxyCodeLine{73     \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (direction\_in == \textcolor{stringliteral}{"{}backward"{}})}
+\DoxyCodeLine{74       \mbox{\hyperlink{classbidirectional_1_1Params_a1d461034d1a1e04fa7f00cb63cd230d8}{direction}} = \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a3e91263cd11d5fd4ceaec8830938740f}{BWD}};}
+\DoxyCodeLine{75   \}}
+\DoxyCodeLine{76   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Params_ac469873b9d5dbc166ee387b9ddc968f5}{setMethod}}(\textcolor{keyword}{const} std::string\& method\_in) \{ \mbox{\hyperlink{classbidirectional_1_1Params_a2faf36e89993c9fd0979e3e42b2332ea}{method}} = method\_in; \}}
+\DoxyCodeLine{77   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Params_a6d2cd9d82200130aa3bca9f207e85422}{setTimeLimit}}(\textcolor{keyword}{const} \textcolor{keywordtype}{double}\& time\_limit\_in) \{ \mbox{\hyperlink{classbidirectional_1_1Params_a2c0fd34b19d753cfce75690a5d68e1e1}{time\_limit}} = time\_limit\_in; \}}
+\DoxyCodeLine{78   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Params_a6c8b580515f2730f7b8362c8c86efc4d}{setThreshold}}(\textcolor{keyword}{const} \textcolor{keywordtype}{double}\& threshold\_in) \{ \mbox{\hyperlink{classbidirectional_1_1Params_ac7099f442d46b684fcbe55ba9c6657e4}{threshold}} = threshold\_in; \}}
+\DoxyCodeLine{79   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Params_aeb8196a318f012a4fb1756c4f267f030}{setElementary}}(\textcolor{keyword}{const} \textcolor{keywordtype}{bool}\& elementary\_in) \{ \mbox{\hyperlink{classbidirectional_1_1Params_aa19060565463ffc251019a1dea026e6d}{elementary}} = elementary\_in; \}}
+\DoxyCodeLine{80   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Params_acc5edce835f155bb15c3edcb991d1fb0}{setTwoCycleElimination}}(\textcolor{keyword}{const} \textcolor{keywordtype}{bool}\& two\_cycle\_elimination\_in) \{}
+\DoxyCodeLine{81     \mbox{\hyperlink{classbidirectional_1_1Params_ade4211d18d72a33dccb323ea1861fe70}{two\_cycle\_elimination}} = two\_cycle\_elimination\_in;}
+\DoxyCodeLine{82   \};}
+\DoxyCodeLine{83   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Params_adc2cc88c79856b8f6aed271b99c60bd2}{setBoundsPruning}}(\textcolor{keyword}{const} \textcolor{keywordtype}{bool}\& bounds\_pruning\_in) \{}
+\DoxyCodeLine{84     \mbox{\hyperlink{classbidirectional_1_1Params_a1a452cc4956571752b946165a899f850}{bounds\_pruning}} = bounds\_pruning\_in;}
+\DoxyCodeLine{85   \}}
+\DoxyCodeLine{86   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Params_a7ec0bb765308ad468ec70da2ce330656}{setMultiplePaths}}(\textcolor{keyword}{const} \textcolor{keywordtype}{bool}\& multiple\_paths\_in) \{}
+\DoxyCodeLine{87     \mbox{\hyperlink{classbidirectional_1_1Params_a47848e12e696c3838bdaee597c576850}{multiple\_paths}} = multiple\_paths\_in;}
+\DoxyCodeLine{88   \}}
+\DoxyCodeLine{89   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Params_a3c344fd31c2bd86c4308e65169546a1b}{setFindCriticalRes}}(\textcolor{keyword}{const} \textcolor{keywordtype}{bool}\& find\_critical\_res\_in) \{}
+\DoxyCodeLine{90     \mbox{\hyperlink{classbidirectional_1_1Params_aafe66809d74beb22c445a72ca7955f85}{find\_critical\_res}} = find\_critical\_res\_in;}
+\DoxyCodeLine{91   \}}
+\DoxyCodeLine{92   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Params_a4cb80c6a553af542ee696b63f031d547}{setCriticalRes}}(\textcolor{keyword}{const} \textcolor{keywordtype}{int}\& critical\_res\_in) \{}
+\DoxyCodeLine{93     \mbox{\hyperlink{classbidirectional_1_1Params_a7d318c4af901a82c3f566d59c6de1b62}{critical\_res}} = critical\_res\_in;}
+\DoxyCodeLine{94   \}}
+\DoxyCodeLine{96   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Params_a1f73fd12554f071113a5487a78e53d49}{setREFCallback}}(\mbox{\hyperlink{classbidirectional_1_1REFCallback}{bidirectional::REFCallback}}* cb) \{ \mbox{\hyperlink{classbidirectional_1_1Params_afa96dcebb31c930ea4bd339fc72779a5}{ref\_callback}} = cb; \};}
+\DoxyCodeLine{97 \};}
+\DoxyCodeLine{98 }
+\DoxyCodeLine{99 \} \textcolor{comment}{// namespace bidirectional}}
+\DoxyCodeLine{100 }
+\DoxyCodeLine{101 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// SRC\_CC\_PARAMS\_H\_\_}}
+
+\end{DoxyCode}

@@ -1,0 +1,536 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.4" xml:lang="en-US">
+  <compounddef id="classbidirectional_1_1Params" kind="class" language="C++" prot="public">
+    <compoundname>bidirectional::Params</compoundname>
+    <includes refid="params_8h" local="no">params.h</includes>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1a1d461034d1a1e04fa7f00cb63cd230d8" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacebidirectional_1a4cbe6f0bfbd3629c2cd44c98014aed70" kindref="member">Directions</ref></type>
+        <definition>Directions bidirectional::Params::direction</definition>
+        <argsstring></argsstring>
+        <name>direction</name>
+        <qualifiedname>bidirectional::Params::direction</qualifiedname>
+        <initializer>= <ref refid="namespacebidirectional_1a4cbe6f0bfbd3629c2cd44c98014aed70ab50b3fbd895a667b43b3e9eb3bd54f85" kindref="member">bidirectional::BOTH</ref></initializer>
+        <briefdescription>
+<para>Direction for search. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="29" column="14" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1a2faf36e89993c9fd0979e3e42b2332ea" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string bidirectional::Params::method</definition>
+        <argsstring></argsstring>
+        <name>method</name>
+        <qualifiedname>bidirectional::Params::method</qualifiedname>
+        <initializer>= &quot;unprocessed&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>string with method to determine the next direction of search. Options are: unprocessed, processed and generated. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="32" column="15" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1a2c0fd34b19d753cfce75690a5d68e1e1" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double bidirectional::Params::time_limit</definition>
+        <argsstring></argsstring>
+        <name>time_limit</name>
+        <qualifiedname>bidirectional::Params::time_limit</qualifiedname>
+        <initializer>= std::nan(&quot;na&quot;)</initializer>
+        <briefdescription>
+<para>double with time limit in seconds </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="34" column="10" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1ac7099f442d46b684fcbe55ba9c6657e4" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double bidirectional::Params::threshold</definition>
+        <argsstring></argsstring>
+        <name>threshold</name>
+        <qualifiedname>bidirectional::Params::threshold</qualifiedname>
+        <initializer>= std::nan(&quot;na&quot;)</initializer>
+        <briefdescription>
+<para>double with threshold to stop search with total cost &lt;= threshold </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="36" column="10" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1a85f06d7b2d2bf026d774b1f13901a39e" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; bidirectional::Params::max_res</definition>
+        <argsstring></argsstring>
+        <name>max_res</name>
+        <qualifiedname>bidirectional::Params::max_res</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+<para>vectors of double with the resource bounds </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="38" column="15" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1a144ce162cfc22be6dd2e4bb32d4ac832" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; bidirectional::Params::min_res</definition>
+        <argsstring></argsstring>
+        <name>min_res</name>
+        <qualifiedname>bidirectional::Params::min_res</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="39" column="15" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1aa19060565463ffc251019a1dea026e6d" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool bidirectional::Params::elementary</definition>
+        <argsstring></argsstring>
+        <name>elementary</name>
+        <qualifiedname>bidirectional::Params::elementary</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>bool with whether output path is required to be elementary </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="41" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1ade4211d18d72a33dccb323ea1861fe70" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool bidirectional::Params::two_cycle_elimination</definition>
+        <argsstring></argsstring>
+        <name>two_cycle_elimination</name>
+        <qualifiedname>bidirectional::Params::two_cycle_elimination</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>bool with whether 2-cycles should be eliminated for non-elementary RCSPP </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="43" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1a47848e12e696c3838bdaee597c576850" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool bidirectional::Params::multiple_paths</definition>
+        <argsstring></argsstring>
+        <name>multiple_paths</name>
+        <qualifiedname>bidirectional::Params::multiple_paths</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>bool with whether all resource feasible source-sink paths found are returned. Only for single direction searches. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="46" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1a1a452cc4956571752b946165a899f850" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool bidirectional::Params::bounds_pruning</definition>
+        <argsstring></argsstring>
+        <name>bounds_pruning</name>
+        <qualifiedname>bidirectional::Params::bounds_pruning</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>bool with whether lower bounds based on shortest paths are used to prune labels. Disabled if a negative cost cycle is found. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="49" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1aafe66809d74beb22c445a72ca7955f85" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool bidirectional::Params::find_critical_res</definition>
+        <argsstring></argsstring>
+        <name>find_critical_res</name>
+        <qualifiedname>bidirectional::Params::find_critical_res</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>bool with whether critical resource is found at the preprocessing stage. <simplesect kind="see"><para><ref refid="namespacebidirectional_1a7b92b2282139801a9e2668a743ad07a1" kindref="member">getCriticalRes</ref>. overrides <ref refid="classbidirectional_1_1Params_1a7d318c4af901a82c3f566d59c6de1b62" kindref="member">critical_res</ref> value. Default false. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="52" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1a7d318c4af901a82c3f566d59c6de1b62" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int bidirectional::Params::critical_res</definition>
+        <argsstring></argsstring>
+        <name>critical_res</name>
+        <qualifiedname>bidirectional::Params::critical_res</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Resource id for the critical resource used in dominance checks and choosing the halfway point. Default is 0. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="55" column="7" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1Params_1afa96dcebb31c930ea4bd339fc72779a5" prot="public" static="no" mutable="no">
+        <type><ref refid="classbidirectional_1_1REFCallback" kindref="compound">bidirectional::REFCallback</ref> *</type>
+        <definition>bidirectional::REFCallback* bidirectional::Params::ref_callback</definition>
+        <argsstring></argsstring>
+        <name>ref_callback</name>
+        <qualifiedname>bidirectional::Params::ref_callback</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+<para>Callback to custom REF. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="57" column="30" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classbidirectional_1_1Params_1a4873db87f0c812884543365b3a075de2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>bidirectional::Params::Params</definition>
+        <argsstring>()</argsstring>
+        <name>Params</name>
+        <qualifiedname>bidirectional::Params::Params</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="61" column="3" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="61" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1a2f4b540e09b10800d412da8af5ddfb2a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>bidirectional::Params::~Params</definition>
+        <argsstring>()</argsstring>
+        <name>~Params</name>
+        <qualifiedname>bidirectional::Params::~Params</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="62" column="3" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="62" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1a8cd76d63403256defcfff896d33a4fc6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::Params::setDirection</definition>
+        <argsstring>(const std::string &amp;direction_in)</argsstring>
+        <name>setDirection</name>
+        <qualifiedname>bidirectional::Params::setDirection</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>direction_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="70" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="70" bodyend="75"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1ac469873b9d5dbc166ee387b9ddc968f5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::Params::setMethod</definition>
+        <argsstring>(const std::string &amp;method_in)</argsstring>
+        <name>setMethod</name>
+        <qualifiedname>bidirectional::Params::setMethod</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>method_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="76" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="76" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1a6d2cd9d82200130aa3bca9f207e85422" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::Params::setTimeLimit</definition>
+        <argsstring>(const double &amp;time_limit_in)</argsstring>
+        <name>setTimeLimit</name>
+        <qualifiedname>bidirectional::Params::setTimeLimit</qualifiedname>
+        <param>
+          <type>const double &amp;</type>
+          <declname>time_limit_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="77" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="77" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1a6c8b580515f2730f7b8362c8c86efc4d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::Params::setThreshold</definition>
+        <argsstring>(const double &amp;threshold_in)</argsstring>
+        <name>setThreshold</name>
+        <qualifiedname>bidirectional::Params::setThreshold</qualifiedname>
+        <param>
+          <type>const double &amp;</type>
+          <declname>threshold_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="78" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="78" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1aeb8196a318f012a4fb1756c4f267f030" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::Params::setElementary</definition>
+        <argsstring>(const bool &amp;elementary_in)</argsstring>
+        <name>setElementary</name>
+        <qualifiedname>bidirectional::Params::setElementary</qualifiedname>
+        <param>
+          <type>const bool &amp;</type>
+          <declname>elementary_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="79" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="79" bodyend="79"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1acc5edce835f155bb15c3edcb991d1fb0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::Params::setTwoCycleElimination</definition>
+        <argsstring>(const bool &amp;two_cycle_elimination_in)</argsstring>
+        <name>setTwoCycleElimination</name>
+        <qualifiedname>bidirectional::Params::setTwoCycleElimination</qualifiedname>
+        <param>
+          <type>const bool &amp;</type>
+          <declname>two_cycle_elimination_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="80" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="80" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1adc2cc88c79856b8f6aed271b99c60bd2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::Params::setBoundsPruning</definition>
+        <argsstring>(const bool &amp;bounds_pruning_in)</argsstring>
+        <name>setBoundsPruning</name>
+        <qualifiedname>bidirectional::Params::setBoundsPruning</qualifiedname>
+        <param>
+          <type>const bool &amp;</type>
+          <declname>bounds_pruning_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="83" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="83" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1a7ec0bb765308ad468ec70da2ce330656" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::Params::setMultiplePaths</definition>
+        <argsstring>(const bool &amp;multiple_paths_in)</argsstring>
+        <name>setMultiplePaths</name>
+        <qualifiedname>bidirectional::Params::setMultiplePaths</qualifiedname>
+        <param>
+          <type>const bool &amp;</type>
+          <declname>multiple_paths_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="86" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="86" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1a3c344fd31c2bd86c4308e65169546a1b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::Params::setFindCriticalRes</definition>
+        <argsstring>(const bool &amp;find_critical_res_in)</argsstring>
+        <name>setFindCriticalRes</name>
+        <qualifiedname>bidirectional::Params::setFindCriticalRes</qualifiedname>
+        <param>
+          <type>const bool &amp;</type>
+          <declname>find_critical_res_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="89" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="89" bodyend="91"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1a4cb80c6a553af542ee696b63f031d547" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::Params::setCriticalRes</definition>
+        <argsstring>(const int &amp;critical_res_in)</argsstring>
+        <name>setCriticalRes</name>
+        <qualifiedname>bidirectional::Params::setCriticalRes</qualifiedname>
+        <param>
+          <type>const int &amp;</type>
+          <declname>critical_res_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="92" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="92" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1Params_1a1f73fd12554f071113a5487a78e53d49" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::Params::setREFCallback</definition>
+        <argsstring>(bidirectional::REFCallback *cb)</argsstring>
+        <name>setREFCallback</name>
+        <qualifiedname>bidirectional::Params::setREFCallback</qualifiedname>
+        <param>
+          <type><ref refid="classbidirectional_1_1REFCallback" kindref="compound">bidirectional::REFCallback</ref> *</type>
+          <declname>cb</declname>
+        </param>
+        <briefdescription>
+<para>Set callback for custom resource extensions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="96" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="96" bodyend="96"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Input parameters. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>Directions</label>
+      </node>
+      <node id="1">
+        <label>bidirectional::Params</label>
+        <link refid="classbidirectional_1_1Params"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+direction</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+method</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+threshold</edgelabel>
+          <edgelabel>+time_limit</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+max_res</edgelabel>
+          <edgelabel>+min_res</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>+bounds_pruning</edgelabel>
+          <edgelabel>+elementary</edgelabel>
+          <edgelabel>+find_critical_res</edgelabel>
+          <edgelabel>+multiple_paths</edgelabel>
+          <edgelabel>+two_cycle_elimination</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>+critical_res</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>+ref_callback</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>bidirectional::REFCallback</label>
+        <link refid="classbidirectional_1_1REFCallback"/>
+      </node>
+      <node id="6">
+        <label>bool</label>
+      </node>
+      <node id="4">
+        <label>double</label>
+      </node>
+      <node id="7">
+        <label>int</label>
+      </node>
+      <node id="3">
+        <label>string</label>
+      </node>
+      <node id="5">
+        <label>vector&lt; double &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" line="26" column="1" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/params.h" bodystart="26" bodyend="97"/>
+    <listofallmembers>
+      <member refid="classbidirectional_1_1Params_1a1a452cc4956571752b946165a899f850" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>bounds_pruning</name></member>
+      <member refid="classbidirectional_1_1Params_1a7d318c4af901a82c3f566d59c6de1b62" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>critical_res</name></member>
+      <member refid="classbidirectional_1_1Params_1a1d461034d1a1e04fa7f00cb63cd230d8" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>direction</name></member>
+      <member refid="classbidirectional_1_1Params_1aa19060565463ffc251019a1dea026e6d" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>elementary</name></member>
+      <member refid="classbidirectional_1_1Params_1aafe66809d74beb22c445a72ca7955f85" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>find_critical_res</name></member>
+      <member refid="classbidirectional_1_1Params_1a85f06d7b2d2bf026d774b1f13901a39e" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>max_res</name></member>
+      <member refid="classbidirectional_1_1Params_1a2faf36e89993c9fd0979e3e42b2332ea" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>method</name></member>
+      <member refid="classbidirectional_1_1Params_1a144ce162cfc22be6dd2e4bb32d4ac832" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>min_res</name></member>
+      <member refid="classbidirectional_1_1Params_1a47848e12e696c3838bdaee597c576850" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>multiple_paths</name></member>
+      <member refid="classbidirectional_1_1Params_1a4873db87f0c812884543365b3a075de2" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>Params</name></member>
+      <member refid="classbidirectional_1_1Params_1afa96dcebb31c930ea4bd339fc72779a5" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>ref_callback</name></member>
+      <member refid="classbidirectional_1_1Params_1adc2cc88c79856b8f6aed271b99c60bd2" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>setBoundsPruning</name></member>
+      <member refid="classbidirectional_1_1Params_1a4cb80c6a553af542ee696b63f031d547" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>setCriticalRes</name></member>
+      <member refid="classbidirectional_1_1Params_1a8cd76d63403256defcfff896d33a4fc6" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>setDirection</name></member>
+      <member refid="classbidirectional_1_1Params_1aeb8196a318f012a4fb1756c4f267f030" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>setElementary</name></member>
+      <member refid="classbidirectional_1_1Params_1a3c344fd31c2bd86c4308e65169546a1b" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>setFindCriticalRes</name></member>
+      <member refid="classbidirectional_1_1Params_1ac469873b9d5dbc166ee387b9ddc968f5" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>setMethod</name></member>
+      <member refid="classbidirectional_1_1Params_1a7ec0bb765308ad468ec70da2ce330656" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>setMultiplePaths</name></member>
+      <member refid="classbidirectional_1_1Params_1a1f73fd12554f071113a5487a78e53d49" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>setREFCallback</name></member>
+      <member refid="classbidirectional_1_1Params_1a6c8b580515f2730f7b8362c8c86efc4d" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>setThreshold</name></member>
+      <member refid="classbidirectional_1_1Params_1a6d2cd9d82200130aa3bca9f207e85422" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>setTimeLimit</name></member>
+      <member refid="classbidirectional_1_1Params_1acc5edce835f155bb15c3edcb991d1fb0" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>setTwoCycleElimination</name></member>
+      <member refid="classbidirectional_1_1Params_1ac7099f442d46b684fcbe55ba9c6657e4" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>threshold</name></member>
+      <member refid="classbidirectional_1_1Params_1a2c0fd34b19d753cfce75690a5d68e1e1" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>time_limit</name></member>
+      <member refid="classbidirectional_1_1Params_1ade4211d18d72a33dccb323ea1861fe70" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>two_cycle_elimination</name></member>
+      <member refid="classbidirectional_1_1Params_1a2f4b540e09b10800d412da8af5ddfb2a" prot="public" virt="non-virtual"><scope>bidirectional::Params</scope><name>~Params</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
