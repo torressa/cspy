@@ -2,10 +2,15 @@
 
 %module(directors="1") bidirectional
 %{
+#include <new>
+#include <stdexcept>
+
 #include "bidirectional.h"
 #include "ref_callback.h"
 using namespace bidirectional;
 %}
+
+%include <exception.i>
 
 /* Type templates */
 %include <std_string.i>
@@ -25,6 +30,9 @@ using namespace bidirectional;
 %exception {
   try { $action }
   catch (Swig::DirectorException &e) { SWIG_fail; }
+  catch (const std::out_of_range &e) { SWIG_exception(SWIG_IndexError, e.what()); }
+  catch (const std::bad_alloc &e) { SWIG_exception(SWIG_MemoryError, "Out of memory"); }
+  catch (const std::exception &e) { SWIG_exception(SWIG_RuntimeError, e.what()); }
 }
 
 

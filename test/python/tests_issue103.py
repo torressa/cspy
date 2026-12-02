@@ -115,3 +115,14 @@ class TestsIssue103(TestingBase):
             self.min_res,
             multiple_paths=True,
         )
+
+    def test_index_error_cpp(self):
+        alg = BiDirectional(
+            self.G,
+            self.max_res,
+            self.min_res,
+            direction="forward",
+            multiple_paths=True,
+        )
+        alg.run()
+        self.assertRaises(IndexError, alg.bidirectional_cpp.getPathk, 100)
