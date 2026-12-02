@@ -132,6 +132,6 @@ if(BUILD_TESTING)
                    ${PROJECT_SOURCE_DIR}/test/python/)
 endif()
 
-if(CMAKE_BUILD_TYPE EQUAL "Release")
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
   # TODO
 endif()

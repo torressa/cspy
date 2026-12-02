@@ -139,7 +139,7 @@ class BiDirectional:
         # pass solving attributes
         if direction != "both":
             self.bidirectional_cpp.setDirection(direction)
-        if method in ["random", "generated", "processed"]:
+        if method in ["generated", "processed", "unprocessed"]:
             self.bidirectional_cpp.setMethod(method)
         if time_limit is not None and isinstance(time_limit, (int, float)):
             self.bidirectional_cpp.setTimeLimit(time_limit)

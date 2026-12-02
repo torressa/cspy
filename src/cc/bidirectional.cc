@@ -252,7 +252,7 @@ Directions BiDirectional::getDirection() const {
           return FWD;
         }
         return BWD;
-      } else if (params_ptr_->method == "unprocessed") {
+      } else {
         // return direction with least number of unprocessed labels
         if (fwd_search_ptr_->unprocessed_count <
             bwd_search_ptr_->unprocessed_count) {
