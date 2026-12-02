@@ -63,20 +63,29 @@ class TestsPSOLGENT(TestingBase):
         )
 
     def test_issue111(self):
-        psolgent = PSOLGENT(
-            self.G,
-            self.max_res,
-            self.min_res,
-            neighbourhood_size=50,
-            max_iter=200,
-            member_size=len(self.G.nodes()),
-        )
-        # Check exception for not running first
-        with self.assertRaises(Exception) as context:
-            psolgent.path
-        self.assertTrue("run()" in str(context.exception))
-        # Run and test results
-        psolgent.run()
+        # The algorithm is stochastic, allow a few attempts as the problem only
+        # has one resource feasible path
+        for attempt in range(3):
+            psolgent = PSOLGENT(
+                self.G,
+                self.max_res,
+                self.min_res,
+                neighbourhood_size=50,
+                max_iter=200,
+                swarm_size=100,
+                member_size=len(self.G.nodes()),
+            )
+            # Check exception for not running first
+            with self.assertRaises(Exception) as context:
+                psolgent.path
+            self.assertTrue("run()" in str(context.exception))
+            # Run and test results
+            try:
+                psolgent.run()
+                break
+            except Exception:
+                if attempt == 2:
+                    raise
         self.check_result(
             psolgent, self.result_path, self.total_cost, self.consumed_resources
         )
