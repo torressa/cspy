@@ -41,12 +41,12 @@ struct AdjVertex {
   bool init = false;
 
   /// Dummy constructor
-  AdjVertex(){};
+  AdjVertex() {};
   /// Default constructor
   AdjVertex(const Vertex& v, const double& w, const std::vector<double>& r_c)
-      : vertex(v), weight(w), resource_consumption(r_c), init(true){};
+      : vertex(v), weight(w), resource_consumption(r_c), init(true) {};
   /// Default destructor
-  ~AdjVertex(){};
+  ~AdjVertex() {};
 };
 
 class ResourceMap : public lemon::MapBase<LemonArc, double> {
@@ -59,7 +59,7 @@ class ResourceMap : public lemon::MapBase<LemonArc, double> {
   ResourceMap(
       const LemonGraph::ArcMap<std::vector<double>>& resource_map_in,
       const int                                      r_in)
-      : resource_map(resource_map_in), r(r_in){};
+      : resource_map(resource_map_in), r(r_in) {};
 };
 
 enum NegativeCostCyclePresent { TRUE, FALSE, UNKNOWN };
@@ -220,7 +220,7 @@ class DiGraph {
 
  private:
   /// int. User id corresponding to the source_node in the graph.
-  int source_id_, sink_id_;
+  int                          source_id_, sink_id_;
   std::unordered_map<int, int> user_to_lemon_id_;
 
   /**

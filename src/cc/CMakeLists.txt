@@ -16,8 +16,9 @@ target_include_directories(
 
 target_compile_features(BiDirectionalCpp PUBLIC cxx_std_20)
 
-# spdlog's bundled fmt requires UTF-8 
-target_compile_options(BiDirectionalCpp PUBLIC "$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
+# spdlog's bundled fmt requires UTF-8
+target_compile_options(BiDirectionalCpp
+                       PUBLIC "$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 
 set_target_properties(BiDirectionalCpp PROPERTIES CXX_EXTENSIONS TRUE
                                                   VERSION ${PROJECT_VERSION})

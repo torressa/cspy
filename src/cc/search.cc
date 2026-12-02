@@ -5,7 +5,7 @@ namespace bidirectional {
 Search::Search(const Directions& direction_in)
     : direction(direction_in),
       lower_bound_weight(std::make_unique<std::vector<double>>()),
-      unprocessed_labels(std::make_unique<std::vector<labelling::Label>>()){};
+      unprocessed_labels(std::make_unique<std::vector<labelling::Label>>()) {};
 
 void Search::makeHeap() {
   if (direction == FWD) {

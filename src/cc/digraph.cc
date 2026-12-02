@@ -15,8 +15,9 @@ DiGraph::DiGraph(
       negative_cost_cycle_present(FALSE),
       weight_map_ptr(
           std::make_unique<LemonGraph::ArcMap<double>>(*lemon_graph_ptr)),
-      res_map_ptr(std::make_unique<LemonGraph::ArcMap<std::vector<double>>>(
-          *lemon_graph_ptr)),
+      res_map_ptr(
+          std::make_unique<LemonGraph::ArcMap<std::vector<double>>>(
+              *lemon_graph_ptr)),
       source_id_(source_id_in),
       sink_id_(sink_id_in) {
   lemon_graph_ptr->reserveNode(num_nodes_in);
@@ -59,11 +60,10 @@ void DiGraph::addEdge(
   if (weight < 0)
     negative_cost_cycle_present = UNKNOWN;
   all_resources_positive =
-      all_resources_positive &&
-      std::all_of(
-          resource_consumption.cbegin(),
-          resource_consumption.cend(),
-          [](const double& v) { return (v >= 0); });
+      all_resources_positive && std::all_of(
+                                    resource_consumption.cbegin(),
+                                    resource_consumption.cend(),
+                                    [](const double& v) { return (v >= 0); });
 }
 
 AdjVertex DiGraph::getAdjVertex(const LemonArc& arc, const bool& forward)

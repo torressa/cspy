@@ -100,7 +100,7 @@ class Search {
   }
 
   Search(const Directions& direction_in);
-  ~Search(){};
+  ~Search() {};
 };
 
 } // namespace bidirectional

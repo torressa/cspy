@@ -20,11 +20,12 @@ BiDirectional::BiDirectional(
       min_res(min_res_in),
       // Private pointer initialisations
       params_ptr_(std::make_unique<bidirectional::Params>()),
-      graph_ptr_(std::make_unique<DiGraph>(
-          number_vertices,
-          number_edges,
-          source_id,
-          sink_id)),
+      graph_ptr_(
+          std::make_unique<DiGraph>(
+              number_vertices,
+              number_edges,
+              source_id,
+              sink_id)),
       fwd_search_ptr_(std::make_unique<bidirectional::Search>(FWD)),
       bwd_search_ptr_(std::make_unique<bidirectional::Search>(BWD)) {
 #if SPDLOG_ACTIVE_LEVEL == SPDLOG_LEVEL_DEBUG
@@ -164,8 +165,8 @@ void BiDirectional::initSearch(const Directions& direction) {
 
 void BiDirectional::initResourceBounds() {
   int critical_res = params_ptr_->critical_res;
-  max_res_curr_ = max_res;
-  min_res_curr_ = min_res;
+  max_res_curr_    = max_res;
+  min_res_curr_    = min_res;
 
   // Fix #114
   min_res_curr_[critical_res] = std::min(0.0, min_res[critical_res]);

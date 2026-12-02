@@ -35,7 +35,7 @@ class Label {
 
   /* Constructors */
   /// Dummy constructor
-  Label(){};
+  Label() {};
 
   /// Constructor
   Label(
@@ -185,7 +185,7 @@ class Label {
   friend std::ostream& operator<<(std::ostream& os, const Label& label);
   friend bool          operator==(const Label& label1, const Label& label2);
   friend bool          operator!=(const Label& label1, const Label& label2) {
-             return !(label1 == label2);
+    return !(label1 == label2);
   }
 };
 

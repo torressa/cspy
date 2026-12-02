@@ -48,7 +48,7 @@ class BiDirectional {
       const std::vector<double>& min_res_in);
 
   /// Default destructor
-  ~BiDirectional(){};
+  ~BiDirectional() {};
 
   /* Parameters */
   /// vector with upper and lower bounds for resources

@@ -538,7 +538,12 @@ Label mergeLabels(
   // Get phi value
   const double& phi = getPhiValue(fwd_label, bwd_label, max_res);
   return Label(
-      weight, sink, std::move(final_res), std::move(final_path), params_ptr, phi);
+      weight,
+      sink,
+      std::move(final_res),
+      std::move(final_path),
+      params_ptr,
+      phi);
 }
 
 } // namespace labelling

@@ -52,7 +52,7 @@ class Params {
 
   /* Constructors */
 
-  Params(){};
+  Params() {};
   ~Params() {
     ref_callback = nullptr;
     delete ref_callback;
