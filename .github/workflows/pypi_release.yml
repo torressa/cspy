@@ -66,8 +66,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, macos-14] # x86_64, arm64
+        os: [macos-15-intel, macos-14]
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        include: # add the arch to each os combination
+          - {os: macos-15-intel, arch: x86_64}
+          - {os: macos-14, arch: arm64}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      _PYTHON_HOST_PLATFORM: macosx-11.0-${{ matrix.arch }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -81,6 +87,7 @@ jobs:
       - name: Configure
         run: |
           cmake -S . -Bbuild -DBUILD_TESTING=ON -DBUILD_PYTHON=ON -DBUILD_SHARED_LIBS=ON \
+            -DCMAKE_OSX_ARCHITECTURES=${{ matrix.arch }} \
             -DPython3_ROOT_DIR=${pythonLocation} -DPython_ROOT_DIR=${pythonLocation} \
             -DPython3_FIND_STRATEGY=LOCATION
       - name: Build
@@ -94,7 +101,7 @@ jobs:
           ctest --verbose -R python_unittest
       - uses: actions/upload-artifact@v4
         with:
-          name: wheels-macos-${{ matrix.os }}-py${{ matrix.python-version }}
+          name: wheels-macos-${{ matrix.arch }}-py${{ matrix.python-version }}
           path: wheelhouse/*.whl
           if-no-files-found: error
 

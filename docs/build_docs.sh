@@ -9,8 +9,7 @@ set -x
 ###################
 
 apt-get update
-apt-get -y install git rsync python3-sphinx python3-sphinx-rtd-theme \
-  python3-git python3-pip python3-virtualenv python3-setuptools doxygen
+apt-get -y install git rsync python3-pip python3-venv doxygen
 
 #####################
 # DECLARE VARIABLES #
@@ -24,7 +23,9 @@ export SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct)
 # BUILD DOCS #
 ##############
 
-# Steps from RTD
+# Steps from RTD. Use a venv: system Python is externally managed (PEP 668).
+python3 -m venv /tmp/docs-venv
+source /tmp/docs-venv/bin/activate
 python3 -m pip install --upgrade --no-cache-dir pip setuptools
 python3 -m pip install --upgrade --no-cache-dir mock pillow \
   commonmark recommonmark sphinx sphinx-rtd-theme readthedocs-sphinx-ext

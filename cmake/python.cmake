@@ -2,8 +2,7 @@ if(NOT BUILD_PYTHON)
   return()
 endif()
 
-# Use latest UseSWIG module
-cmake_minimum_required(VERSION 3.14)
+cmake_minimum_required(VERSION 3.18)
 
 if(NOT TARGET cspy::BiDirectionalCpp)
   message(FATAL_ERROR "Python: missing BiDirectional TARGET")
@@ -24,7 +23,7 @@ endif()
 
 # Find Python using env variable from github workflows
 find_package(Python3 ${pythonVersion} REQUIRED COMPONENTS Interpreter
-                                                          Development)
+                                                          Development.Module)
 
 if(Python3_VERSION VERSION_GREATER_EQUAL 3)
   list(APPEND CMAKE_SWIG_FLAGS "-py3;-DPY3")
