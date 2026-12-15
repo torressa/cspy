@@ -152,9 +152,9 @@ For more advanced examples, see the `examples`_ folder.
 
 
 .. _jpath: https://github.com/torressa/cspy/tree/master/examples/jpath
-.. _cgar: https://github.com/torressa/cspy/blob/master/examples/cgar/cgar.pdf
+.. _cgar: https://github.com/torressa/cspy/blob/ded90647694d64f220dd103f7be9f436bb871d4d/examples/cgar/cgar.pdf
 .. _Tilk et al 2017: https://www.sciencedirect.com/science/article/pii/S0377221717302035
 .. _Inrich 2005: https://www.researchgate.net/publication/227142556_Shortest_Path_Problems_with_Resource_Constraints
 .. _unittest: https://github.com/torressa/cspy/tree/master/test/python/tests_issue32.py
-.. _Input Requirements: https://cspy.readthedocs.io/en/latest/how_to.html#input-requirements
+.. _Input Requirements: https://torressa.github.io/cspy/how_to.html#input-requirements
 .. _examples: https://github.com/torressa/cspy/tree/master/examples/

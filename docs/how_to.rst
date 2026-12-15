@@ -72,15 +72,15 @@ The following examples are included in the `examples`_ for more in-depth usage.
 
 Please see individual algorithm documentation for simple examples.
 
-.. _Bidirectional and monodirectional algorithms: https://cspy.readthedocs.io/en/latest/api/cspy.BiDirectional.html
-.. _Heuristic Tabu Search: https://cspy.readthedocs.io/en/latest/api/cspy.Tabu.html
-.. _Greedy Elimination Procedure: https://cspy.readthedocs.io/en/latest/api/cspy.GreedyElim.html
-.. _Particle Swarm Optimization with combined Local and Global Expanding Neighbourhood Topology: https://cspy.readthedocs.io/en/latest/api/cspy.PSOLGENT.html
-.. _GRASP: https://cspy.readthedocs.io/en/latest/api/cspy.GRASP.html
-.. _Marinakis et al 2017: https://www.sciencedirect.com/science/article/pii/S0377221717302357z
+.. _Bidirectional and monodirectional algorithms: https://torressa.github.io/cspy/python_api/cspy.BiDirectional.html
+.. _Heuristic Tabu Search: https://torressa.github.io/cspy/python_api/cspy.Tabu.html
+.. _Greedy Elimination Procedure: https://torressa.github.io/cspy/python_api/cspy.GreedyElim.html
+.. _Particle Swarm Optimization with combined Local and Global Expanding Neighbourhood Topology: https://torressa.github.io/cspy/python_api/cspy.PSOLGENT.html
+.. _GRASP: https://torressa.github.io/cspy/python_api/cspy.GRASP.html
+.. _Marinakis et al 2017: https://www.sciencedirect.com/science/article/pii/S0377221717302357
 .. _examples: https://github.com/torressa/cspy/tree/master/examples/
 .. _vrpy: https://github.com/Kuifje02/vrpy
-.. _REFs: https://cspy.readthedocs.io/en/latest/ref.html
+.. _REFs: https://torressa.github.io/cspy/ref.html
 
 
 Simple Example
@@ -231,11 +231,11 @@ Additionally, we can query other useful attributes as
 
 
 .. _jpath: https://github.com/torressa/cspy/tree/master/examples/jpath
-.. _cgar: https://github.com/torressa/cspy/blob/master/examples/cgar/cgar.pdf
+.. _cgar: https://github.com/torressa/cspy/blob/ded90647694d64f220dd103f7be9f436bb871d4d/examples/cgar/cgar.pdf
 .. _Tilk et al 2017: https://www.sciencedirect.com/science/article/pii/S0377221717302035
 .. _Inrich 2005: https://www.researchgate.net/publication/227142556_Shortest_Path_Problems_with_Resource_Constraints
 .. _unittest: https://github.com/torressa/cspy/tree/master/test/python/tests_issue32.py
-.. _Input Requirements: https://cspy.readthedocs.io/en/latest/how_to.html#input-requirements
+.. _Input Requirements: https://torressa.github.io/cspy/how_to.html#input-requirements
 
 
 Multiple Paths

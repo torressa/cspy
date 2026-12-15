@@ -110,7 +110,7 @@ class BiDirectional:
 
         Default : False
 
-    .. _REFs : https://cspy.readthedocs.io/en/latest/ref.html
+    .. _REFs : https://torressa.github.io/cspy/ref.html
     .. _Tilk 2017: https://www.sciencedirect.com/science/article/pii/S0377221717302035
     .. _Righini and Salani (2006): https://www.sciencedirect.com/science/article/pii/S1572528606000417
     """

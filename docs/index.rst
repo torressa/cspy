@@ -70,5 +70,5 @@ and, increased efficiency
 
 .. _Inrich 2005: https://www.researchgate.net/publication/227142556_Shortest_Path_Problems_with_Resource_Constraints
 .. _Tilk et al 2017: https://www.sciencedirect.com/science/article/pii/S0377221717302035
-.. _Marinakis et al 2017: https://www.sciencedirect.com/science/article/pii/S0377221717302357z
+.. _Marinakis et al 2017: https://www.sciencedirect.com/science/article/pii/S0377221717302357
 .. _Ferone et al 2019: https://www.tandfonline.com/doi/full/10.1080/10556788.2018.1548015

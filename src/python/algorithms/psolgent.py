@@ -108,7 +108,7 @@ class PSOLGENT(PathBase):
         Custom resource extension callback. See `REFs`_ for more details.
         Default : None
 
-    .. _REFs : https://cspy.readthedocs.io/en/latest/ref.html
+    .. _REFs : https://torressa.github.io/cspy/ref.html
 
     Raises
     ------

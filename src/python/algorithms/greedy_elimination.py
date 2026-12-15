@@ -62,7 +62,7 @@ class GreedyElim(PathBase):
         Custom resource extension callback. See `REFs`_ for more details.
         Default : None
 
-    .. _REFs : https://cspy.readthedocs.io/en/latest/ref.html
+    .. _REFs : https://torressa.github.io/cspy/ref.html
     .. _simple : https://networkx.github.io/documentation/stable/reference/algorithms/generated/networkx.algorithms.simple_paths.shortest_simple_paths.html#networkx.algorithms.simple_paths.shortest_simple_paths
     .. _astar : https://networkx.github.io/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html#networkx.algorithms.shortest_paths.astar.astar_path
 

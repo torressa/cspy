@@ -62,7 +62,7 @@ class GRASP(PathBase):
         Custom resource extension callback. See `REFs`_ for more details.
         Default : None
 
-    .. _REFs : https://cspy.readthedocs.io/en/latest/ref.html
+    .. _REFs : https://torressa.github.io/cspy/ref.html
     .. _Ferone et al 2019: https://www.tandfonline.com/doi/full/10.1080/10556788.2018.1548015
 
     Raises

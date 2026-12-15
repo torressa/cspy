@@ -11,7 +11,7 @@ The input graph must have a ``n_res`` attribute.
 The edges in the graph must all have a ``res_cost`` attribute.
 See `Using cspy`_
 
-.. _Using cspy: https://cspy.readthedocs.io/en/latest/how_to.html
+.. _Using cspy: https://torressa.github.io/cspy/how_to.html
 
 Example
 -------

@@ -40,7 +40,7 @@ def check(
     REF_forward, REF_backward, REF_join : functions, optional
         Custom resource extension function. See `REFs`_ for more details.
 
-    .. _REFs : https://cspy.readthedocs.io/en/latest/how_to.html#refs
+    .. _REFs : https://torressa.github.io/cspy/ref.html
 
     :raises: Raises exceptions if incorrect input is given.
         If multiple exceptions are raised, an exception with a list of

@@ -16,7 +16,7 @@ See `Using cspy`_.
 This algorithm requires a consistent sorting of the nodes in the graph.
 Please see comments and edit the function ``_sort_nodes`` accordingly.
 
-.. _Using cspy: https://cspy.readthedocs.io/en/latest/how_to.html
+.. _Using cspy: https://torressa.github.io/cspy/how_to.html
 
 Example
 -------

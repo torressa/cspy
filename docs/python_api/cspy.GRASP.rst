@@ -12,7 +12,7 @@ The edges in the graph must all have a ``res_cost`` attribute.
 Also, we must have ``len(min_res)`` :math:`=` ``len(max_res)``.
 See `Using cspy`_
 
-.. _Using cspy: https://cspy.readthedocs.io/en/latest/how_to.html
+.. _Using cspy: https://torressa.github.io/cspy/how_to.html
 
 
 Example

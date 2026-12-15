@@ -45,7 +45,7 @@ Currently, the exact and metaheuristic algorithms implemented include:
 - [x] Greedy Randomised Adaptive Search Procedure (GRASP) (metaheuristic). Adapted from [Ferone et al. (2019)](https://www.tandfonline.com/doi/full/10.1080/10556788.2018.1548015);
 - [x] Particle Swarm Optimization with combined Local and Global Expanding Neighborhood Topology (PSOLGENT) (metaheuristic) [Marinakis et al. (2017)](https://www.sciencedirect.com/science/article/pii/S0377221717302357).
 
-Please see the [docs](https://cspy.readthedocs.io/en/latest/index.html) for individual algorithms Python or C++ API documentation, as well as some toy examples and further details.
+Please see the [docs](https://torressa.github.io/cspy/index.html) for individual algorithms Python or C++ API documentation, as well as some toy examples and further details.
 
 
 - [Bidirectional and monodirectional algorithms](https://torressa.github.io/cspy/python_api/cspy.BiDirectional.html)
@@ -111,7 +111,7 @@ print(bidirec.total_cost)
 print(bidirec.consumed_resources)
 ```
 
-For more details see the [Python API](https://cspy.readthedocs.io/en/latest/python_api/cspy.BiDirectional.html)
+For more details see the [Python API](https://torressa.github.io/cspy/python_api/cspy.BiDirectional.html)
 
 #### Cpp
 
