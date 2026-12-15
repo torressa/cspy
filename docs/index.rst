@@ -29,10 +29,9 @@ generic resource consumptions (not restricted to non-negative values),
 and, increased efficiency
 (when compared to other implementations of monodirectional algorithms).
 
-`cspy` is installable via `pip` (see `Getting Started`_) or the source code is made available here_.
+`cspy` is installable via `pip` (see :doc:`getting_started`) or the source code is made available here_.
 
 .. _here: https://github.com/torressa/cspy
-.. _Getting Started: https://cspy.readthedocs.io/en/latest/getting_started.html
 
 .. toctree::
     :maxdepth: 2

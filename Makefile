@@ -31,5 +31,13 @@ benchmarks_boost:
 	cmake --build build --config Release --target all -v
 	cd build && ctest --verbose
 
+# Run benchmarks using PathWyse (as well as cspy)
+# (inside the container, see benchmarks/README.md)
+benchmarks_pathwyse:
+	cmake -S . -Bbuild -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON \
+    -DBENCHMARK_TESTS=ON -DBENCHMARK_PATHWYSE=ON -DBUILD_SHARED_LIBS=OFF
+	cmake --build build --config Release --target all -v
+	cd build && ctest --verbose
+
 clean:
 	rm -rf build

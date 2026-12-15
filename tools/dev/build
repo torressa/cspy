@@ -10,7 +10,7 @@ export BUILD_RELEASE=false
 
 usage() {
    cat <<EOF
-Usage: $0 [ -b -d -c -p -s] or [ ]
+Usage: $0 [ -b -d -c -p -s -w] or [ ]
 where:
     -b      : runs benchmark tests (outputs RO csv summary files to tools/dev/output see test_cc/test_benchmarks_sch.cc for more details)
     -d      : [not implemented] build docs
@@ -18,13 +18,14 @@ where:
     -p      : build python
     -r      : build release in manylinux container and places wheels in build/python/wheelhouse/
     -s      : build with boost in docker container and run example (mounts build folder to "build_boost/")
+    -w      : build with PathWyse in docker container and run the benchmarks (mounts build folder to "build_pathwyse/")
     -h      : help, display this and exit.
   no flag   : runs production tests in an alpine container mounting the build folder
 EOF
    exit 0
 }
 
-while getopts "bdcprs" opt; do
+while getopts "bdcprsw" opt; do
 	case $opt in
 	b )
 		BENCHMARK_TESTS=true
@@ -45,6 +46,11 @@ while getopts "bdcprs" opt; do
   s )
 		BENCHMARK_TESTS=true
  		docker-compose up --build --remove-orphans boost-benchmark
+		exit 1
+    ;;
+  w )
+		BENCHMARK_TESTS=true
+		docker-compose up --build --remove-orphans pathwyse-benchmark
 		exit 1
     ;;
 	h )

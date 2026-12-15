@@ -19,6 +19,22 @@ services:
     command: make benchmarks_boost
 
 
+  pathwyse-benchmark:
+    image: cspy-docker:pathwyse
+    build:
+      context: ../../
+      dockerfile: tools/docker/Dockerfile
+      target: pathwyse
+      args:
+        BENCHMARK_TESTS: $BENCHMARK_TESTS
+      cache_from:
+        - cspy-docker:pathwyse
+        - cspy-docker:builder
+    volumes:
+      - ../../build_pathwyse:/root/build/
+    command: make benchmarks_pathwyse
+
+
   cspy-dev-cpp-builder:
     image: cspy-docker:builder
     build:

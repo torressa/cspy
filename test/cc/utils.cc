@@ -97,10 +97,11 @@ void writeToFile(
   }
 }
 
-int getElapsedTime(const clock_t& start_time) {
-  const clock_t timediff    = clock() - start_time;
-  const double  timediff_ms = ((double)timediff) / 1000.0;
-  return std::ceil(timediff_ms);
+double getElapsedTime(const clock_t& start_time) {
+  const clock_t timediff = clock() - start_time;
+  // Not rounded: rounding each repetition up to a whole ms would inflate the
+  // average of all the fast instances (< 1 ms)
+  return 1000.0 * static_cast<double>(timediff) / CLOCKS_PER_SEC;
 }
 
 void checkResult(

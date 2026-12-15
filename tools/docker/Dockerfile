@@ -58,3 +58,25 @@ WORKDIR /root/
 COPY . .
 RUN mv tools/docker/scripts/run_tests . \
 && chmod +x run_tests
+
+FROM builder AS pathwyse
+
+# Input arguments
+ARG BENCHMARK_TESTS
+ARG	BUILD_DOCS
+ARG	BUILD_CLEAN
+
+# Define environment variables (may differ from arguments)
+ENV BENCHMARK_TESTS ${BENCHMARK_TESTS:-false}
+ENV BENCHMARK_PATHWYSE true
+ENV BUILD_DOCS ${BUILD_DOCS:-false}
+ENV BUILD_CLEAN ${BUILD_CLEAN:-false}
+ENV BUILD_RELEASE ${BUILD_RELEASE:-false}
+ENV BUILD_PYTHON ${BUILD_PYTHON:-false}
+
+# PathWyse is fetched and built from source by CMake (needs git and a C++20
+# compiler, both in the builder image)
+WORKDIR /root/
+COPY . .
+RUN mv tools/docker/scripts/run_tests . \
+&& chmod +x run_tests

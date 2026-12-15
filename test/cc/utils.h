@@ -34,7 +34,7 @@ void writeToFile(
     const bool&        append = true);
 
 // Get elapsed time since start time in milliseconds
-int getElapsedTime(const clock_t& start_time);
+double getElapsedTime(const clock_t& start_time);
 
 void checkResult(
     const bidirectional::BiDirectional& alg,

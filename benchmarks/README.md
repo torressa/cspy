@@ -8,48 +8,60 @@ All times are in ms
 
 #### v1.1.0
 
-Average times in milliseconds for 100 repetitions of each instance (CPU time of one thread, from `clock()`).
+Average times in milliseconds for 100 repetitions of each instance (CPU time of one thread, from `clock()`, **not rounded**).
 All the algorithms use their default parameters, unless stated otherwise.
-The `v1.0.3` columns are the previous release, benchmarked with the same code and the same settings.
 
-Machine: Intel(R) Core(TM) Ultra 7 155H (22 logical CPUs, up to 4.8 GHz), 62 GB of RAM, Rocky Linux 8.9, GCC 8.5.0 (`-O3`), CMake 3.26, Boost 1.92.0.
-Both versions ran one after the other, alone on the machine and pinned to the same fast core.
+Machine: Intel(R) Core(TM) Ultra 7 155H (22 logical CPUs, up to 4.8 GHz), 62 GB of RAM, Rocky Linux 8.9, CMake 3.26, Boost 1.92.0.
+cspy and Boost are compiled with GCC 8.5.0 (`-O3`), PathWyse with GCC 15.2 (`-O3`, it needs C++20).
+All the columns ran one after the other, alone on the machine and pinned to the same core.
+
+What is timed (the same for all the solvers): the solve, not the construction of the input.
+
+- cspy: `run()` (graph already loaded).
+- `r_c_shortest_paths`: the call (graph already loaded).
+- PathWyse: `setupAlgorithms()` (includes preprocessing) and `solve()` (problem already read).
+
+The cost found is checked against the known optimum for every instance and repetition.
 
 ##### Beasley and Christofides (1989)
 
-Default `both` and `forward` (`fwd`) searches against `r_c_shortest_paths` (`boost`). `best` is the smaller of `both` and `fwd`.
+Default `both` and `forward` (`fwd`) searches against `r_c_shortest_paths`
+(`boost`) and PathWyse (`pathwyse`, default parameters, except for `verbosity =
+0`, `problem/decimal_digits = 0` since the costs are integers and no
+parallelism).  `best` is the smaller of `both` and `fwd`. In instance 14 there
+is no feasible path.
 
-|instance|v1.0.3 both|v1.0.3 fwd|v1.0.3 best|both|fwd|best|boost|best speedup|
-|---|---|---|---|---|---|---|---|---|
-|1|4.17|3.01|3.01|3|2|2|3.01|1.5x|
-|2|4|3|3|3|2|2|3|1.5x|
-|3|4|4|4|3|3|3|2.18|1.3x|
-|4|4|4|4|3|3|3|2.02|1.3x|
-|5|88.18|60.83|60.83|2|1|1|142.47|60.8x|
-|6|71.75|46.31|46.31|2|1|1|91.04|46.3x|
-|7|41.01|49.43|41.01|31.83|36.78|31.83|60.01|1.3x|
-|8|18|15.11|15.11|15.01|11.03|11.03|15.06|1.4x|
-|9|1|1|1|1|1|1|1|1.0x|
-|10|1|1|1|1|1|1|1|1.0x|
-|11|9.33|8.01|8.01|7|5|5|6|1.6x|
-|12|9.02|8|8|6|5|5|6|1.6x|
-|13|4.04|4|4|3|2|2|3.01|2.0x|
-|14|3|2|2|3.04|1.34|1.34|1.01|1.5x|
-|15|24|36.07|24|20.03|26.15|20.03|37.7|1.2x|
-|16|11.94|10|10|9.02|7.06|7.06|9|1.4x|
-|17|36|30.22|30.22|11.02|9|9|36.71|3.4x|
-|18|35.14|30.07|30.07|11.06|9.06|9.06|32.26|3.3x|
-|19|22|19|19|16|14|14|14.12|1.4x|
-|20|21.01|18.04|18.04|15.02|13.09|13.09|14.06|1.4x|
-|21|5|54.11|5|4|6|4|65.27|1.2x|
-|22|3|25|3|2|5.03|2|22.27|1.5x|
-|23|823.89|1600.65|823.89|740.75|1299.81|740.75|5324.75|1.1x|
-|24|170.98|209.14|170.98|99.29|101.23|99.29|286.55|1.7x|
-|average|58.98|93.42|55.65|42.17|65.23|41.19|257.48|1.4x|
-
-On average the best of the two searches is 1.4x faster than in v1.0.3.
+|instance|both|fwd|best|boost|pathwyse|
+|---|---|---|---|---|---|
+|1|1.04|0.79|0.79|1.22|0.56|
+|2|1|0.74|0.74|1.19|0.51|
+|3|1.18|0.95|0.95|0.88|0.62|
+|4|1.17|0.95|0.95|0.82|0.55|
+|5|0.55|0.41|0.41|63.13|30.15|
+|6|0.84|0.4|0.4|40.1|22.73|
+|7|14.43|16.5|14.43|26.36|33.36|
+|8|6.55|4.92|4.92|6.27|11.83|
+|9|0.08|0.09|0.08|0.06|0.13|
+|10|0.09|0.06|0.06|0.04|0.12|
+|11|2.77|2.12|2.12|2.29|1.81|
+|12|2.54|2.11|2.11|2.27|1.77|
+|13|1.12|0.77|0.77|1.08|1.04|
+|14|0.97|0.46|0.46|0.43|0.71|
+|15|9.07|11.75|9.07|16.49|23.35|
+|16|4.01|3.14|3.14|3.83|8.16|
+|17|4.79|3.68|3.68|15.42|8.22|
+|18|4.52|3.66|3.66|13.96|7.9|
+|19|6.75|5.87|5.87|6.12|4.74|
+|20|6.6|5.72|5.72|5.86|4.26|
+|21|1.44|2.53|1.44|29|2.28|
+|22|0.79|2.17|0.79|9.73|1.32|
+|23|355.67|785.28|355.67|4516.55|498.54|
+|24|44.17|48.16|44.17|147.74|122.37|
+|average|19.67|37.63|19.27|204.62|32.79|
 
 ###### Searching in both directions and finding the critical resource (`find_critical_res`)
+
+_Measured with the previous (rounded) timer, see the note above; the `v1.0.3` and `v1.1.0` columns are comparable with each other only._
 
 |instance|v1.0.3|both + find_critical_res|speedup|
 |---|---|---|---|
@@ -80,6 +92,8 @@ On average the best of the two searches is 1.4x faster than in v1.0.3.
 |average|400.78|363.06|1.1x|
 
 ###### Forward search with bounds pruning
+
+_Measured with the previous (rounded) timer, see the note above; the `v1.0.3` and `v1.1.0` columns are comparable with each other only._
 
 Bounds pruning is now on by default, and it was fixed: v1.0.3 returned a wrong cost for instances 5, 6, 13 so no time is reported for them.
 
@@ -146,8 +160,12 @@ average | 82.38 | 132.25 | 77.875 | 228.42
 
 ```bash
 cd tools/dev/
-./build -s
-cat ../../build_boost/results_boost.txt
-cat ../../build_boost/results_both.txt
-cat ../../build_boost/results_fwd.txt
+./build -s    # cspy and boost -> ../../build_boost/results_{both,fwd,boost}.txt
+./build -w    # cspy and PathWyse -> ../../build_pathwyse/results_{both,fwd,pathwyse}.txt
 ```
+
+The benchmark tests read the instances from `/root/benchmarks/` and write the results to `/root/build/`, i.e. they are meant to run inside
+the docker container. PathWyse (GPLv3) is not distributed with cspy: CMake fetches and builds it from source at a pinned
+commit (needs a C++20 compiler, the container has one).
+
+The PathWyse benchmark is `test/cc/test_benchmarks_pathwyse.cc`; it converts the instances to the PathWyse format itself.
