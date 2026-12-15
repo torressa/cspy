@@ -1,0 +1,210 @@
+\hypertarget{bidirectional_8h_source}{}\doxysection{bidirectional.\+h}
+\label{bidirectional_8h_source}\index{/\_\_w/cspy/cspy/torressa/cspy/src/cc/bidirectional.h@{/\_\_w/cspy/cspy/torressa/cspy/src/cc/bidirectional.h}}
+\mbox{\hyperlink{bidirectional_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{preprocessor}{\#ifndef SRC\_CC\_BIDIRECTIONAL\_H\_\_}}
+\DoxyCodeLine{2 \textcolor{preprocessor}{\#define SRC\_CC\_BIDIRECTIONAL\_H\_\_}}
+\DoxyCodeLine{3 }
+\DoxyCodeLine{4 \textcolor{preprocessor}{\#include <chrono>} \textcolor{comment}{// timing (e.g. time\_point)}}
+\DoxyCodeLine{5 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{6 }
+\DoxyCodeLine{7 \textcolor{comment}{// cspy}}
+\DoxyCodeLine{8 \textcolor{preprocessor}{\#include "{}src/cc/config.h"{}} \textcolor{comment}{// log-\/level}}
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{digraph_8h}{src/cc/digraph.h}}"{}}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{params_8h}{src/cc/params.h}}"{}}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{ref__callback_8h}{src/cc/ref\_callback.h}}"{}}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{search_8h}{src/cc/search.h}}"{}}}
+\DoxyCodeLine{13 }
+\DoxyCodeLine{14 \textcolor{comment}{// logging}}
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#include "{}spdlog/spdlog.h"{}} \textcolor{comment}{// after config.h as}}
+\DoxyCodeLine{16 }
+\DoxyCodeLine{17 \textcolor{keyword}{namespace }\mbox{\hyperlink{namespacebidirectional}{bidirectional}} \{}
+\DoxyCodeLine{18 }
+\DoxyCodeLine{29 \textcolor{keyword}{class }\mbox{\hyperlink{classbidirectional_1_1BiDirectional}{BiDirectional}} \{}
+\DoxyCodeLine{30  \textcolor{keyword}{public}:}
+\DoxyCodeLine{42   \mbox{\hyperlink{classbidirectional_1_1BiDirectional_aa8fc8de56198cce766bf887248136fc2}{BiDirectional}}(}
+\DoxyCodeLine{43       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 number\_vertices,}
+\DoxyCodeLine{44       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 number\_edges,}
+\DoxyCodeLine{45       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 \mbox{\hyperlink{classbidirectional_1_1BiDirectional_ae8256189cc23d7033a5e8e36ac36ec4a}{source\_id}},}
+\DoxyCodeLine{46       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a742976c94bdf77c2bfae680ffd2e468d}{sink\_id}},}
+\DoxyCodeLine{47       \textcolor{keyword}{const} std::vector<double>\& max\_res\_in,}
+\DoxyCodeLine{48       \textcolor{keyword}{const} std::vector<double>\& min\_res\_in);}
+\DoxyCodeLine{49 }
+\DoxyCodeLine{51   \mbox{\hyperlink{classbidirectional_1_1BiDirectional_ae8a303f1eab194fb7df356c1900c9c7f}{\string~BiDirectional}}() \{\};}
+\DoxyCodeLine{52 }
+\DoxyCodeLine{53   \textcolor{comment}{/* Parameters */}}
+\DoxyCodeLine{55   std::vector<double> \mbox{\hyperlink{classbidirectional_1_1BiDirectional_af181d7ebb76e773b7aa5da0da40cc74d}{max\_res}};}
+\DoxyCodeLine{56   std::vector<double> \mbox{\hyperlink{classbidirectional_1_1BiDirectional_af144538113c466b21e18a128f1ffb18e}{min\_res}};}
+\DoxyCodeLine{57   \textcolor{keywordtype}{int}                 \mbox{\hyperlink{classbidirectional_1_1BiDirectional_ae8256189cc23d7033a5e8e36ac36ec4a}{source\_id}};}
+\DoxyCodeLine{58   \textcolor{keywordtype}{int}                 \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a742976c94bdf77c2bfae680ffd2e468d}{sink\_id}};}
+\DoxyCodeLine{59 }
+\DoxyCodeLine{60   \textcolor{comment}{/* Methods */}}
+\DoxyCodeLine{61 }
+\DoxyCodeLine{62   \textcolor{comment}{/* Graph creation */}}
+\DoxyCodeLine{64   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a37633f0f701bfb6a5f3a212212316f29}{addNodes}}(\textcolor{keyword}{const} std::vector<int>\& nodes) \{ graph\_ptr\_-\/>addNodes(nodes); \}}
+\DoxyCodeLine{66   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a5e4873f624300e7c3620e00758c98a35}{addEdge}}(}
+\DoxyCodeLine{67       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 tail,}
+\DoxyCodeLine{68       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&                 head,}
+\DoxyCodeLine{69       \textcolor{keyword}{const} \textcolor{keywordtype}{double}\&              weight,}
+\DoxyCodeLine{70       \textcolor{keyword}{const} std::vector<double>\& resource\_consumption) \{}
+\DoxyCodeLine{71     graph\_ptr\_-\/>addEdge(tail, head, weight, resource\_consumption);}
+\DoxyCodeLine{72   \}}
+\DoxyCodeLine{74   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_ac29ad49abb6001ad50f4dac4a5775b3c}{run}}();}
+\DoxyCodeLine{75 }
+\DoxyCodeLine{76   \textcolor{comment}{/* Getters */}}
+\DoxyCodeLine{77 }
+\DoxyCodeLine{79   std::vector<int> \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a25af01f68ffce330a85922d02aa2ce88}{getPath}}() \textcolor{keyword}{const};}
+\DoxyCodeLine{81   std::vector<double> \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a426412403ca7693f52b12a198d3f57c5}{getConsumedResources}}() \textcolor{keyword}{const};}
+\DoxyCodeLine{83   \textcolor{keywordtype}{double} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a7f18313a5858ce248b7819f7c214a43f}{getTotalCost}}() \textcolor{keyword}{const};}
+\DoxyCodeLine{85   \textcolor{keywordtype}{int} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a01853453db1731d10b0294204b9ec952}{getNumberOfPaths}}() \textcolor{keyword}{const};}
+\DoxyCodeLine{87   std::vector<int> \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a5c015d1d5b5a9cf5b9241f365dc98120}{getPathk}}(\textcolor{keyword}{const} \textcolor{keywordtype}{int}\& k) \textcolor{keyword}{const};}
+\DoxyCodeLine{89   std::vector<double> \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a56ac0ff5228a1b8aad165e84ef011afb}{getConsumedResourcesk}}(\textcolor{keyword}{const} \textcolor{keywordtype}{int}\& k) \textcolor{keyword}{const};}
+\DoxyCodeLine{91   \textcolor{keywordtype}{double} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a27c307fe6f1b08f8de1b59dca2c5bf09}{getTotalCostk}}(\textcolor{keyword}{const} \textcolor{keywordtype}{int}\& k) \textcolor{keyword}{const};}
+\DoxyCodeLine{95   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_ad57667c8edeafda55eba523d02ff33e6}{checkCriticalRes}}() \textcolor{keyword}{const};}
+\DoxyCodeLine{96 }
+\DoxyCodeLine{97   \textcolor{comment}{/* Setters: wrappers. @see bidirectional::Params */}}
+\DoxyCodeLine{98 }
+\DoxyCodeLine{100   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_ac0961c36b450c9886562b0c63156da12}{setDirection}}(\textcolor{keyword}{const} std::string\& direction\_in) \{}
+\DoxyCodeLine{101     params\_ptr\_-\/>setDirection(direction\_in);}
+\DoxyCodeLine{102   \};}
+\DoxyCodeLine{104   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a11320df93ad8e5747aa1f3e14cbe44bd}{setMethod}}(\textcolor{keyword}{const} std::string\& method\_in) \{}
+\DoxyCodeLine{105     params\_ptr\_-\/>setMethod(method\_in);}
+\DoxyCodeLine{106   \}}
+\DoxyCodeLine{108   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_af21bde5b9190abb4f0ea10ef3f8b30b4}{setTimeLimit}}(\textcolor{keyword}{const} \textcolor{keywordtype}{double}\& time\_limit\_in) \{}
+\DoxyCodeLine{109     params\_ptr\_-\/>setTimeLimit(time\_limit\_in);}
+\DoxyCodeLine{110   \}}
+\DoxyCodeLine{112   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a007a9d61310ec94a2470c75dd62b537a}{setThreshold}}(\textcolor{keyword}{const} \textcolor{keywordtype}{double}\& threshold\_in) \{}
+\DoxyCodeLine{113     params\_ptr\_-\/>setThreshold(threshold\_in);}
+\DoxyCodeLine{114   \}}
+\DoxyCodeLine{116   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_aafbbf3fb26308432be606799903f430e}{setElementary}}(\textcolor{keyword}{const} \textcolor{keywordtype}{bool}\& elementary\_in) \{}
+\DoxyCodeLine{117     params\_ptr\_-\/>setElementary(elementary\_in);}
+\DoxyCodeLine{118   \}}
+\DoxyCodeLine{120   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_adc4255b9f2ad9c9271805a64f93ea7c9}{setTwoCycleElimination}}(\textcolor{keyword}{const} \textcolor{keywordtype}{bool}\& two\_cycle\_elimination\_in) \{}
+\DoxyCodeLine{121     params\_ptr\_-\/>setTwoCycleElimination(two\_cycle\_elimination\_in);}
+\DoxyCodeLine{122   \}}
+\DoxyCodeLine{124   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_ac3cb989cdc2f4c1cedde6b30a9e7c1d8}{setBoundsPruning}}(\textcolor{keyword}{const} \textcolor{keywordtype}{bool}\& bounds\_pruning\_in) \{}
+\DoxyCodeLine{125     params\_ptr\_-\/>setBoundsPruning(bounds\_pruning\_in);}
+\DoxyCodeLine{126   \}}
+\DoxyCodeLine{128   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a7993bdac60e36b09c2073167b8cc4c8f}{setMultiplePaths}}(\textcolor{keyword}{const} \textcolor{keywordtype}{bool}\& multiple\_paths\_in) \{}
+\DoxyCodeLine{129     params\_ptr\_-\/>setMultiplePaths(multiple\_paths\_in);}
+\DoxyCodeLine{130   \}}
+\DoxyCodeLine{132   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_ad309aa627316fbccdf1d6e747d064c05}{setFindCriticalRes}}(\textcolor{keyword}{const} \textcolor{keywordtype}{bool}\& find\_critical\_res\_in) \{}
+\DoxyCodeLine{133     params\_ptr\_-\/>setFindCriticalRes(find\_critical\_res\_in);}
+\DoxyCodeLine{134   \}}
+\DoxyCodeLine{136   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_ad0a3ef7e4a5fcabfa34f9401532258b5}{setCriticalRes}}(\textcolor{keyword}{const} \textcolor{keywordtype}{int}\& critical\_res\_in) \{}
+\DoxyCodeLine{137     params\_ptr\_-\/>setCriticalRes(critical\_res\_in);}
+\DoxyCodeLine{138   \}}
+\DoxyCodeLine{141   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1BiDirectional_a901d84e260c2d18c3a3f2d14a5492278}{setREFCallback}}(\mbox{\hyperlink{classbidirectional_1_1REFCallback}{bidirectional::REFCallback}}* cb) \{}
+\DoxyCodeLine{142     params\_ptr\_-\/>setREFCallback(cb);}
+\DoxyCodeLine{143   \}}
+\DoxyCodeLine{145   \textcolor{comment}{// void setSeed(const int\& seed) \{ std::srand(seed); \}}}
+\DoxyCodeLine{146 }
+\DoxyCodeLine{147  \textcolor{keyword}{private}:}
+\DoxyCodeLine{149   std::unique\_ptr<Params> params\_ptr\_;}
+\DoxyCodeLine{151   std::unique\_ptr<DiGraph> graph\_ptr\_;}
+\DoxyCodeLine{153   std::chrono::time\_point<std::chrono::system\_clock> start\_time\_;}
+\DoxyCodeLine{155   \textcolor{keywordtype}{double} primal\_st\_bound\_ = std::nan(\textcolor{stringliteral}{"{}nan"{}});}
+\DoxyCodeLine{157   \textcolor{keywordtype}{int} iteration\_ = 0;}
+\DoxyCodeLine{158   \textcolor{comment}{// whether the search terminated early with a valid source-\/sink path}}
+\DoxyCodeLine{159   \textcolor{keywordtype}{bool} terminated\_early\_w\_st\_path\_ = \textcolor{keyword}{false};}
+\DoxyCodeLine{160   \textcolor{comment}{// Direction where the path is located (FWD, BWD or NODIR if merged label}}
+\DoxyCodeLine{161   \textcolor{comment}{// already saved).}}
+\DoxyCodeLine{162   \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}} terminated\_early\_w\_st\_path\_direction\_;}
+\DoxyCodeLine{163 }
+\DoxyCodeLine{166   std::vector<double> max\_res\_curr\_, min\_res\_curr\_;}
+\DoxyCodeLine{167 }
+\DoxyCodeLine{168   \textcolor{comment}{/* labels and containers */}}
+\DoxyCodeLine{169 }
+\DoxyCodeLine{171   std::shared\_ptr<labelling::Label> best\_label\_;}
+\DoxyCodeLine{173   std::vector<labelling::Label> all\_labels\_;}
+\DoxyCodeLine{174 }
+\DoxyCodeLine{175   std::unique\_ptr<Search> fwd\_search\_ptr\_, bwd\_search\_ptr\_;}
+\DoxyCodeLine{176 }
+\DoxyCodeLine{177   \textcolor{comment}{/* Initialisation Methods */}}
+\DoxyCodeLine{178 }
+\DoxyCodeLine{180   \textcolor{keywordtype}{void} init();}
+\DoxyCodeLine{182   \textcolor{keywordtype}{void} initSearch(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction);}
+\DoxyCodeLine{184   \textcolor{keywordtype}{void} initResourceBounds();}
+\DoxyCodeLine{186   \textcolor{keywordtype}{void} initContainers();}
+\DoxyCodeLine{189   \textcolor{keywordtype}{void} initLabels(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction);}
+\DoxyCodeLine{195   \textcolor{keywordtype}{void} runPreprocessing();}
+\DoxyCodeLine{196 }
+\DoxyCodeLine{197   \textcolor{comment}{/* Search Methods */}}
+\DoxyCodeLine{199   \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}} getDirection() \textcolor{keyword}{const};}
+\DoxyCodeLine{200 }
+\DoxyCodeLine{201   \mbox{\hyperlink{classbidirectional_1_1Search}{Search}}* getSearchPtr(\mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}} direction) \{}
+\DoxyCodeLine{202     \textcolor{keywordflow}{if} (direction == \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70a798987f7644a83982bae650870e1ccc0}{FWD}})}
+\DoxyCodeLine{203       \textcolor{keywordflow}{return} fwd\_search\_ptr\_.get();}
+\DoxyCodeLine{204     \textcolor{keywordflow}{return} bwd\_search\_ptr\_.get();}
+\DoxyCodeLine{205   \};}
+\DoxyCodeLine{206 }
+\DoxyCodeLine{208   \textcolor{keywordtype}{void} move(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction);}
+\DoxyCodeLine{209 }
+\DoxyCodeLine{212   \textcolor{keywordtype}{bool} terminate(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction, \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\& label);}
+\DoxyCodeLine{214   \textcolor{keywordtype}{bool} terminate(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction);}
+\DoxyCodeLine{222   \textcolor{keywordtype}{bool} checkTerminateBoth(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction);}
+\DoxyCodeLine{228   \textcolor{keywordtype}{bool} checkJoin(}
+\DoxyCodeLine{229       \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\&       direction,}
+\DoxyCodeLine{230       \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\& label,}
+\DoxyCodeLine{231       \textcolor{keyword}{const} \mbox{\hyperlink{digraph_8h_a0f10c67f03c054baec3e3bab6a92171e}{LemonArc}}\&         a,}
+\DoxyCodeLine{232       \textcolor{keyword}{const} \textcolor{keywordtype}{int}\&              m);}
+\DoxyCodeLine{233 }
+\DoxyCodeLine{234   \textcolor{comment}{/* checks */}}
+\DoxyCodeLine{235 }
+\DoxyCodeLine{237   \textcolor{keywordtype}{bool} checkValidLabel(}
+\DoxyCodeLine{238       \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\&       direction,}
+\DoxyCodeLine{239       \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\& label);}
+\DoxyCodeLine{240 }
+\DoxyCodeLine{242   \textcolor{keywordtype}{bool} checkBounds(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction);}
+\DoxyCodeLine{243 }
+\DoxyCodeLine{252   \textcolor{keywordtype}{bool} checkPrimalBound(}
+\DoxyCodeLine{253       \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\&       direction,}
+\DoxyCodeLine{254       \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\& candidate\_label);}
+\DoxyCodeLine{255 }
+\DoxyCodeLine{263   \textcolor{keywordtype}{bool} checkVertexVisited(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction, \textcolor{keyword}{const} \textcolor{keywordtype}{int}\& vertex\_idx);}
+\DoxyCodeLine{264 }
+\DoxyCodeLine{267   \textcolor{keywordtype}{void} updateCurrentLabel(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction);}
+\DoxyCodeLine{268 }
+\DoxyCodeLine{271   \textcolor{keywordtype}{void} updateHalfWayPoints(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction);}
+\DoxyCodeLine{272 }
+\DoxyCodeLine{282   \textcolor{keywordtype}{void} updateEfficientLabels(}
+\DoxyCodeLine{283       \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\&       direction,}
+\DoxyCodeLine{284       \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\& candidate\_label);}
+\DoxyCodeLine{285 }
+\DoxyCodeLine{288   \textcolor{keywordtype}{void} updateBestLabels(}
+\DoxyCodeLine{289       \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\&       direction,}
+\DoxyCodeLine{290       \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\& candidate\_label);}
+\DoxyCodeLine{291 }
+\DoxyCodeLine{296   \textcolor{keywordtype}{void} extendCurrentLabel(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction);}
+\DoxyCodeLine{297 }
+\DoxyCodeLine{299   \textcolor{keywordtype}{void} extendSingleLabel(}
+\DoxyCodeLine{300       \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}* label,}
+\DoxyCodeLine{301       \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction,}
+\DoxyCodeLine{302       \textcolor{keyword}{const} AdjVertex\&  adj\_vertex);}
+\DoxyCodeLine{303 }
+\DoxyCodeLine{308   \textcolor{keywordtype}{void} saveCurrentBestLabel(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction);}
+\DoxyCodeLine{309 }
+\DoxyCodeLine{310   \textcolor{comment}{/* Post processing */}}
+\DoxyCodeLine{311 }
+\DoxyCodeLine{318   \textcolor{keywordtype}{void} postProcessing();}
+\DoxyCodeLine{320   \textcolor{keywordtype}{void} saveAllLabels();}
+\DoxyCodeLine{321 }
+\DoxyCodeLine{327   \textcolor{keywordtype}{double} getUB();}
+\DoxyCodeLine{328 }
+\DoxyCodeLine{335   \textcolor{keywordtype}{void} getMinimumWeights(\textcolor{keywordtype}{double}* fwd\_min, \textcolor{keywordtype}{double}* bwd\_min);}
+\DoxyCodeLine{336 }
+\DoxyCodeLine{338 }
+\DoxyCodeLine{339   \textcolor{keywordtype}{double} getElapsedTime() \{}
+\DoxyCodeLine{340     std::chrono::duration<double> duration =}
+\DoxyCodeLine{341         (std::chrono::system\_clock::now() -\/ start\_time\_);}
+\DoxyCodeLine{342     \textcolor{keywordflow}{return} \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(duration.count());}
+\DoxyCodeLine{343   \}}
+\DoxyCodeLine{344 }
+\DoxyCodeLine{350   \textcolor{keywordtype}{void} joinLabels();}
+\DoxyCodeLine{351 \};}
+\DoxyCodeLine{352 }
+\DoxyCodeLine{353 \} \textcolor{comment}{// namespace bidirectional}}
+\DoxyCodeLine{354 }
+\DoxyCodeLine{355 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// SRC\_CC\_BIDIRECTIONAL\_H\_\_}}
+
+\end{DoxyCode}

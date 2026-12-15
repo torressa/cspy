@@ -1,0 +1,276 @@
+\hypertarget{classbidirectional_1_1Params}{}\doxysection{bidirectional\+::Params Class Reference}
+\label{classbidirectional_1_1Params}\index{bidirectional::Params@{bidirectional::Params}}
+
+
+{\ttfamily \#include $<$params.\+h$>$}
+
+
+
+Collaboration diagram for bidirectional\+::Params\+:
+% FIG 0
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classbidirectional_1_1Params_a4873db87f0c812884543365b3a075de2}{Params}} ()
+\item 
+\mbox{\hyperlink{classbidirectional_1_1Params_a2f4b540e09b10800d412da8af5ddfb2a}{$\sim$\+Params}} ()
+\item 
+void \mbox{\hyperlink{classbidirectional_1_1Params_a8cd76d63403256defcfff896d33a4fc6}{set\+Direction}} (const std\+::string \&direction\+\_\+in)
+\item 
+void \mbox{\hyperlink{classbidirectional_1_1Params_ac469873b9d5dbc166ee387b9ddc968f5}{set\+Method}} (const std\+::string \&method\+\_\+in)
+\item 
+void \mbox{\hyperlink{classbidirectional_1_1Params_a6d2cd9d82200130aa3bca9f207e85422}{set\+Time\+Limit}} (const double \&time\+\_\+limit\+\_\+in)
+\item 
+void \mbox{\hyperlink{classbidirectional_1_1Params_a6c8b580515f2730f7b8362c8c86efc4d}{set\+Threshold}} (const double \&threshold\+\_\+in)
+\item 
+void \mbox{\hyperlink{classbidirectional_1_1Params_aeb8196a318f012a4fb1756c4f267f030}{set\+Elementary}} (const bool \&elementary\+\_\+in)
+\item 
+void \mbox{\hyperlink{classbidirectional_1_1Params_acc5edce835f155bb15c3edcb991d1fb0}{set\+Two\+Cycle\+Elimination}} (const bool \&two\+\_\+cycle\+\_\+elimination\+\_\+in)
+\item 
+void \mbox{\hyperlink{classbidirectional_1_1Params_adc2cc88c79856b8f6aed271b99c60bd2}{set\+Bounds\+Pruning}} (const bool \&bounds\+\_\+pruning\+\_\+in)
+\item 
+void \mbox{\hyperlink{classbidirectional_1_1Params_a7ec0bb765308ad468ec70da2ce330656}{set\+Multiple\+Paths}} (const bool \&multiple\+\_\+paths\+\_\+in)
+\item 
+void \mbox{\hyperlink{classbidirectional_1_1Params_a3c344fd31c2bd86c4308e65169546a1b}{set\+Find\+Critical\+Res}} (const bool \&find\+\_\+critical\+\_\+res\+\_\+in)
+\item 
+void \mbox{\hyperlink{classbidirectional_1_1Params_a4cb80c6a553af542ee696b63f031d547}{set\+Critical\+Res}} (const int \&critical\+\_\+res\+\_\+in)
+\item 
+void \mbox{\hyperlink{classbidirectional_1_1Params_a1f73fd12554f071113a5487a78e53d49}{set\+REFCallback}} (\mbox{\hyperlink{classbidirectional_1_1REFCallback}{bidirectional\+::\+REFCallback}} $\ast$cb)
+\begin{DoxyCompactList}\small\item\em Set callback for custom resource extensions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}} \mbox{\hyperlink{classbidirectional_1_1Params_a1d461034d1a1e04fa7f00cb63cd230d8}{direction}} = \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70ab50b3fbd895a667b43b3e9eb3bd54f85}{bidirectional\+::\+BOTH}}
+\begin{DoxyCompactList}\small\item\em Direction for search. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classbidirectional_1_1Params_a2faf36e89993c9fd0979e3e42b2332ea}{method}} = \char`\"{}unprocessed\char`\"{}
+\item 
+double \mbox{\hyperlink{classbidirectional_1_1Params_a2c0fd34b19d753cfce75690a5d68e1e1}{time\+\_\+limit}} = std\+::nan(\char`\"{}na\char`\"{})
+\begin{DoxyCompactList}\small\item\em double with time limit in seconds \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classbidirectional_1_1Params_ac7099f442d46b684fcbe55ba9c6657e4}{threshold}} = std\+::nan(\char`\"{}na\char`\"{})
+\begin{DoxyCompactList}\small\item\em double with threshold to stop search with total cost \texorpdfstring{$<$}{<}= threshold \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classbidirectional_1_1Params_a85f06d7b2d2bf026d774b1f13901a39e}{max\+\_\+res}} = \{\}
+\begin{DoxyCompactList}\small\item\em vectors of double with the resource bounds \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \mbox{\hyperlink{classbidirectional_1_1Params_a144ce162cfc22be6dd2e4bb32d4ac832}{min\+\_\+res}} = \{\}
+\item 
+bool \mbox{\hyperlink{classbidirectional_1_1Params_aa19060565463ffc251019a1dea026e6d}{elementary}} = false
+\begin{DoxyCompactList}\small\item\em bool with whether output path is required to be elementary \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classbidirectional_1_1Params_ade4211d18d72a33dccb323ea1861fe70}{two\+\_\+cycle\+\_\+elimination}} = false
+\begin{DoxyCompactList}\small\item\em bool with whether 2-\/cycles should be eliminated for non-\/elementary RCSPP \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classbidirectional_1_1Params_a47848e12e696c3838bdaee597c576850}{multiple\+\_\+paths}} = false
+\item 
+bool \mbox{\hyperlink{classbidirectional_1_1Params_a1a452cc4956571752b946165a899f850}{bounds\+\_\+pruning}} = true
+\item 
+bool \mbox{\hyperlink{classbidirectional_1_1Params_aafe66809d74beb22c445a72ca7955f85}{find\+\_\+critical\+\_\+res}} = false
+\item 
+int \mbox{\hyperlink{classbidirectional_1_1Params_a7d318c4af901a82c3f566d59c6de1b62}{critical\+\_\+res}} = 0
+\item 
+\mbox{\hyperlink{classbidirectional_1_1REFCallback}{bidirectional\+::\+REFCallback}} $\ast$ \mbox{\hyperlink{classbidirectional_1_1Params_afa96dcebb31c930ea4bd339fc72779a5}{ref\+\_\+callback}} = nullptr
+\begin{DoxyCompactList}\small\item\em Callback to custom REF. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Input parameters. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classbidirectional_1_1Params_a4873db87f0c812884543365b3a075de2}\label{classbidirectional_1_1Params_a4873db87f0c812884543365b3a075de2}} 
+\index{bidirectional::Params@{bidirectional::Params}!Params@{Params}}
+\index{Params@{Params}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{Params()}{Params()}}
+{\footnotesize\ttfamily bidirectional\+::\+Params\+::\+Params (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_a2f4b540e09b10800d412da8af5ddfb2a}\label{classbidirectional_1_1Params_a2f4b540e09b10800d412da8af5ddfb2a}} 
+\index{bidirectional::Params@{bidirectional::Params}!````~Params@{$\sim$Params}}
+\index{````~Params@{$\sim$Params}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{$\sim$Params()}{~Params()}}
+{\footnotesize\ttfamily bidirectional\+::\+Params\+::$\sim$\+Params (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classbidirectional_1_1Params_adc2cc88c79856b8f6aed271b99c60bd2}\label{classbidirectional_1_1Params_adc2cc88c79856b8f6aed271b99c60bd2}} 
+\index{bidirectional::Params@{bidirectional::Params}!setBoundsPruning@{setBoundsPruning}}
+\index{setBoundsPruning@{setBoundsPruning}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{setBoundsPruning()}{setBoundsPruning()}}
+{\footnotesize\ttfamily void bidirectional\+::\+Params\+::set\+Bounds\+Pruning (\begin{DoxyParamCaption}\item[{const bool \&}]{bounds\+\_\+pruning\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_a4cb80c6a553af542ee696b63f031d547}\label{classbidirectional_1_1Params_a4cb80c6a553af542ee696b63f031d547}} 
+\index{bidirectional::Params@{bidirectional::Params}!setCriticalRes@{setCriticalRes}}
+\index{setCriticalRes@{setCriticalRes}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{setCriticalRes()}{setCriticalRes()}}
+{\footnotesize\ttfamily void bidirectional\+::\+Params\+::set\+Critical\+Res (\begin{DoxyParamCaption}\item[{const int \&}]{critical\+\_\+res\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_a8cd76d63403256defcfff896d33a4fc6}\label{classbidirectional_1_1Params_a8cd76d63403256defcfff896d33a4fc6}} 
+\index{bidirectional::Params@{bidirectional::Params}!setDirection@{setDirection}}
+\index{setDirection@{setDirection}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{setDirection()}{setDirection()}}
+{\footnotesize\ttfamily void bidirectional\+::\+Params\+::set\+Direction (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{direction\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_aeb8196a318f012a4fb1756c4f267f030}\label{classbidirectional_1_1Params_aeb8196a318f012a4fb1756c4f267f030}} 
+\index{bidirectional::Params@{bidirectional::Params}!setElementary@{setElementary}}
+\index{setElementary@{setElementary}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{setElementary()}{setElementary()}}
+{\footnotesize\ttfamily void bidirectional\+::\+Params\+::set\+Elementary (\begin{DoxyParamCaption}\item[{const bool \&}]{elementary\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_a3c344fd31c2bd86c4308e65169546a1b}\label{classbidirectional_1_1Params_a3c344fd31c2bd86c4308e65169546a1b}} 
+\index{bidirectional::Params@{bidirectional::Params}!setFindCriticalRes@{setFindCriticalRes}}
+\index{setFindCriticalRes@{setFindCriticalRes}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{setFindCriticalRes()}{setFindCriticalRes()}}
+{\footnotesize\ttfamily void bidirectional\+::\+Params\+::set\+Find\+Critical\+Res (\begin{DoxyParamCaption}\item[{const bool \&}]{find\+\_\+critical\+\_\+res\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_ac469873b9d5dbc166ee387b9ddc968f5}\label{classbidirectional_1_1Params_ac469873b9d5dbc166ee387b9ddc968f5}} 
+\index{bidirectional::Params@{bidirectional::Params}!setMethod@{setMethod}}
+\index{setMethod@{setMethod}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{setMethod()}{setMethod()}}
+{\footnotesize\ttfamily void bidirectional\+::\+Params\+::set\+Method (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{method\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_a7ec0bb765308ad468ec70da2ce330656}\label{classbidirectional_1_1Params_a7ec0bb765308ad468ec70da2ce330656}} 
+\index{bidirectional::Params@{bidirectional::Params}!setMultiplePaths@{setMultiplePaths}}
+\index{setMultiplePaths@{setMultiplePaths}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{setMultiplePaths()}{setMultiplePaths()}}
+{\footnotesize\ttfamily void bidirectional\+::\+Params\+::set\+Multiple\+Paths (\begin{DoxyParamCaption}\item[{const bool \&}]{multiple\+\_\+paths\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_a1f73fd12554f071113a5487a78e53d49}\label{classbidirectional_1_1Params_a1f73fd12554f071113a5487a78e53d49}} 
+\index{bidirectional::Params@{bidirectional::Params}!setREFCallback@{setREFCallback}}
+\index{setREFCallback@{setREFCallback}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{setREFCallback()}{setREFCallback()}}
+{\footnotesize\ttfamily void bidirectional\+::\+Params\+::set\+REFCallback (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classbidirectional_1_1REFCallback}{bidirectional\+::\+REFCallback}} $\ast$}]{cb }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Set callback for custom resource extensions. 
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_a6c8b580515f2730f7b8362c8c86efc4d}\label{classbidirectional_1_1Params_a6c8b580515f2730f7b8362c8c86efc4d}} 
+\index{bidirectional::Params@{bidirectional::Params}!setThreshold@{setThreshold}}
+\index{setThreshold@{setThreshold}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{setThreshold()}{setThreshold()}}
+{\footnotesize\ttfamily void bidirectional\+::\+Params\+::set\+Threshold (\begin{DoxyParamCaption}\item[{const double \&}]{threshold\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_a6d2cd9d82200130aa3bca9f207e85422}\label{classbidirectional_1_1Params_a6d2cd9d82200130aa3bca9f207e85422}} 
+\index{bidirectional::Params@{bidirectional::Params}!setTimeLimit@{setTimeLimit}}
+\index{setTimeLimit@{setTimeLimit}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{setTimeLimit()}{setTimeLimit()}}
+{\footnotesize\ttfamily void bidirectional\+::\+Params\+::set\+Time\+Limit (\begin{DoxyParamCaption}\item[{const double \&}]{time\+\_\+limit\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_acc5edce835f155bb15c3edcb991d1fb0}\label{classbidirectional_1_1Params_acc5edce835f155bb15c3edcb991d1fb0}} 
+\index{bidirectional::Params@{bidirectional::Params}!setTwoCycleElimination@{setTwoCycleElimination}}
+\index{setTwoCycleElimination@{setTwoCycleElimination}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{setTwoCycleElimination()}{setTwoCycleElimination()}}
+{\footnotesize\ttfamily void bidirectional\+::\+Params\+::set\+Two\+Cycle\+Elimination (\begin{DoxyParamCaption}\item[{const bool \&}]{two\+\_\+cycle\+\_\+elimination\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classbidirectional_1_1Params_a1a452cc4956571752b946165a899f850}\label{classbidirectional_1_1Params_a1a452cc4956571752b946165a899f850}} 
+\index{bidirectional::Params@{bidirectional::Params}!bounds\_pruning@{bounds\_pruning}}
+\index{bounds\_pruning@{bounds\_pruning}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{bounds\_pruning}{bounds\_pruning}}
+{\footnotesize\ttfamily bool bidirectional\+::\+Params\+::bounds\+\_\+pruning = true}
+
+bool with whether lower bounds based on shortest paths are used to prune labels. Disabled if a negative cost cycle is found. \mbox{\Hypertarget{classbidirectional_1_1Params_a7d318c4af901a82c3f566d59c6de1b62}\label{classbidirectional_1_1Params_a7d318c4af901a82c3f566d59c6de1b62}} 
+\index{bidirectional::Params@{bidirectional::Params}!critical\_res@{critical\_res}}
+\index{critical\_res@{critical\_res}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{critical\_res}{critical\_res}}
+{\footnotesize\ttfamily int bidirectional\+::\+Params\+::critical\+\_\+res = 0}
+
+Resource id for the critical resource used in dominance checks and choosing the halfway point. Default is 0. \mbox{\Hypertarget{classbidirectional_1_1Params_a1d461034d1a1e04fa7f00cb63cd230d8}\label{classbidirectional_1_1Params_a1d461034d1a1e04fa7f00cb63cd230d8}} 
+\index{bidirectional::Params@{bidirectional::Params}!direction@{direction}}
+\index{direction@{direction}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{direction}{direction}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}} bidirectional\+::\+Params\+::direction = \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70ab50b3fbd895a667b43b3e9eb3bd54f85}{bidirectional\+::\+BOTH}}}
+
+
+
+Direction for search. 
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_aa19060565463ffc251019a1dea026e6d}\label{classbidirectional_1_1Params_aa19060565463ffc251019a1dea026e6d}} 
+\index{bidirectional::Params@{bidirectional::Params}!elementary@{elementary}}
+\index{elementary@{elementary}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{elementary}{elementary}}
+{\footnotesize\ttfamily bool bidirectional\+::\+Params\+::elementary = false}
+
+
+
+bool with whether output path is required to be elementary 
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_aafe66809d74beb22c445a72ca7955f85}\label{classbidirectional_1_1Params_aafe66809d74beb22c445a72ca7955f85}} 
+\index{bidirectional::Params@{bidirectional::Params}!find\_critical\_res@{find\_critical\_res}}
+\index{find\_critical\_res@{find\_critical\_res}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{find\_critical\_res}{find\_critical\_res}}
+{\footnotesize\ttfamily bool bidirectional\+::\+Params\+::find\+\_\+critical\+\_\+res = false}
+
+bool with whether critical resource is found at the preprocessing stage. \begin{DoxySeeAlso}{See also}
+\mbox{\hyperlink{namespacebidirectional_a7b92b2282139801a9e2668a743ad07a1}{get\+Critical\+Res}}. overrides \mbox{\hyperlink{classbidirectional_1_1Params_a7d318c4af901a82c3f566d59c6de1b62}{critical\+\_\+res}} value. Default false. 
+\end{DoxySeeAlso}
+\mbox{\Hypertarget{classbidirectional_1_1Params_a85f06d7b2d2bf026d774b1f13901a39e}\label{classbidirectional_1_1Params_a85f06d7b2d2bf026d774b1f13901a39e}} 
+\index{bidirectional::Params@{bidirectional::Params}!max\_res@{max\_res}}
+\index{max\_res@{max\_res}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{max\_res}{max\_res}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ bidirectional\+::\+Params\+::max\+\_\+res = \{\}}
+
+
+
+vectors of double with the resource bounds 
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_a2faf36e89993c9fd0979e3e42b2332ea}\label{classbidirectional_1_1Params_a2faf36e89993c9fd0979e3e42b2332ea}} 
+\index{bidirectional::Params@{bidirectional::Params}!method@{method}}
+\index{method@{method}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{method}{method}}
+{\footnotesize\ttfamily std\+::string bidirectional\+::\+Params\+::method = \char`\"{}unprocessed\char`\"{}}
+
+string with method to determine the next direction of search. Options are\+: unprocessed, processed and generated. \mbox{\Hypertarget{classbidirectional_1_1Params_a144ce162cfc22be6dd2e4bb32d4ac832}\label{classbidirectional_1_1Params_a144ce162cfc22be6dd2e4bb32d4ac832}} 
+\index{bidirectional::Params@{bidirectional::Params}!min\_res@{min\_res}}
+\index{min\_res@{min\_res}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{min\_res}{min\_res}}
+{\footnotesize\ttfamily std\+::vector$<$double$>$ bidirectional\+::\+Params\+::min\+\_\+res = \{\}}
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_a47848e12e696c3838bdaee597c576850}\label{classbidirectional_1_1Params_a47848e12e696c3838bdaee597c576850}} 
+\index{bidirectional::Params@{bidirectional::Params}!multiple\_paths@{multiple\_paths}}
+\index{multiple\_paths@{multiple\_paths}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{multiple\_paths}{multiple\_paths}}
+{\footnotesize\ttfamily bool bidirectional\+::\+Params\+::multiple\+\_\+paths = false}
+
+bool with whether all resource feasible source-\/sink paths found are returned. Only for single direction searches. \mbox{\Hypertarget{classbidirectional_1_1Params_afa96dcebb31c930ea4bd339fc72779a5}\label{classbidirectional_1_1Params_afa96dcebb31c930ea4bd339fc72779a5}} 
+\index{bidirectional::Params@{bidirectional::Params}!ref\_callback@{ref\_callback}}
+\index{ref\_callback@{ref\_callback}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{ref\_callback}{ref\_callback}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classbidirectional_1_1REFCallback}{bidirectional\+::\+REFCallback}}$\ast$ bidirectional\+::\+Params\+::ref\+\_\+callback = nullptr}
+
+
+
+Callback to custom REF. 
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_ac7099f442d46b684fcbe55ba9c6657e4}\label{classbidirectional_1_1Params_ac7099f442d46b684fcbe55ba9c6657e4}} 
+\index{bidirectional::Params@{bidirectional::Params}!threshold@{threshold}}
+\index{threshold@{threshold}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{threshold}{threshold}}
+{\footnotesize\ttfamily double bidirectional\+::\+Params\+::threshold = std\+::nan(\char`\"{}na\char`\"{})}
+
+
+
+double with threshold to stop search with total cost \texorpdfstring{$<$}{<}= threshold 
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_a2c0fd34b19d753cfce75690a5d68e1e1}\label{classbidirectional_1_1Params_a2c0fd34b19d753cfce75690a5d68e1e1}} 
+\index{bidirectional::Params@{bidirectional::Params}!time\_limit@{time\_limit}}
+\index{time\_limit@{time\_limit}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{time\_limit}{time\_limit}}
+{\footnotesize\ttfamily double bidirectional\+::\+Params\+::time\+\_\+limit = std\+::nan(\char`\"{}na\char`\"{})}
+
+
+
+double with time limit in seconds 
+
+\mbox{\Hypertarget{classbidirectional_1_1Params_ade4211d18d72a33dccb323ea1861fe70}\label{classbidirectional_1_1Params_ade4211d18d72a33dccb323ea1861fe70}} 
+\index{bidirectional::Params@{bidirectional::Params}!two\_cycle\_elimination@{two\_cycle\_elimination}}
+\index{two\_cycle\_elimination@{two\_cycle\_elimination}!bidirectional::Params@{bidirectional::Params}}
+\doxysubsubsection{\texorpdfstring{two\_cycle\_elimination}{two\_cycle\_elimination}}
+{\footnotesize\ttfamily bool bidirectional\+::\+Params\+::two\+\_\+cycle\+\_\+elimination = false}
+
+
+
+bool with whether 2-\/cycles should be eliminated for non-\/elementary RCSPP 
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/\+\_\+\+\_\+w/cspy/cspy/torressa/cspy/src/cc/\mbox{\hyperlink{params_8h}{params.\+h}}\end{DoxyCompactItemize}

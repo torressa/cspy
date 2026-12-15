@@ -1,0 +1,142 @@
+\hypertarget{labelling_8h_source}{}\doxysection{labelling.\+h}
+\label{labelling_8h_source}\index{/\_\_w/cspy/cspy/torressa/cspy/src/cc/labelling.h@{/\_\_w/cspy/cspy/torressa/cspy/src/cc/labelling.h}}
+\mbox{\hyperlink{labelling_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{preprocessor}{\#ifndef SRC\_CC\_LABELLING\_H\_\_}}
+\DoxyCodeLine{2 \textcolor{preprocessor}{\#define SRC\_CC\_LABELLING\_H\_\_}}
+\DoxyCodeLine{3 }
+\DoxyCodeLine{4 \textcolor{preprocessor}{\#include <cmath>} \textcolor{comment}{// nan}}
+\DoxyCodeLine{5 \textcolor{preprocessor}{\#include <set>}}
+\DoxyCodeLine{6 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{7 }
+\DoxyCodeLine{8 \textcolor{preprocessor}{\#include "{}src/cc/config.h"{}}  \textcolor{comment}{// log-\/level}}
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{digraph_8h}{src/cc/digraph.h}}"{}} \textcolor{comment}{// AdjVertex}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{params_8h}{src/cc/params.h}}"{}}  \textcolor{comment}{// Directions, Params}}
+\DoxyCodeLine{11                             \textcolor{comment}{//}}
+\DoxyCodeLine{12 \textcolor{comment}{// logging}}
+\DoxyCodeLine{13 \textcolor{preprocessor}{\#include "{}spdlog/spdlog.h"{}} \textcolor{comment}{// after config.h as}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{keyword}{namespace }\mbox{\hyperlink{namespacelabelling}{labelling}} \{}
+\DoxyCodeLine{16 }
+\DoxyCodeLine{24 \textcolor{keyword}{class }\mbox{\hyperlink{classlabelling_1_1Label}{Label}} \{}
+\DoxyCodeLine{25  \textcolor{keyword}{public}:}
+\DoxyCodeLine{26   \textcolor{keywordtype}{double}                \mbox{\hyperlink{classlabelling_1_1Label_a478f34a67528586877720483c5f0d38b}{weight}}               = 0.0;}
+\DoxyCodeLine{27   \mbox{\hyperlink{structbidirectional_1_1Vertex}{bidirectional::Vertex}} \mbox{\hyperlink{classlabelling_1_1Label_a7c8972ee9d1c00fd348025c321467f75}{vertex}}               = \{-\/1, -\/1\};}
+\DoxyCodeLine{28   std::vector<double>   \mbox{\hyperlink{classlabelling_1_1Label_a2c185387fad46a29bce3dd99b111a1c4}{resource\_consumption}} = \{\};}
+\DoxyCodeLine{29   std::vector<int>      \mbox{\hyperlink{classlabelling_1_1Label_a7511d29a3aa0272b1a0e1ea5fb75ff14}{partial\_path}}         = \{\};}
+\DoxyCodeLine{31   std::set<int>          \mbox{\hyperlink{classlabelling_1_1Label_ae684804e463fe690b4fe6ee32812e123}{unreachable\_nodes}} = \{\};}
+\DoxyCodeLine{32   \mbox{\hyperlink{classbidirectional_1_1Params}{bidirectional::Params}}* \mbox{\hyperlink{classlabelling_1_1Label_a182759fd08c2536f9e6a2614c790b127}{params\_ptr}}        = \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{33   \textcolor{comment}{// Phi value for joining algorithm from Righini and Salani (2006)}}
+\DoxyCodeLine{34   \textcolor{keywordtype}{double} \mbox{\hyperlink{classlabelling_1_1Label_a62bb9a741dcf52f6d505f294b3d26ea7}{phi}} = std::nan(\textcolor{stringliteral}{"{}nan"{}});}
+\DoxyCodeLine{35 }
+\DoxyCodeLine{36   \textcolor{comment}{/* Constructors */}}
+\DoxyCodeLine{38   \mbox{\hyperlink{classlabelling_1_1Label_a3728b76c8b32589e04ecaac821f11733}{Label}}() \{\};}
+\DoxyCodeLine{39 }
+\DoxyCodeLine{41   \mbox{\hyperlink{classlabelling_1_1Label_a3728b76c8b32589e04ecaac821f11733}{Label}}(}
+\DoxyCodeLine{42       \textcolor{keyword}{const} \textcolor{keywordtype}{double}\&                weight\_in,}
+\DoxyCodeLine{43       \textcolor{keyword}{const} \mbox{\hyperlink{structbidirectional_1_1Vertex}{bidirectional::Vertex}}\& vertex\_in,}
+\DoxyCodeLine{44       std::vector<double>          resource\_consumption\_in,}
+\DoxyCodeLine{45       std::vector<int>             partial\_path\_in,}
+\DoxyCodeLine{46       \mbox{\hyperlink{classbidirectional_1_1Params}{bidirectional::Params}}*       params);}
+\DoxyCodeLine{47 }
+\DoxyCodeLine{49   \mbox{\hyperlink{classlabelling_1_1Label_a3728b76c8b32589e04ecaac821f11733}{Label}}(}
+\DoxyCodeLine{50       \textcolor{keyword}{const} \textcolor{keywordtype}{double}\&                weight\_in,}
+\DoxyCodeLine{51       \textcolor{keyword}{const} \mbox{\hyperlink{structbidirectional_1_1Vertex}{bidirectional::Vertex}}\& vertex\_in,}
+\DoxyCodeLine{52       std::vector<double>          resource\_consumption\_in,}
+\DoxyCodeLine{53       std::vector<int>             partial\_path\_in,}
+\DoxyCodeLine{54       \mbox{\hyperlink{classbidirectional_1_1Params}{bidirectional::Params}}*       params,}
+\DoxyCodeLine{55       \textcolor{keyword}{const} \textcolor{keywordtype}{double}\&                phi\_in);}
+\DoxyCodeLine{56 }
+\DoxyCodeLine{78   \mbox{\hyperlink{classlabelling_1_1Label}{Label}} \mbox{\hyperlink{classlabelling_1_1Label_a23f7e5da2fb22dca07977aad9bfa9ad3}{extend}}(}
+\DoxyCodeLine{79       \textcolor{keyword}{const} \mbox{\hyperlink{structbidirectional_1_1AdjVertex}{bidirectional::AdjVertex}}\&  adjacent\_vertex,}
+\DoxyCodeLine{80       \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{bidirectional::Directions}}\& direction,}
+\DoxyCodeLine{81       \textcolor{keyword}{const} std::vector<double>\&       max\_res = \{\},}
+\DoxyCodeLine{82       \textcolor{keyword}{const} std::vector<double>\&       min\_res = \{\});}
+\DoxyCodeLine{83 }
+\DoxyCodeLine{93   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classlabelling_1_1Label_ad5afbf2f5d2c6f208283021186783883}{checkDominance}}(}
+\DoxyCodeLine{94       \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label_a3728b76c8b32589e04ecaac821f11733}{Label}}\&                     other,}
+\DoxyCodeLine{95       \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{bidirectional::Directions}}\& direction) \textcolor{keyword}{const};}
+\DoxyCodeLine{96 }
+\DoxyCodeLine{107   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classlabelling_1_1Label_a3f59b4a2818a4b0096080cd5f830b73d}{fullDominance}}(}
+\DoxyCodeLine{108       \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label_a3728b76c8b32589e04ecaac821f11733}{Label}}\&                     other,}
+\DoxyCodeLine{109       \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{bidirectional::Directions}}\& direction) \textcolor{keyword}{const};}
+\DoxyCodeLine{110 }
+\DoxyCodeLine{126   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classlabelling_1_1Label_adc3068c1147414d77f0f7696b4687e69}{checkFeasibility}}(}
+\DoxyCodeLine{127       \textcolor{keyword}{const} std::vector<double>\& max\_res,}
+\DoxyCodeLine{128       \textcolor{keyword}{const} std::vector<double>\& min\_res,}
+\DoxyCodeLine{129       \textcolor{keyword}{const} \textcolor{keywordtype}{bool}\&                soft = \textcolor{keyword}{false}) \textcolor{keyword}{const};}
+\DoxyCodeLine{130 }
+\DoxyCodeLine{132   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classlabelling_1_1Label_a72d0d91c2d99edbcdc36aa157586cf00}{checkThreshold}}(\textcolor{keyword}{const} \textcolor{keywordtype}{double}\& threshold) \textcolor{keyword}{const};}
+\DoxyCodeLine{133 }
+\DoxyCodeLine{140   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classlabelling_1_1Label_a0e4957ff69cf08cfdc743df10d50d3c7}{checkStPath}}(\textcolor{keyword}{const} \textcolor{keywordtype}{int}\& source\_id, \textcolor{keyword}{const} \textcolor{keywordtype}{int}\& sink\_id) \textcolor{keyword}{const};}
+\DoxyCodeLine{141 }
+\DoxyCodeLine{143   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classlabelling_1_1Label_a496b8a76fd2fe06265b1acc1a508b4ca}{checkPathExtension}}(\textcolor{keyword}{const} \textcolor{keywordtype}{int}\& user\_id) \textcolor{keyword}{const};}
+\DoxyCodeLine{144 }
+\DoxyCodeLine{152   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classlabelling_1_1Label_a5c8dc87a89577d00ccf86251867ec76a}{checkSameFeasibleExtensionTwoCycleSimple}}(\textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label_a3728b76c8b32589e04ecaac821f11733}{Label}}\& other) \textcolor{keyword}{const};}
+\DoxyCodeLine{153 }
+\DoxyCodeLine{162   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classlabelling_1_1Label_a333b6fc9dba864b3df2cdf530a055aa7}{checkSameFeasibleExtensionElementary}}(\textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label_a3728b76c8b32589e04ecaac821f11733}{Label}}\& other) \textcolor{keyword}{const};}
+\DoxyCodeLine{163 }
+\DoxyCodeLine{172   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classlabelling_1_1Label_a02179d540444a13aa7cc3355d0a461b8}{checkSameFeasibleExtension}}(\textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label_a3728b76c8b32589e04ecaac821f11733}{Label}}\& other) \textcolor{keyword}{const};}
+\DoxyCodeLine{173 }
+\DoxyCodeLine{175   \textcolor{keywordtype}{void} \mbox{\hyperlink{classlabelling_1_1Label_afffea46e29dc7074edd10470c5dfeb87}{setPhi}}(\textcolor{keyword}{const} \textcolor{keywordtype}{double}\& phi\_in) \{ \mbox{\hyperlink{classlabelling_1_1Label_a62bb9a741dcf52f6d505f294b3d26ea7}{phi}} = phi\_in; \}}
+\DoxyCodeLine{176 }
+\DoxyCodeLine{179   \textcolor{keywordtype}{int} \mbox{\hyperlink{classlabelling_1_1Label_a676337cc2e66ddaba088c736b9220651}{getPredecessorId}}()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} \mbox{\hyperlink{classlabelling_1_1Label_a7511d29a3aa0272b1a0e1ea5fb75ff14}{partial\_path}}.end()[-\/2]; \};}
+\DoxyCodeLine{180 }
+\DoxyCodeLine{181   std::string \mbox{\hyperlink{classlabelling_1_1Label_adc93c3a59a853bc559bb63e8df1ae67e}{getString}}() \textcolor{keyword}{const};}
+\DoxyCodeLine{182   \textcolor{comment}{// operator overloads}}
+\DoxyCodeLine{183   \textcolor{keyword}{friend} \textcolor{keywordtype}{bool}          \mbox{\hyperlink{classlabelling_1_1Label_aac0781be66b1d133b633cef3f60f8183}{operator<}}(\textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{Label}}\& label1, \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{Label}}\& label2);}
+\DoxyCodeLine{184   \textcolor{keyword}{friend} \textcolor{keywordtype}{bool}          \mbox{\hyperlink{classlabelling_1_1Label_a7bd46e6920cac7ede4b725f2d33fb12b}{operator>}}(\textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{Label}}\& label1, \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{Label}}\& label2);}
+\DoxyCodeLine{185   \textcolor{keyword}{friend} std::ostream\& \mbox{\hyperlink{classlabelling_1_1Label_a0c0af4328abebfde1c5894d190ff1467}{operator<<}}(std::ostream\& os, \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{Label}}\& label);}
+\DoxyCodeLine{186   \textcolor{keyword}{friend} \textcolor{keywordtype}{bool}          \mbox{\hyperlink{classlabelling_1_1Label_abc60b45b5a5310043283c0e6c694cc92}{operator==}}(\textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{Label}}\& label1, \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{Label}}\& label2);}
+\DoxyCodeLine{187   \textcolor{keyword}{friend} \textcolor{keywordtype}{bool}          \mbox{\hyperlink{classlabelling_1_1Label_a48813c4c8ca8174edcdf9cf34358b442}{operator!=}}(\textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{Label}}\& label1, \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{Label}}\& label2) \{}
+\DoxyCodeLine{188     \textcolor{keywordflow}{return} !(label1 == label2);}
+\DoxyCodeLine{189   \}}
+\DoxyCodeLine{190 \};}
+\DoxyCodeLine{191 }
+\DoxyCodeLine{201 Label \mbox{\hyperlink{namespacelabelling_a7d32365acb745f452e0b81beed2ce2be}{getNextLabel}}(}
+\DoxyCodeLine{202     std::vector<Label>*              labels,}
+\DoxyCodeLine{203     \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{bidirectional::Directions}}\& direction);}
+\DoxyCodeLine{204 }
+\DoxyCodeLine{219 \textcolor{keywordtype}{bool} \mbox{\hyperlink{namespacelabelling_ac6d6bb89c176d0f2db264457d60c5bd8}{runDominanceEff}}(}
+\DoxyCodeLine{220     std::vector<Label>*              efficient\_labels\_ptr,}
+\DoxyCodeLine{221     \textcolor{keyword}{const} Label\&                     label,}
+\DoxyCodeLine{222     \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{bidirectional::Directions}}\& direction,}
+\DoxyCodeLine{223     \textcolor{keyword}{const} \textcolor{keywordtype}{bool}\&                      elementary);}
+\DoxyCodeLine{224 }
+\DoxyCodeLine{237 Label \mbox{\hyperlink{namespacelabelling_ae172758fb8d07cc0a490d8715966e1b7}{processBwdLabel}}(}
+\DoxyCodeLine{238     \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\&    label,}
+\DoxyCodeLine{239     \textcolor{keyword}{const} std::vector<double>\& max\_res,}
+\DoxyCodeLine{240     \textcolor{keyword}{const} std::vector<double>\& cumulative\_resource,}
+\DoxyCodeLine{241     \textcolor{keyword}{const} \textcolor{keywordtype}{bool}\&                invert\_min\_res = \textcolor{keyword}{false});}
+\DoxyCodeLine{242 }
+\DoxyCodeLine{247 \textcolor{keywordtype}{bool} \mbox{\hyperlink{namespacelabelling_a39736274a2a197ffd75f06b0ccef8081}{checkGlobalFeasibility}}(}
+\DoxyCodeLine{248     \textcolor{keyword}{const} Label\&                     label,}
+\DoxyCodeLine{249     \textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{bidirectional::Directions}}\& direction,}
+\DoxyCodeLine{250     \textcolor{keyword}{const} std::vector<double>\&       max\_res,}
+\DoxyCodeLine{251     \textcolor{keyword}{const} std::vector<double>\&       min\_res);}
+\DoxyCodeLine{252 }
+\DoxyCodeLine{257 \textcolor{keywordtype}{bool} \mbox{\hyperlink{namespacelabelling_a9c2e8f16965144d445ba68216dae648f}{mergePreCheck}}(}
+\DoxyCodeLine{258     \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\&    fwd\_label,}
+\DoxyCodeLine{259     \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\&    bwd\_label,}
+\DoxyCodeLine{260     \textcolor{keyword}{const} std::vector<double>\& max\_res);}
+\DoxyCodeLine{261 }
+\DoxyCodeLine{266 \textcolor{keywordtype}{double} \mbox{\hyperlink{namespacelabelling_a5bb0d5a3d1eeb92546902c6cdc12c71d}{getPhiValue}}(}
+\DoxyCodeLine{267     \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\&    fwd\_label,}
+\DoxyCodeLine{268     \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\&    bwd\_label,}
+\DoxyCodeLine{269     \textcolor{keyword}{const} std::vector<double>\& max\_res);}
+\DoxyCodeLine{270 }
+\DoxyCodeLine{277 \textcolor{keywordtype}{bool} \mbox{\hyperlink{namespacelabelling_ad7fee591bcb066e39ff97138ab0ba5ca}{halfwayCheck}}(\textcolor{keyword}{const} Label\& label, \textcolor{keyword}{const} std::vector<Label>\& labels);}
+\DoxyCodeLine{278 }
+\DoxyCodeLine{286 Label \mbox{\hyperlink{namespacelabelling_a19937349c6ec5c31d5994aac45c5d2fd}{mergeLabels}}(}
+\DoxyCodeLine{287     \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\&         fwd\_label,}
+\DoxyCodeLine{288     \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\&         bwd\_label,}
+\DoxyCodeLine{289     \textcolor{keyword}{const} \mbox{\hyperlink{structbidirectional_1_1AdjVertex}{bidirectional::AdjVertex}}\& adj\_vertex,}
+\DoxyCodeLine{290     \textcolor{keyword}{const} \mbox{\hyperlink{structbidirectional_1_1Vertex}{bidirectional::Vertex}}\&    sink,}
+\DoxyCodeLine{291     \textcolor{keyword}{const} std::vector<double>\&      max\_res,}
+\DoxyCodeLine{292     \textcolor{keyword}{const} std::vector<double>\&      min\_res);}
+\DoxyCodeLine{293 }
+\DoxyCodeLine{294 \} \textcolor{comment}{// namespace labelling}}
+\DoxyCodeLine{295 }
+\DoxyCodeLine{296 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// SRC\_CC\_LABELLING\_H\_\_}}
+
+\end{DoxyCode}

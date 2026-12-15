@@ -1,0 +1,80 @@
+\hypertarget{search_8h_source}{}\doxysection{search.\+h}
+\label{search_8h_source}\index{/\_\_w/cspy/cspy/torressa/cspy/src/cc/search.h@{/\_\_w/cspy/cspy/torressa/cspy/src/cc/search.h}}
+\mbox{\hyperlink{search_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{preprocessor}{\#ifndef SRC\_CC\_SEARCH\_H\_\_}}
+\DoxyCodeLine{2 \textcolor{preprocessor}{\#define SRC\_CC\_SEARCH\_H\_\_}}
+\DoxyCodeLine{3 }
+\DoxyCodeLine{4 \textcolor{preprocessor}{\#include <memory>} \textcolor{comment}{// unique\_ptr}}
+\DoxyCodeLine{5 \textcolor{preprocessor}{\#include <set>}}
+\DoxyCodeLine{6 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{7 }
+\DoxyCodeLine{8 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{labelling_8h}{labelling.h}}"{}}}
+\DoxyCodeLine{9 }
+\DoxyCodeLine{10 \textcolor{keyword}{namespace }\mbox{\hyperlink{namespacebidirectional}{bidirectional}} \{}
+\DoxyCodeLine{11 }
+\DoxyCodeLine{12 \textcolor{keyword}{class }\mbox{\hyperlink{classbidirectional_1_1Search}{Search}} \{}
+\DoxyCodeLine{13  \textcolor{keyword}{public}:}
+\DoxyCodeLine{15   \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}} \mbox{\hyperlink{classbidirectional_1_1Search_ad5a262892bdeae2978453c9967ab7372}{direction}};}
+\DoxyCodeLine{16   \textcolor{comment}{//  Params     params;}}
+\DoxyCodeLine{18 \textcolor{comment}{}  \textcolor{keywordtype}{bool} \mbox{\hyperlink{classbidirectional_1_1Search_a0d03b4c804f947b14f7ec603d7005055}{stop}} = \textcolor{keyword}{false};}
+\DoxyCodeLine{20   \textcolor{keywordtype}{bool} \mbox{\hyperlink{classbidirectional_1_1Search_a51f9dea11b07ce6e196df86ce0912d7d}{bound\_exceeded}} = \textcolor{keyword}{false};}
+\DoxyCodeLine{22   \textcolor{keywordtype}{int} \mbox{\hyperlink{classbidirectional_1_1Search_a5143275aff96ad18651c6050832a854a}{unprocessed\_count}} = 0;}
+\DoxyCodeLine{24   \textcolor{keywordtype}{int} \mbox{\hyperlink{classbidirectional_1_1Search_a951da4144a4cf70e3288d0c5898769b9}{processed\_count}} = 0;}
+\DoxyCodeLine{26   \textcolor{keywordtype}{int} \mbox{\hyperlink{classbidirectional_1_1Search_a3a9007631e48d796e85ae2cfc3a247ab}{generated\_count}} = 0;}
+\DoxyCodeLine{27 }
+\DoxyCodeLine{28   \textcolor{comment}{/* Search-\/related parameters */}}
+\DoxyCodeLine{29 }
+\DoxyCodeLine{31   std::unique\_ptr<std::vector<double>> \mbox{\hyperlink{classbidirectional_1_1Search_ac06fcd122e7d2bb99e493c9a82cbecd1}{lower\_bound\_weight}};}
+\DoxyCodeLine{33   std::set<int>                     \mbox{\hyperlink{classbidirectional_1_1Search_a7548a1928ca152017f6f4fe7a5c55089}{visited\_vertices}};}
+\DoxyCodeLine{34   std::shared\_ptr<labelling::Label> \mbox{\hyperlink{classbidirectional_1_1Search_a3c1bc6eaad5e1dfe7d8181b4c34db1bd}{current\_label}};}
+\DoxyCodeLine{38   std::shared\_ptr<labelling::Label> \mbox{\hyperlink{classbidirectional_1_1Search_aa7996593da90536ffce5cb681dc26a9b}{intermediate\_label}};}
+\DoxyCodeLine{39 }
+\DoxyCodeLine{41   std::vector<std::vector<labelling::Label>> \mbox{\hyperlink{classbidirectional_1_1Search_aa9159c191cdef5d5555614b9efcb8dc5}{efficient\_labels}};}
+\DoxyCodeLine{44   std::vector<std::shared\_ptr<labelling::Label>> \mbox{\hyperlink{classbidirectional_1_1Search_a4b87b9c1f546b3138cb1bba0cc309a80}{best\_labels}};}
+\DoxyCodeLine{51   std::unique\_ptr<std::vector<labelling::Label>> \mbox{\hyperlink{classbidirectional_1_1Search_aeb057642c57dde16fec701f625781651}{unprocessed\_labels}};}
+\DoxyCodeLine{52 }
+\DoxyCodeLine{53   \textcolor{comment}{// TODO: Use bucket-\/heap}}
+\DoxyCodeLine{54   \textcolor{comment}{/* Heap operations for vector of labels */}}
+\DoxyCodeLine{55 }
+\DoxyCodeLine{61   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Search_af38a13e27dcd3b69e78dc7943ee90f46}{makeHeap}}();}
+\DoxyCodeLine{62 }
+\DoxyCodeLine{68   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Search_a2c1a7067a4ce02805e8ab5f9beac8c7c}{pushHeap}}();}
+\DoxyCodeLine{69 }
+\DoxyCodeLine{70   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Search_ab2c67d7e3c1040f4d2586f3e5a82e1bf}{pushUnprocessedLabel}}(\textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\& label) \{}
+\DoxyCodeLine{71     \mbox{\hyperlink{classbidirectional_1_1Search_aeb057642c57dde16fec701f625781651}{unprocessed\_labels}}-\/>push\_back(label);}
+\DoxyCodeLine{72     \mbox{\hyperlink{classbidirectional_1_1Search_a2c1a7067a4ce02805e8ab5f9beac8c7c}{pushHeap}}();}
+\DoxyCodeLine{73   \}}
+\DoxyCodeLine{74 }
+\DoxyCodeLine{75   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Search_a729c7a379b04d777ac0bc844e5b488b7}{pushEfficientLabel}}(\textcolor{keyword}{const} \textcolor{keywordtype}{int}\& lemon\_id, \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\& label) \{}
+\DoxyCodeLine{76     \mbox{\hyperlink{classbidirectional_1_1Search_aa9159c191cdef5d5555614b9efcb8dc5}{efficient\_labels}}[lemon\_id].push\_back(label);}
+\DoxyCodeLine{77   \}}
+\DoxyCodeLine{78 }
+\DoxyCodeLine{80   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Search_a25ab49cfbc9f074630e059429fc7f0cc}{replaceBestLabel}}(\textcolor{keyword}{const} \textcolor{keywordtype}{int}\& lemon\_id, \textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\& label) \{}
+\DoxyCodeLine{81     \textcolor{keyword}{auto} label\_ptr = std::make\_shared<labelling::Label>(label);}
+\DoxyCodeLine{82     \mbox{\hyperlink{classbidirectional_1_1Search_a4b87b9c1f546b3138cb1bba0cc309a80}{best\_labels}}[lemon\_id].swap(label\_ptr);}
+\DoxyCodeLine{83   \}}
+\DoxyCodeLine{84 }
+\DoxyCodeLine{86   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Search_a5ea680296732f01fdc4e8fa97a3cb046}{replaceCurrentLabel}}(\mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}} label) \{}
+\DoxyCodeLine{87     \textcolor{keyword}{auto} label\_ptr = std::make\_shared<labelling::Label>(std::move(label));}
+\DoxyCodeLine{88     \mbox{\hyperlink{classbidirectional_1_1Search_a3c1bc6eaad5e1dfe7d8181b4c34db1bd}{current\_label}}.swap(label\_ptr);}
+\DoxyCodeLine{89   \}}
+\DoxyCodeLine{90 }
+\DoxyCodeLine{92   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Search_a66b5168d25b5fe7f673f6d335ae716d1}{replaceIntermediateLabel}}(\textcolor{keyword}{const} \mbox{\hyperlink{classlabelling_1_1Label}{labelling::Label}}\& label) \{}
+\DoxyCodeLine{93     \textcolor{keyword}{auto} label\_ptr = std::make\_shared<labelling::Label>(label);}
+\DoxyCodeLine{94     \mbox{\hyperlink{classbidirectional_1_1Search_aa7996593da90536ffce5cb681dc26a9b}{intermediate\_label}}.swap(label\_ptr);}
+\DoxyCodeLine{95   \}}
+\DoxyCodeLine{96 }
+\DoxyCodeLine{98   \textcolor{keywordtype}{void} \mbox{\hyperlink{classbidirectional_1_1Search_a91b68db5c76c29195db8b2e4566fc601}{addVisitedVertex}}(\textcolor{keyword}{const} \textcolor{keywordtype}{int}\& lemon\_id) \{}
+\DoxyCodeLine{99     \mbox{\hyperlink{classbidirectional_1_1Search_a7548a1928ca152017f6f4fe7a5c55089}{visited\_vertices}}.insert(lemon\_id);}
+\DoxyCodeLine{100   \}}
+\DoxyCodeLine{101 }
+\DoxyCodeLine{102   \mbox{\hyperlink{classbidirectional_1_1Search_a6d5235bb92e3ca770634e5a77b55c4e4}{Search}}(\textcolor{keyword}{const} \mbox{\hyperlink{namespacebidirectional_a4cbe6f0bfbd3629c2cd44c98014aed70}{Directions}}\& direction\_in);}
+\DoxyCodeLine{103   \mbox{\hyperlink{classbidirectional_1_1Search_a4a361bd0416ed0208792b19fabc4e749}{\string~Search}}() \{\};}
+\DoxyCodeLine{104 \};}
+\DoxyCodeLine{105 }
+\DoxyCodeLine{106 \} \textcolor{comment}{// namespace bidirectional}}
+\DoxyCodeLine{107 }
+\DoxyCodeLine{108 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// SRC\_CC\_SEARCH\_H\_\_}}
+
+\end{DoxyCode}

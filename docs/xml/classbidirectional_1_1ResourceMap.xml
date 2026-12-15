@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.4" xml:lang="en-US">
+  <compounddef id="classbidirectional_1_1ResourceMap" kind="class" language="C++" prot="public">
+    <compoundname>bidirectional::ResourceMap</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">lemon::MapBase&lt; LemonArc, double &gt;</basecompoundref>
+    <includes refid="digraph_8h" local="no">digraph.h</includes>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classbidirectional_1_1ResourceMap_1aa10284e336ca07a61aea4e3c7513d7e0" prot="private" static="no" mutable="no">
+        <type>const LemonGraph::ArcMap&lt; std::vector&lt; double &gt; &gt; &amp;</type>
+        <definition>const LemonGraph::ArcMap&lt;std::vector&lt;double&gt; &gt;&amp; bidirectional::ResourceMap::resource_map</definition>
+        <argsstring></argsstring>
+        <name>resource_map</name>
+        <qualifiedname>bidirectional::ResourceMap::resource_map</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="53" column="28" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1ResourceMap_1aeb5d1068a9d6f7690217e60a7dd30ab4" prot="private" static="no" mutable="no">
+        <type>const int</type>
+        <definition>const int bidirectional::ResourceMap::r</definition>
+        <argsstring></argsstring>
+        <name>r</name>
+        <qualifiedname>bidirectional::ResourceMap::r</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="54" column="50" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classbidirectional_1_1ResourceMap_1a0da7ed255fdf2bbc1a7bfc190c828bc4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double bidirectional::ResourceMap::operator[]</definition>
+        <argsstring>(Key e) const</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>bidirectional::ResourceMap::operator[]</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="57" column="10" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="57" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1ResourceMap_1a7e01cc50eb00d0aa5dab313d20fc36b8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>bidirectional::ResourceMap::ResourceMap</definition>
+        <argsstring>(const LemonGraph::ArcMap&lt; std::vector&lt; double &gt; &gt; &amp;resource_map_in, const int r_in)</argsstring>
+        <name>ResourceMap</name>
+        <qualifiedname>bidirectional::ResourceMap::ResourceMap</qualifiedname>
+        <param>
+          <type>const LemonGraph::ArcMap&lt; std::vector&lt; double &gt; &gt; &amp;</type>
+          <declname>resource_map_in</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>r_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="59" column="3" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="59" bodyend="62"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>bidirectional::ResourceMap</label>
+        <link refid="classbidirectional_1_1ResourceMap"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>lemon::MapBase&lt; LemonArc, double &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>bidirectional::ResourceMap</label>
+        <link refid="classbidirectional_1_1ResourceMap"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>lemon::MapBase&lt; LemonArc, double &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="52" column="1" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="52" bodyend="63"/>
+    <listofallmembers>
+      <member refid="classbidirectional_1_1ResourceMap_1a0da7ed255fdf2bbc1a7bfc190c828bc4" prot="public" virt="non-virtual"><scope>bidirectional::ResourceMap</scope><name>operator[]</name></member>
+      <member refid="classbidirectional_1_1ResourceMap_1aeb5d1068a9d6f7690217e60a7dd30ab4" prot="private" virt="non-virtual"><scope>bidirectional::ResourceMap</scope><name>r</name></member>
+      <member refid="classbidirectional_1_1ResourceMap_1aa10284e336ca07a61aea4e3c7513d7e0" prot="private" virt="non-virtual"><scope>bidirectional::ResourceMap</scope><name>resource_map</name></member>
+      <member refid="classbidirectional_1_1ResourceMap_1a7e01cc50eb00d0aa5dab313d20fc36b8" prot="public" virt="non-virtual"><scope>bidirectional::ResourceMap</scope><name>ResourceMap</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

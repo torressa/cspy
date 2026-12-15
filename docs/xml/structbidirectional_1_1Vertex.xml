@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.4" xml:lang="en-US">
+  <compounddef id="structbidirectional_1_1Vertex" kind="struct" language="C++" prot="public">
+    <compoundname>bidirectional::Vertex</compoundname>
+    <includes refid="digraph_8h" local="no">digraph.h</includes>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structbidirectional_1_1Vertex_1a93afb7643b7fb823dc2e337d233bef9e" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int bidirectional::Vertex::lemon_id</definition>
+        <argsstring></argsstring>
+        <name>lemon_id</name>
+        <qualifiedname>bidirectional::Vertex::lemon_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="24" column="7" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structbidirectional_1_1Vertex_1a31a815c1052e67dbe13c7327b020aa0c" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int bidirectional::Vertex::user_id</definition>
+        <argsstring></argsstring>
+        <name>user_id</name>
+        <qualifiedname>bidirectional::Vertex::user_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="25" column="7" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><ref refid="structbidirectional_1_1Vertex" kindref="compound">Vertex</ref> to hold lemon id in the graph and the corresponding user id (may be different) </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>bidirectional::Vertex</label>
+        <link refid="structbidirectional_1_1Vertex"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+lemon_id</edgelabel>
+          <edgelabel>+user_id</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>int</label>
+      </node>
+    </collaborationgraph>
+    <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="22" column="1" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="22" bodyend="26"/>
+    <listofallmembers>
+      <member refid="structbidirectional_1_1Vertex_1a93afb7643b7fb823dc2e337d233bef9e" prot="public" virt="non-virtual"><scope>bidirectional::Vertex</scope><name>lemon_id</name></member>
+      <member refid="structbidirectional_1_1Vertex_1a31a815c1052e67dbe13c7327b020aa0c" prot="public" virt="non-virtual"><scope>bidirectional::Vertex</scope><name>user_id</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

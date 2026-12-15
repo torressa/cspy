@@ -1,0 +1,857 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.4" xml:lang="en-US">
+  <compounddef id="classbidirectional_1_1DiGraph" kind="class" language="C++" prot="public">
+    <compoundname>bidirectional::DiGraph</compoundname>
+    <includes refid="digraph_8h" local="no">digraph.h</includes>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1a55a3ad47c4958000a7b68e0afd566d4f" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int bidirectional::DiGraph::number_vertices</definition>
+        <argsstring></argsstring>
+        <name>number_vertices</name>
+        <qualifiedname>bidirectional::DiGraph::number_vertices</qualifiedname>
+        <briefdescription>
+<para>int. Number of nodes/vertices in the graph. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="74" column="7" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1a8c53e94a9b9e41a50e0f3ecf348d1b87" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int bidirectional::DiGraph::number_edges</definition>
+        <argsstring></argsstring>
+        <name>number_edges</name>
+        <qualifiedname>bidirectional::DiGraph::number_edges</qualifiedname>
+        <briefdescription>
+<para>int. Number of arcs/edges in the graph. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="76" column="7" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1a8a790a14fd031fbe7a95fefe5f01fa0c" prot="public" static="no" mutable="no">
+        <type><ref refid="structbidirectional_1_1Vertex" kindref="compound">Vertex</ref></type>
+        <definition>Vertex bidirectional::DiGraph::source</definition>
+        <argsstring></argsstring>
+        <name>source</name>
+        <qualifiedname>bidirectional::DiGraph::source</qualifiedname>
+        <briefdescription>
+<para>Source and sink vertices. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="78" column="10" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1a11aab634efaff2bdbdbd77436d799206" prot="public" static="no" mutable="no">
+        <type><ref refid="structbidirectional_1_1Vertex" kindref="compound">Vertex</ref></type>
+        <definition>Vertex bidirectional::DiGraph::sink</definition>
+        <argsstring></argsstring>
+        <name>sink</name>
+        <qualifiedname>bidirectional::DiGraph::sink</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="79" column="10" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1a8acd5e0889d880b5b98d1c67a356c4e2" prot="public" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="digraph_8h_1a537ef8dbf2625a2629b10f4121e6db2b" kindref="member">LemonGraph</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;LemonGraph&gt; bidirectional::DiGraph::lemon_graph_ptr</definition>
+        <argsstring></argsstring>
+        <name>lemon_graph_ptr</name>
+        <qualifiedname>bidirectional::DiGraph::lemon_graph_ptr</qualifiedname>
+        <briefdescription>
+<para>Pointer to lemon graph (in this case lemon::SmartDigraph) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="81" column="19" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1a19b9b7f89e09c77cfeb5ce3a19f2e677" prot="public" static="no" mutable="no">
+        <type>std::unique_ptr&lt; LemonGraph::ArcMap&lt; double &gt; &gt;</type>
+        <definition>std::unique_ptr&lt;LemonGraph::ArcMap&lt;double&gt; &gt; bidirectional::DiGraph::weight_map_ptr</definition>
+        <argsstring></argsstring>
+        <name>weight_map_ptr</name>
+        <qualifiedname>bidirectional::DiGraph::weight_map_ptr</qualifiedname>
+        <briefdescription>
+<para>Pointer to lemon map containing arc weights/costs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="83" column="19" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1acfed46f3f0adb003d0c90d713c1418cb" prot="public" static="no" mutable="no">
+        <type>std::unique_ptr&lt; LemonGraph::ArcMap&lt; std::vector&lt; double &gt; &gt; &gt;</type>
+        <definition>std::unique_ptr&lt;LemonGraph::ArcMap&lt;std::vector&lt;double&gt; &gt; &gt; bidirectional::DiGraph::res_map_ptr</definition>
+        <argsstring></argsstring>
+        <name>res_map_ptr</name>
+        <qualifiedname>bidirectional::DiGraph::res_map_ptr</qualifiedname>
+        <briefdescription>
+<para>Pointer to lemon map containing arc resource consumptions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="85" column="19" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="85" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1ac1922b68a5f05cc890fcad5acf0b4c35" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="structbidirectional_1_1Vertex" kindref="compound">Vertex</ref> &gt;</type>
+        <definition>std::vector&lt;Vertex&gt; bidirectional::DiGraph::vertices</definition>
+        <argsstring></argsstring>
+        <name>vertices</name>
+        <qualifiedname>bidirectional::DiGraph::vertices</qualifiedname>
+        <briefdescription>
+<para>Vector with vertices. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="87" column="20" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1aeeadd4ac80efd524ce85763e1fd30768" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacebidirectional_1a507ec433f8ac22a92fcc3b8aad252f29" kindref="member">NegativeCostCyclePresent</ref></type>
+        <definition>NegativeCostCyclePresent bidirectional::DiGraph::negative_cost_cycle_present</definition>
+        <argsstring></argsstring>
+        <name>negative_cost_cycle_present</name>
+        <qualifiedname>bidirectional::DiGraph::negative_cost_cycle_present</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="88" column="28" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="88" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1ae31e98d4867f98174ec40f911d6be14e" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool bidirectional::DiGraph::all_resources_positive</definition>
+        <argsstring></argsstring>
+        <name>all_resources_positive</name>
+        <qualifiedname>bidirectional::DiGraph::all_resources_positive</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="89" column="28" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1a1c54a9fd07eb5f07401bdbdee02ff01e" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int bidirectional::DiGraph::source_id_</definition>
+        <argsstring></argsstring>
+        <name>source_id_</name>
+        <qualifiedname>bidirectional::DiGraph::source_id_</qualifiedname>
+        <briefdescription>
+<para>int. User id corresponding to the source_node in the graph. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="223" column="32" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="223" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1a2d4baaabb664028a91bf1b9857a9f75f" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int bidirectional::DiGraph::sink_id_</definition>
+        <argsstring></argsstring>
+        <name>sink_id_</name>
+        <qualifiedname>bidirectional::DiGraph::sink_id_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="223" column="43" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="223" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classbidirectional_1_1DiGraph_1a100b513b78b6c097e5b8bcdaf971b015" prot="private" static="no" mutable="no">
+        <type>std::unordered_map&lt; int, int &gt;</type>
+        <definition>std::unordered_map&lt;int, int&gt; bidirectional::DiGraph::user_to_lemon_id_</definition>
+        <argsstring></argsstring>
+        <name>user_to_lemon_id_</name>
+        <qualifiedname>bidirectional::DiGraph::user_to_lemon_id_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="224" column="22" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="224" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1a8c15d18a0760e40039441081aa88a51b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>bidirectional::DiGraph::DiGraph</definition>
+        <argsstring>(const int &amp;num_nodes_in, const int &amp;num_arcs_in, const int &amp;source_id_in, const int &amp;sink_id_in)</argsstring>
+        <name>DiGraph</name>
+        <qualifiedname>bidirectional::DiGraph::DiGraph</qualifiedname>
+        <param>
+          <type>const int &amp;</type>
+          <declname>num_nodes_in</declname>
+        </param>
+        <param>
+          <type>const int &amp;</type>
+          <declname>num_arcs_in</declname>
+        </param>
+        <param>
+          <type>const int &amp;</type>
+          <declname>source_id_in</declname>
+        </param>
+        <param>
+          <type>const int &amp;</type>
+          <declname>sink_id_in</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Constructor. Allocates memory for the number of nodes/arcs (uses LEMON allocators) and saves source/sink user ids.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">num_nodes_in</parametername>
+<parametername direction="in">int.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of nodes in the graph. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">num_arcs_in</parametername>
+<parametername direction="in">int.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of arcs in the graph. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">source_id_in</parametername>
+<parametername direction="in">int.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>User id for source node. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">sink_id_in</parametername>
+<parametername direction="in">int.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>User id for sink node. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="101" column="3" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.cc" bodystart="7" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1a483c50e9b5b483472ae7ee2910f3bcda" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::DiGraph::addNodes</definition>
+        <argsstring>(const std::vector&lt; int &gt; &amp;user_nodes)</argsstring>
+        <name>addNodes</name>
+        <qualifiedname>bidirectional::DiGraph::addNodes</qualifiedname>
+        <param>
+          <type>const std::vector&lt; int &gt; &amp;</type>
+          <declname>user_nodes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Add nodes to LEMON SmartDigraph.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">user_nodes</parametername>
+<parametername direction="in">vector</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>of int. Array with user nodes </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="114" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.cc" bodystart="28" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1acc46372f63c1736a81a11b6b533c564b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void bidirectional::DiGraph::addEdge</definition>
+        <argsstring>(const int &amp;tail, const int &amp;head, const double &amp;weight, const std::vector&lt; double &gt; &amp;resource_consumption)</argsstring>
+        <name>addEdge</name>
+        <qualifiedname>bidirectional::DiGraph::addEdge</qualifiedname>
+        <param>
+          <type>const int &amp;</type>
+          <declname>tail</declname>
+        </param>
+        <param>
+          <type>const int &amp;</type>
+          <declname>head</declname>
+        </param>
+        <param>
+          <type>const double &amp;</type>
+          <declname>weight</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>resource_consumption</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Add arcs to LEMON SmartDigraph.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">tail</parametername>
+<parametername direction="in">int.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>User id for tail node. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">head</parametername>
+<parametername direction="in">int.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>User id for head node. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">weight</parametername>
+<parametername direction="in">double.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Arc weight/cost. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">resource_consumption</parametername>
+<parametername direction="in">vector</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>of double. Array with consumption of resources for this arc. Optional (may be empty if custom REFs are defined). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="126" column="8" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.cc" bodystart="49" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1aa0379cf603a76b85a8ef3ca5ad03d4af" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="digraph_8h_1a952c6b935f7521c3435dbd13b255246b" kindref="member">LemonNode</ref></type>
+        <definition>LemonNode bidirectional::DiGraph::head</definition>
+        <argsstring>(const LemonArc &amp;arc) const</argsstring>
+        <name>head</name>
+        <qualifiedname>bidirectional::DiGraph::head</qualifiedname>
+        <param>
+          <type>const <ref refid="digraph_8h_1a0f10c67f03c054baec3e3bab6a92171e" kindref="member">LemonArc</ref> &amp;</type>
+          <declname>arc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Extract head node for a given arc.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">arc</parametername>
+<parametername direction="in">lemon::SmartDigraph::Arc.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lemon::SmartDigraph::Node with head of arc </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="140" column="13" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="140" bodyend="142"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1a0be9d9f87409f523306babcfef8a7f46" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="digraph_8h_1a952c6b935f7521c3435dbd13b255246b" kindref="member">LemonNode</ref></type>
+        <definition>LemonNode bidirectional::DiGraph::tail</definition>
+        <argsstring>(const LemonArc &amp;arc) const</argsstring>
+        <name>tail</name>
+        <qualifiedname>bidirectional::DiGraph::tail</qualifiedname>
+        <param>
+          <type>const <ref refid="digraph_8h_1a0f10c67f03c054baec3e3bab6a92171e" kindref="member">LemonArc</ref> &amp;</type>
+          <declname>arc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Extract tail node for a given arc.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">arc</parametername>
+<parametername direction="in">lemon::SmartDigraph::Arc.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lemon::SmartDigraph::Node with tail of arc </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="150" column="13" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="150" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1a5cd2ea6516bd348ca542115cbc94b239" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structbidirectional_1_1AdjVertex" kindref="compound">AdjVertex</ref></type>
+        <definition>AdjVertex bidirectional::DiGraph::getAdjVertex</definition>
+        <argsstring>(const LemonArc &amp;arc, const bool &amp;forward) const</argsstring>
+        <name>getAdjVertex</name>
+        <qualifiedname>bidirectional::DiGraph::getAdjVertex</qualifiedname>
+        <param>
+          <type>const <ref refid="digraph_8h_1a0f10c67f03c054baec3e3bab6a92171e" kindref="member">LemonArc</ref> &amp;</type>
+          <declname>arc</declname>
+        </param>
+        <param>
+          <type>const bool &amp;</type>
+          <declname>forward</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Get the adjacent vertex.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">arc</parametername>
+<parametername direction="in">lemon::SmartDigraph::Arc.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">forward</parametername>
+<parametername direction="in">bool.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether arc is checked forward or not (backward). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="structbidirectional_1_1AdjVertex" kindref="compound">AdjVertex</ref> with arc information </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="161" column="13" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.cc" bodystart="69" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1a966eb000fda1f5dac268f8f4ae6b19cb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="digraph_8h_1a952c6b935f7521c3435dbd13b255246b" kindref="member">LemonNode</ref></type>
+        <definition>LemonNode bidirectional::DiGraph::getLNodeFromId</definition>
+        <argsstring>(const int &amp;id) const</argsstring>
+        <name>getLNodeFromId</name>
+        <qualifiedname>bidirectional::DiGraph::getLNodeFromId</qualifiedname>
+        <param>
+          <type>const int &amp;</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Extract lemon node from a given lemon id</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">id</parametername>
+<parametername direction="in">lemon::SmartDigraph::Arc.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lemon::SmartDigraph::Node corresponding to the lemon id </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="169" column="13" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="169" bodyend="171"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1a9b6d435d6eac3751da5b2ee427826657" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int bidirectional::DiGraph::getNodeIdFromUserId</definition>
+        <argsstring>(const int &amp;user_id) const</argsstring>
+        <name>getNodeIdFromUserId</name>
+        <qualifiedname>bidirectional::DiGraph::getNodeIdFromUserId</qualifiedname>
+        <param>
+          <type>const int &amp;</type>
+          <declname>user_id</declname>
+        </param>
+        <briefdescription>
+<para>For conversion between user node labels and LemonGraph internal. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Extract lemon id from a given user id</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">user_id</parametername>
+<parametername direction="in">int.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>int with lemon id </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="179" column="7" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.cc" bodystart="84" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1aba1a01186d95c4a9ac73031ed1de5432" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structbidirectional_1_1Vertex" kindref="compound">Vertex</ref></type>
+        <definition>Vertex bidirectional::DiGraph::getVertexFromLNode</definition>
+        <argsstring>(const LemonNode &amp;node) const</argsstring>
+        <name>getVertexFromLNode</name>
+        <qualifiedname>bidirectional::DiGraph::getVertexFromLNode</qualifiedname>
+        <param>
+          <type>const <ref refid="digraph_8h_1a952c6b935f7521c3435dbd13b255246b" kindref="member">LemonNode</ref> &amp;</type>
+          <declname>node</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Extract lemon id for a given node</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">node</parametername>
+<parametername direction="in">lemon::SmartDigraph::Node.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="structbidirectional_1_1Vertex" kindref="compound">Vertex</ref> corresponding to the lemon node </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="187" column="10" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="187" bodyend="189"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1a3f0e85c83286c7ef4b0f51478a3848a6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const double &amp;</type>
+        <definition>const double &amp; bidirectional::DiGraph::getWeight</definition>
+        <argsstring>(const LemonArc &amp;arc) const</argsstring>
+        <name>getWeight</name>
+        <qualifiedname>bidirectional::DiGraph::getWeight</qualifiedname>
+        <param>
+          <type>const <ref refid="digraph_8h_1a0f10c67f03c054baec3e3bab6a92171e" kindref="member">LemonArc</ref> &amp;</type>
+          <declname>arc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Extract arc weight from arc map</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">arc</parametername>
+<parametername direction="in">lemon::SmartDigraph::Arc.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>double with arc weight </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="197" column="16" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="197" bodyend="199"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1a7b16dcef9b23770124b19a295f06178a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int bidirectional::DiGraph::getId</definition>
+        <argsstring>(const LemonArc &amp;arc) const</argsstring>
+        <name>getId</name>
+        <qualifiedname>bidirectional::DiGraph::getId</qualifiedname>
+        <param>
+          <type>const <ref refid="digraph_8h_1a0f10c67f03c054baec3e3bab6a92171e" kindref="member">LemonArc</ref> &amp;</type>
+          <declname>arc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Extract lemon id for a given arc</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">arc</parametername>
+<parametername direction="in">lemon::SmartDigraph::Arc.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>int with lemon id for the arc </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="207" column="7" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="207" bodyend="207"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1afb87bafec6ea1764bd19509f0b0ca4e9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int bidirectional::DiGraph::getId</definition>
+        <argsstring>(const LemonNode &amp;node) const</argsstring>
+        <name>getId</name>
+        <qualifiedname>bidirectional::DiGraph::getId</qualifiedname>
+        <param>
+          <type>const <ref refid="digraph_8h_1a952c6b935f7521c3435dbd13b255246b" kindref="member">LemonNode</ref> &amp;</type>
+          <declname>node</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Extract lemon id for a given node</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">node</parametername>
+<parametername direction="in">lemon::SmartDigraph::Node.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>int with lemon id for then node </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="215" column="7" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="215" bodyend="215"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1a45a3d6b4164c0881cdad5ab23aa9eda8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classbidirectional_1_1ResourceMap" kindref="compound">ResourceMap</ref></type>
+        <definition>ResourceMap bidirectional::DiGraph::getResourceMap</definition>
+        <argsstring>(const int &amp;r) const</argsstring>
+        <name>getResourceMap</name>
+        <qualifiedname>bidirectional::DiGraph::getResourceMap</qualifiedname>
+        <param>
+          <type>const int &amp;</type>
+          <declname>r</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="217" column="15" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="217" bodyend="219"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-func">
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1a6cf450aa4f212156f0f10e13f6509857" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::vector&lt; double &gt; &amp;</type>
+        <definition>const std::vector&lt; double &gt; &amp; bidirectional::DiGraph::getRes</definition>
+        <argsstring>(const LemonArc &amp;arc) const</argsstring>
+        <name>getRes</name>
+        <qualifiedname>bidirectional::DiGraph::getRes</qualifiedname>
+        <param>
+          <type>const <ref refid="digraph_8h_1a0f10c67f03c054baec3e3bab6a92171e" kindref="member">LemonArc</ref> &amp;</type>
+          <declname>arc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Extract arc resource consumption from arc map</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">arc</parametername>
+<parametername direction="in">lemon::SmartDigraph::Arc.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>vector of double with arc resource consumption </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="232" column="21" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="232" bodyend="234"/>
+      </memberdef>
+      <memberdef kind="function" id="classbidirectional_1_1DiGraph_1aa685ae766ec8f8ffb40517f4926c9d61" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="digraph_8h_1a952c6b935f7521c3435dbd13b255246b" kindref="member">LemonNode</ref></type>
+        <definition>LemonNode bidirectional::DiGraph::getLNodeFromUserId</definition>
+        <argsstring>(const int &amp;user_id) const</argsstring>
+        <name>getLNodeFromUserId</name>
+        <qualifiedname>bidirectional::DiGraph::getLNodeFromUserId</qualifiedname>
+        <param>
+          <type>const int &amp;</type>
+          <declname>user_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Extract lemon node from a given lemon id</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">id</parametername>
+<parametername direction="in">lemon::SmartDigraph::Arc.</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lemon::SmartDigraph::Node corresponding to the lemon id </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="242" column="13" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="242" bodyend="244"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Directed graph wrapper to create and query a lemon::SmartDigraph. <simplesect kind="see"><para>: <ulink url="https://lemon.cs.elte.hu/trac/lemon">https://lemon.cs.elte.hu/trac/lemon</ulink> </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="8">
+        <label>NegativeCostCyclePresent</label>
+      </node>
+      <node id="1">
+        <label>bidirectional::DiGraph</label>
+        <link refid="classbidirectional_1_1DiGraph"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+number_edges</edgelabel>
+          <edgelabel>+number_vertices</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+sink</edgelabel>
+          <edgelabel>+source</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+lemon_graph_ptr</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+weight_map_ptr</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>+res_map_ptr</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>+vertices</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>+negative_cost_cycle_present</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>+all_resources_positive</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>bidirectional::Vertex</label>
+        <link refid="structbidirectional_1_1Vertex"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+lemon_id</edgelabel>
+          <edgelabel>+user_id</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>bool</label>
+      </node>
+      <node id="2">
+        <label>int</label>
+      </node>
+      <node id="4">
+        <label>unique_ptr&lt; LemonGraph &gt;</label>
+      </node>
+      <node id="5">
+        <label>unique_ptr&lt; LemonGraph::ArcMap&lt; double &gt; &gt;</label>
+      </node>
+      <node id="6">
+        <label>unique_ptr&lt; LemonGraph::ArcMap&lt; std::vector&lt; double &gt; &gt; &gt;</label>
+      </node>
+      <node id="7">
+        <label>vector&lt; bidirectional::Vertex &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" line="71" column="1" bodyfile="/__w/cspy/cspy/torressa/cspy/src/cc/digraph.h" bodystart="71" bodyend="245"/>
+    <listofallmembers>
+      <member refid="classbidirectional_1_1DiGraph_1acc46372f63c1736a81a11b6b533c564b" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>addEdge</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a483c50e9b5b483472ae7ee2910f3bcda" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>addNodes</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1ae31e98d4867f98174ec40f911d6be14e" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>all_resources_positive</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a8c15d18a0760e40039441081aa88a51b" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>DiGraph</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a5cd2ea6516bd348ca542115cbc94b239" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>getAdjVertex</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a7b16dcef9b23770124b19a295f06178a" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>getId</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1afb87bafec6ea1764bd19509f0b0ca4e9" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>getId</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a966eb000fda1f5dac268f8f4ae6b19cb" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>getLNodeFromId</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1aa685ae766ec8f8ffb40517f4926c9d61" prot="private" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>getLNodeFromUserId</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a9b6d435d6eac3751da5b2ee427826657" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>getNodeIdFromUserId</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a6cf450aa4f212156f0f10e13f6509857" prot="private" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>getRes</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a45a3d6b4164c0881cdad5ab23aa9eda8" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>getResourceMap</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1aba1a01186d95c4a9ac73031ed1de5432" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>getVertexFromLNode</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a3f0e85c83286c7ef4b0f51478a3848a6" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>getWeight</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1aa0379cf603a76b85a8ef3ca5ad03d4af" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>head</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a8acd5e0889d880b5b98d1c67a356c4e2" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>lemon_graph_ptr</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1aeeadd4ac80efd524ce85763e1fd30768" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>negative_cost_cycle_present</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a8c53e94a9b9e41a50e0f3ecf348d1b87" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>number_edges</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a55a3ad47c4958000a7b68e0afd566d4f" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>number_vertices</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1acfed46f3f0adb003d0c90d713c1418cb" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>res_map_ptr</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a11aab634efaff2bdbdbd77436d799206" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>sink</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a2d4baaabb664028a91bf1b9857a9f75f" prot="private" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>sink_id_</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a8a790a14fd031fbe7a95fefe5f01fa0c" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>source</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a1c54a9fd07eb5f07401bdbdee02ff01e" prot="private" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>source_id_</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a0be9d9f87409f523306babcfef8a7f46" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>tail</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a100b513b78b6c097e5b8bcdaf971b015" prot="private" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>user_to_lemon_id_</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1ac1922b68a5f05cc890fcad5acf0b4c35" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>vertices</name></member>
+      <member refid="classbidirectional_1_1DiGraph_1a19b9b7f89e09c77cfeb5ce3a19f2e677" prot="public" virt="non-virtual"><scope>bidirectional::DiGraph</scope><name>weight_map_ptr</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

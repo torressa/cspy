@@ -1,0 +1,9 @@
+sphinx
+nbsphinx
+furo
+recommonmark
+sphinx_copybutton
+breathe
+
+networkx
+numpy
